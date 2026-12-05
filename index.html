@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trishakti Defence Academy | Airforce Group X Physics 50Q CBT Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f0f6ff;
+      color: #0f172a;
+    }
+    .royal-gradient {
+      background: linear-gradient(135deg, #0f2557 0%, #1d4ed8 60%, #2563eb 100%);
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:hover {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .option-selected {
+      border-color: #1d4ed8 !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
+    }
+    .palette-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .palette-btn:hover {
+      transform: scale(1.06);
+    }
+    .palette-current {
+      outline: 2.5px solid #1e3a8a;
+      outline-offset: 2px;
+      font-weight: 800;
+    }
+    .lang-en .hi-text { display: none; }
+    .lang-hi .en-text { display: none; }
+    .svg-graph-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 170px;
+      display: block;
+      margin: 0 auto;
+    }
+    .svg-stem-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased lang-both">
+
+  <!-- TOP HEADER -->
+  <header class="royal-gradient text-white shadow-md sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center font-extrabold text-sm sm:text-base shrink-0">
+          TDA
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">TRISHAKTI DEFENCE ACADEMY</h1>
+          <p class="text-[11px] sm:text-xs text-blue-100 truncate">Bhim (Raj.) • Agniveer Vayu (Group X) Physics CBT</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Toggle -->
+        <div class="hidden sm:flex bg-white/15 rounded-lg p-0.5 text-xs font-semibold border border-white/20">
+          <button type="button" id="langBothBtn" class="px-2.5 py-1 rounded-md bg-white text-blue-900">EN + हिं</button>
+          <button type="button" id="langHiBtn" class="px-2.5 py-1 rounded-md text-blue-100 hover:text-white">हिंदी</button>
+          <button type="button" id="langEnBtn" class="px-2.5 py-1 rounded-md text-blue-100 hover:text-white">EN</button>
+        </div>
+
+        <!-- Timer Pill (Visible during Exam) -->
+        <div id="headerTimerBox" class="hidden items-center gap-1.5 bg-white text-blue-900 px-3 py-1.5 rounded-lg font-extrabold text-sm shadow">
+          <span class="text-xs uppercase text-blue-600 hidden md:inline">Time:</span>
+          <span id="timerDisplay" class="tabular-nums">50:00</span>
+        </div>
+
+        <!-- Submit Button (Visible during Exam) -->
+        <button type="button" id="headerSubmitBtn" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-lg shadow transition">
+          Submit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: START / REGISTRATION ==================== -->
+  <main id="startView" class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+    <div class="bg-white rounded-2xl shadow-lg border border-blue-100 overflow-hidden">
+      <div class="royal-gradient px-6 py-6 sm:px-8 sm:py-7 text-white">
+        <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3 py-1 text-xs font-semibold mb-3">
+          <span>INDIAN AIR FORCE AGNIVEER VAYU (SCIENCE / GROUP X)</span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold leading-tight">
+          Physics Full CBT Mock Test: Units, Measurement &amp; Kinematics
+        </h2>
+        <p class="text-blue-100 text-sm sm:text-base mt-1.5">
+          भौतिक जगत, मापन एवं गतिकी (PYQ आधारित प्रोग्रेसिव टेस्ट — आसान से कठिन)
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Key Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-blue-800">50</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Questions / प्रश्न</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-blue-800">50</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Max Marks / कुल अंक</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-blue-800">50 Min</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Duration / समय</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-blue-800">+1 / −0.25</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Marking / अंकन</div>
+          </div>
+        </div>
+
+        <!-- Syllabus & Difficulty Map -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="border border-blue-100 rounded-xl p-4 bg-slate-50/70">
+            <h3 class="text-sm font-bold text-blue-900 mb-2">Syllabus Covered / पाठ्यक्रम विवरण</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+              <li><strong>Ch 1:</strong> Physical World, SI &amp; Practical Units, Dimensions, Errors, Significant Figures &amp; Rounding Off (23 Qs)</li>
+              <li><strong>Ch 2 (Modules 1–8):</strong> Distance/Displacement, Speed/Velocity, Calculus, 4 Equations of Motion, Gravity &amp; Bouncing Ball, Graphs &amp; <strong>Impossible Graphs</strong>, <strong>Train Relative Motion</strong>, Scalars &amp; Vectors (27 Qs)</li>
+              <li class="text-rose-700 font-medium"><strong>Excluded (हटाए गए टॉपिक):</strong> Projectile Motion, Circular Motion, River-Boat, Rain-Man, Vernier Callipers &amp; Screw Gauge</li>
+            </ul>
+          </div>
+
+          <div class="border border-blue-100 rounded-xl p-4 bg-slate-50/70">
+            <h3 class="text-sm font-bold text-blue-900 mb-2">Progressive Difficulty / प्रोग्रेसिव स्तर</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                <span class="font-bold text-emerald-800">Q1 – Q17 • Easy / आसान</span>
+                <span class="text-emerald-700 font-semibold">Foundation PYQs</span>
+              </div>
+              <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                <span class="font-bold text-amber-800">Q18 – Q34 • Moderate / मध्यम</span>
+                <span class="text-amber-700 font-semibold">Core Numericals &amp; Trains</span>
+              </div>
+              <div class="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                <span class="font-bold text-rose-800">Q35 – Q50 • Hard / कठिन</span>
+                <span class="text-rose-700 font-semibold">Calculus, Traps &amp; Impossible Graphs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Registration Form -->
+        <div class="border-t border-blue-100 pt-5">
+          <h3 class="text-sm font-bold text-blue-900 mb-3">Student Details (PDF रिपोर्ट के लिए छात्र विवरण)</h3>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label for="studentNameInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                Student Full Name / छात्र का पूरा नाम <span class="text-rose-600">*</span>
+              </label>
+              <input id="studentNameInput" type="text" placeholder="e.g. Rahul Singh / राहुल सिंह" class="w-full px-3.5 py-2.5 rounded-xl border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white" />
+              <p id="nameErrorMsg" class="hidden text-xs text-rose-600 font-medium mt-1">Please enter student name to start the test. / कृपया छात्र का नाम दर्ज करें।</p>
+            </div>
+            <div>
+              <label for="studentRollInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                Roll No. / Batch (वैकल्पिक)
+              </label>
+              <input id="studentRollInput" type="text" placeholder="e.g. X-Group Batch 01" class="w-full px-3.5 py-2.5 rounded-xl border border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white" />
+            </div>
+          </div>
+
+          <!-- Mobile Language Selector -->
+          <div class="mt-4 sm:hidden flex items-center gap-2 text-xs">
+            <span class="font-semibold text-slate-600">Language:</span>
+            <button type="button" data-lang-mobile="both" class="mobile-lang-btn px-2.5 py-1 rounded-md bg-blue-700 text-white font-semibold">EN + हिंदी</button>
+            <button type="button" data-lang-mobile="hi" class="mobile-lang-btn px-2.5 py-1 rounded-md bg-blue-100 text-blue-900 font-semibold">हिंदी</button>
+            <button type="button" data-lang-mobile="en" class="mobile-lang-btn px-2.5 py-1 rounded-md bg-blue-100 text-blue-900 font-semibold">EN</button>
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">
+              After submitting, you can download the student's complete scorecard &amp; answer sheet PDF in <strong>1 click</strong>.
+            </p>
+            <button type="button" id="startTestBtn" class="w-full sm:w-auto royal-gradient hover:opacity-95 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-sm sm:text-base transition flex items-center justify-center gap-2">
+              <span>Start 50-Min CBT Test / टेस्ट शुरू करें</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: LIVE CBT EXAM ==================== -->
+  <section id="examView" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5">
+    <!-- Mobile Top Bar for Palette -->
+    <div class="flex lg:hidden items-center justify-between bg-white rounded-xl border border-blue-100 px-3 py-2 mb-3 shadow-sm">
+      <div class="text-xs font-bold text-blue-900 truncate" id="mobileStudentBadge">Student</div>
+      <button type="button" id="openPaletteDrawerBtn" class="text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-lg">
+        Palette (<span id="mobileAnsweredCount">0</span>/50)
+      </button>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Question Card -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+        <div class="bg-white rounded-2xl shadow-md border border-blue-100 overflow-hidden">
+          <!-- Question Meta Header -->
+          <div class="bg-blue-50/80 border-b border-blue-100 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qNumberBadge" class="bg-blue-800 text-white text-xs sm:text-sm font-extrabold px-3 py-1 rounded-lg">Q 1 / 50</span>
+              <span id="qDifficultyBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Easy / आसान</span>
+              <span id="qTopicBadge" class="text-xs font-semibold text-blue-800 bg-white border border-blue-200 px-2.5 py-1 rounded-full">Topic</span>
+            </div>
+            <div class="text-xs font-bold text-slate-600">
+              <span class="text-emerald-700">+1</span> / <span class="text-rose-600">−0.25</span>
+            </div>
+          </div>
+
+          <!-- Question Body -->
+          <div class="p-4 sm:p-6">
+            <div id="qTextEn" class="en-text text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></div>
+            <div id="qTextHi" class="hi-text text-base sm:text-lg font-medium text-blue-950 leading-relaxed mt-2"></div>
+
+            <!-- Optional Question Stem SVG Graph -->
+            <div id="qStemSvgContainer" class="hidden mt-4 p-3 bg-slate-50 border border-blue-100 rounded-xl svg-stem-box"></div>
+
+            <!-- Options Grid -->
+            <div id="optionsContainer" class="mt-5 grid gap-3"></div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="bg-slate-50 border-t border-blue-100 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <button type="button" id="prevBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition disabled:opacity-40">
+                ← Prev / पिछला
+              </button>
+              <button type="button" id="clearBtn" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs sm:text-sm transition">
+                Clear / मिटाएँ
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="markReviewBtn" class="px-3.5 py-2 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-800 font-semibold text-xs sm:text-sm transition">
+                Mark Review
+              </button>
+              <button type="button" id="nextBtn" class="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow transition">
+                Save &amp; Next / अगला →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Question Palette (Desktop) -->
+      <aside id="paletteSidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-md border border-blue-100 p-4 sticky top-20">
+        <div class="flex items-center justify-between border-b border-blue-100 pb-3 mb-3">
+          <div>
+            <div id="desktopStudentName" class="text-sm font-extrabold text-blue-950 truncate max-w-[180px]">Student</div>
+            <div id="desktopStudentRoll" class="text-xs text-slate-500">Airforce Group X</div>
+          </div>
+          <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-1 rounded-md">50 Qs</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold mb-3">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered (<span id="countAns">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Skipped (<span id="countNotAns">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-600 inline-block"></span> Review (<span id="countReview">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 inline-block"></span> Unvisited (<span id="countUnvisited">50</span>)</div>
+        </div>
+
+        <!-- Palette Grid -->
+        <div class="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-700 uppercase mb-1.5">Easy (Q1 – Q17)</div>
+            <div id="paletteEasy" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-amber-700 uppercase mb-1.5">Moderate (Q18 – Q34)</div>
+            <div id="paletteModerate" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-rose-700 uppercase mb-1.5">Hard &amp; Graphs (Q35 – Q50)</div>
+            <div id="paletteHard" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+        </div>
+
+        <button type="button" id="sidebarSubmitBtn" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl shadow text-sm transition">
+          Finish &amp; Submit Test
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Mobile Palette Modal Drawer -->
+  <div id="mobilePaletteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="royal-gradient text-white px-4 py-3 flex items-center justify-between">
+        <span class="font-bold text-sm">Question Palette / प्रश्न पैलेट</span>
+        <button type="button" id="closeMobilePaletteBtn" class="text-white/90 hover:text-white font-bold text-lg px-2">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3">
+        <div id="mobilePaletteGrid" class="grid grid-cols-5 gap-2"></div>
+      </div>
+      <div class="p-3 border-t border-blue-100 bg-slate-50 flex justify-end">
+        <button type="button" id="mobileModalSubmitBtn" class="w-full bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-sm">Submit Test / टेस्ट सबमिट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-blue-100 overflow-hidden">
+      <div class="royal-gradient text-white px-5 py-4">
+        <h3 class="text-lg font-extrabold">Submit Final Test? / परीक्षा सबमिट करें?</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-slate-600">Review your attempt summary before finalizing your score:</p>
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+            <div id="modalAnsCount" class="text-xl font-extrabold text-emerald-700">0</div>
+            <div class="text-[11px] font-semibold text-emerald-800">Answered</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+            <div id="modalUnansCount" class="text-xl font-extrabold text-amber-700">0</div>
+            <div class="text-[11px] font-semibold text-amber-800">Unattempted</div>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-xl p-2.5">
+            <div id="modalRevCount" class="text-xl font-extrabold text-purple-700">0</div>
+            <div class="text-[11px] font-semibold text-purple-800">Marked</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="cancelSubmitBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100">
+            Continue Test
+          </button>
+          <button type="button" id="confirmSubmitBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+            Yes, Submit Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: RESULT & 1-CLICK PDF DOWNLOAD ==================== -->
+  <section id="resultView" class="hidden max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <!-- Top Action Banner -->
+    <div class="bg-white rounded-2xl shadow-lg border border-blue-100 overflow-hidden">
+      <div class="royal-gradient px-6 py-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-200">TRISHAKTI DEFENCE ACADEMY • RESULT REPORT</div>
+          <h2 id="resStudentHeading" class="text-2xl sm:text-3xl font-extrabold mt-1">Student Scorecard</h2>
+          <p id="resMetaSub" class="text-xs sm:text-sm text-blue-100 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button type="button" id="downloadPdfBtn" class="bg-white hover:bg-blue-50 text-blue-900 font-extrabold px-5 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transition">
+            <span>⬇</span>
+            <span id="pdfBtnLabel">Download Student PDF (1-Click)</span>
+          </button>
+          <button type="button" id="printReportBtn" class="bg-blue-600/80 hover:bg-blue-600 border border-white/30 text-white font-bold px-4 py-3 rounded-xl text-sm transition">
+            Print / Save
+          </button>
+          <button type="button" id="retakeBtn" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold px-4 py-3 rounded-xl text-sm transition">
+            Re-Attempt
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Cards -->
+      <div class="p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-center">
+          <div id="resNetScore" class="text-2xl sm:text-3xl font-extrabold text-blue-800">0</div>
+          <div class="text-xs font-bold text-slate-600 mt-0.5">Net Score / 50</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-center">
+          <div id="resCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</div>
+          <div class="text-xs font-bold text-slate-600 mt-0.5">Correct (+1)</div>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-center">
+          <div id="resWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</div>
+          <div class="text-xs font-bold text-slate-600 mt-0.5">Wrong (−0.25)</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+          <div id="resUnattempted" class="text-2xl sm:text-3xl font-extrabold text-slate-700">0</div>
+          <div class="text-xs font-bold text-slate-600 mt-0.5">Skipped</div>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-center">
+          <div id="resAccuracy" class="text-2xl sm:text-3xl font-extrabold text-indigo-700">0%</div>
+          <div class="text-xs font-bold text-slate-600 mt-0.5">Accuracy</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-center">
+          <div id="resTimeTaken" class="text-xl sm:text-2xl font-extrabold text-amber-800 pt-1">00:00</div>
+          <div class="text-xs font-bold text-slate-600 mt-0.5">Time Taken</div>
+        </div>
+      </div>
+
+      <!-- Performance Remark & Weak Topics -->
+      <div class="px-6 pb-6">
+        <div id="resRemarkBox" class="rounded-xl p-4 border text-sm"></div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-md border border-blue-100 p-5">
+        <h3 class="text-sm font-extrabold text-blue-950 mb-3">Difficulty-Wise Analysis / कठिनाई स्तर विश्लेषण</h3>
+        <div class="relative h-64">
+          <canvas id="difficultyChart"></canvas>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-blue-100 p-5">
+        <h3 class="text-sm font-extrabold text-blue-950 mb-3">Chapter &amp; Topic Accuracy (%) / विषयवार सटीकता</h3>
+        <div class="relative h-64">
+          <canvas id="topicChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Bilingual Solutions Review -->
+    <div class="bg-white rounded-2xl shadow-md border border-blue-100 p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-blue-100 pb-4 mb-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-950">Detailed Bilingual Solutions / विस्तृत द्विभाषी व्याख्या (50 Qs)</h3>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold no-print">
+          <button type="button" data-filter="all" class="sol-filter-btn px-3 py-1.5 rounded-lg bg-blue-700 text-white">All (50)</button>
+          <button type="button" data-filter="correct" class="sol-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Correct</button>
+          <button type="button" data-filter="wrong" class="sol-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Wrong</button>
+          <button type="button" data-filter="unattempted" class="sol-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Skipped</button>
+          <button type="button" data-filter="graphs" class="sol-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Graphs &amp; Trains</button>
+        </div>
+      </div>
+      <div id="solutionsList" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-blue-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-blue-400"></div>
+
+  <script>
+    // ==================== SVG GRAPH GENERATORS (IMPOSSIBLE & STANDARD GRAPHS) ====================
+    function makeGraphSvg(yLabel, xLabel, pathHtml, noteText) {
+      return `
+        <svg viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg" class="bg-white rounded-lg border border-blue-100">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+            </marker>
+          </defs>
+          <line x1="36" y1="120" x2="205" y2="120" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)" />
+          <line x1="36" y1="120" x2="36" y2="14" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr)" />
+          <text x="24" y="130" font-size="11" font-weight="700" fill="#334155">O</text>
+          <text x="150" y="138" font-size="10.5" font-weight="700" fill="#1e3a8a">${xLabel}</text>
+          <text x="8" y="22" font-size="10.5" font-weight="700" fill="#1e3a8a">${yLabel}</text>
+          ${pathHtml}
+          ${noteText ? `<text x="115" y="18" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">${noteText}</text>` : ''}
+        </svg>`;
+    }
+
+    // Q45 Option SVGs (x-t graphs; C is impossible: C-curve two positions at same t)
+    const SVG_Q45_A = makeGraphSvg('x', 't (समय)', `<line x1="36" y1="62" x2="188" y2="62" stroke="#2563eb" stroke-width="3" />`, 'Rest / विराम');
+    const SVG_Q45_B = makeGraphSvg('x', 't (समय)', `<line x1="36" y1="120" x2="184" y2="30" stroke="#16a34a" stroke-width="3" />`, 'Uniform v');
+    const SVG_Q45_C = makeGraphSvg('x', 't (समय)', `<path d="M 162 28 C 68 42, 68 96, 162 110" fill="none" stroke="#dc2626" stroke-width="3.2" /><line x1="120" y1="22" x2="120" y2="120" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/><circle cx="120" cy="40" r="3.5" fill="#dc2626"/><circle cx="120" cy="98" r="3.5" fill="#dc2626"/>`, '');
+    const SVG_Q45_D = makeGraphSvg('x', 't (समय)', `<path d="M 36 120 Q 125 116, 185 26" fill="none" stroke="#2563eb" stroke-width="3" />`, 'a > 0');
+
+    // Q46 Option SVGs (A is impossible: Distance decreasing with time)
+    const SVG_Q46_A = makeGraphSvg('Dist.', 't (समय)', `<path d="M 36 120 Q 112 20, 188 116" fill="none" stroke="#dc2626" stroke-width="3.2" />`, 'Distance vs t');
+    const SVG_Q46_B = makeGraphSvg('Disp.', 't (समय)', `<path d="M 36 120 Q 112 20, 188 120" fill="none" stroke="#2563eb" stroke-width="3" />`, 'Displacement vs t');
+    const SVG_Q46_C = makeGraphSvg('v', 't (समय)', `<line x1="36" y1="80" x2="205" y2="80" stroke="#1e3a8a" stroke-width="1.6"/><line x1="36" y1="26" x2="180" y2="122" stroke="#16a34a" stroke-width="3" />`, 'v-t (crossing 0)');
+    const SVG_Q46_D = makeGraphSvg('a', 't (समय)', `<line x1="36" y1="62" x2="205" y2="62" stroke="#1e3a8a" stroke-width="1.6"/><line x1="36" y1="98" x2="186" y2="98" stroke="#2563eb" stroke-width="3" />`, 'a = −g (const)');
+
+    // Q47 Option SVGs (B is impossible: Vertical x-t line => infinite velocity)
+    const SVG_Q47_A = makeGraphSvg('Speed', 't (समय)', `<path d="M 36 90 Q 110 35, 188 78" fill="none" stroke="#16a34a" stroke-width="3" />`, 'Speed ≥ 0');
+    const SVG_Q47_B = makeGraphSvg('x', 't (समय)', `<line x1="115" y1="22" x2="115" y2="120" stroke="#dc2626" stroke-width="3.5" />`, 'Vertical x-t');
+    const SVG_Q47_C = makeGraphSvg('v', 't (समय)', `<line x1="36" y1="30" x2="178" y2="120" stroke="#2563eb" stroke-width="3" />`, 'Retardation');
+    const SVG_Q47_D = makeGraphSvg('x', 't (समय)', `<path d="M 36 120 Q 90 36, 186 30" fill="none" stroke="#2563eb" stroke-width="3" />`, 'Slope decreases');
+
+    // Q48 Stem SVG: Two straight lines A (30 deg) and B (60 deg) on x-t graph
+    const SVG_Q48_STEM = `
+      <svg viewBox="0 0 280 185" xmlns="http://www.w3.org/2000/svg" class="bg-white rounded-xl border border-blue-100">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+          </marker>
+        </defs>
+        <line x1="42" y1="155" x2="255" y2="155" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arr2)" />
+        <line x1="42" y1="155" x2="42" y2="16" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arr2)" />
+        <text x="28" y="166" font-size="12" font-weight="700" fill="#334155">O</text>
+        <text x="190" y="175" font-size="12" font-weight="700" fill="#1e3a8a">Time t (समय)</text>
+        <text x="8" y="26" font-size="12" font-weight="700" fill="#1e3a8a">x (स्थिति)</text>
+        <!-- Line B: 60 deg -->
+        <line x1="42" y1="155" x2="118" y2="24" stroke="#dc2626" stroke-width="3" />
+        <text x="123" y="34" font-size="13" font-weight="800" fill="#dc2626">B</text>
+        <!-- Line A: 30 deg -->
+        <line x1="42" y1="155" x2="225" y2="50" stroke="#2563eb" stroke-width="3" />
+        <text x="230" y="54" font-size="13" font-weight="800" fill="#2563eb">A</text>
+        <!-- Angle arcs -->
+        <path d="M 96 155 A 54 54 0 0 0 88 128" fill="none" stroke="#2563eb" stroke-width="1.8" />
+        <text x="102" y="144" font-size="11.5" font-weight="700" fill="#2563eb">30°</text>
+        <path d="M 74 155 A 32 32 0 0 0 58 127" fill="none" stroke="#dc2626" stroke-width="1.8" />
+        <text x="64" y="119" font-size="11.5" font-weight="700" fill="#dc2626">60°</text>
+      </svg>`;
+
+    // ==================== 50 PROGRESSIVE BILINGUAL QUESTIONS ====================
+    // Easy: Q1-Q17 | Moderate: Q18-Q34 | Hard: Q35-Q50
+    // Strictly from Ch 1 (All 5 Topics) & Ch 2 Kinematics (Modules 1-8 ONLY)
+    // EXCLUDED: Projectile Motion (Mod 9), Circular Motion (Mod 10), River-Boat, Rain-Man
+    const QUESTIONS = [
+      // -------- EASY (Q1 - Q17) --------
+      {
+        id: 1, diff: 'Easy', chapter: 'Ch 1', topic: 'Fundamental Forces',
+        en: 'Which of the following is the weakest fundamental force in nature?',
+        hi: 'प्रकृति में निम्नलिखित में से कौन-सा सबसे दुर्बल (कमजोर) मूल बल है?',
+        opts: [
+          { en: 'Strong nuclear force', hi: 'प्रबल नाभिकीय बल' },
+          { en: 'Weak nuclear force', hi: 'दुर्बल नाभिकीय बल' },
+          { en: 'Electromagnetic force', hi: 'विद्युतचुंबकीय बल' },
+          { en: 'Gravitational force', hi: 'गुरुत्वाकर्षण बल' }
+        ],
+        ans: 3,
+        expEn: 'Gravitational force has a relative strength of 10⁻³⁹, making it the weakest of the four fundamental forces (Order: Strong > EM > Weak > Gravity).',
+        expHi: 'गुरुत्वाकर्षण बल की आपेक्षिक प्रबलता 10⁻³⁹ होती है, जो चारों मूल बलों में सबसे कम है (क्रम: प्रबल > विद्युतचुंबकीय > दुर्बल > गुरुत्वाकर्षण)।'
+      },
+      {
+        id: 2, diff: 'Easy', chapter: 'Ch 1', topic: 'Fundamental Forces',
+        en: 'Weak nuclear force appears during which of the following nuclear processes?',
+        hi: 'दुर्बल नाभिकीय बल निम्नलिखित में से किस नाभिकीय प्रक्रिया के दौरान प्रकट होता है?',
+        opts: [
+          { en: 'Alpha (α) decay', hi: 'अल्फा (α) क्षय' },
+          { en: 'Beta (β) decay', hi: 'बीटा (β) क्षय' },
+          { en: 'Nuclear fission', hi: 'नाभिकीय विखंडन' },
+          { en: 'Planetary motion', hi: 'ग्रहों की गति' }
+        ],
+        ans: 1,
+        expEn: 'Weak nuclear force (mediated by W±, Z⁰ bosons) governs beta (β) decay inside the nucleus.',
+        expHi: 'दुर्बल नाभिकीय बल केवल बीटा (β) क्षय जैसी नाभिकीय प्रक्रियाओं में कार्य करता है।'
+      },
+      {
+        id: 3, diff: 'Easy', chapter: 'Ch 1', topic: 'Units & Measurement',
+        en: "'Parsec' is the practical unit of which physical quantity?",
+        hi: "'पारसेक' (Parsec) किस भौतिक राशि का व्यावहारिक मात्रक है?",
+        opts: [
+          { en: 'Time', hi: 'समय' },
+          { en: 'Distance', hi: 'दूरी' },
+          { en: 'Frequency', hi: 'आवृत्ति' },
+          { en: 'Luminous intensity', hi: 'ज्योति तीव्रता' }
+        ],
+        ans: 1,
+        expEn: 'Parsec is the largest practical unit of astronomical distance (1 Parsec = 3.26 Light Years = 3.08 × 10¹⁶ m).',
+        expHi: 'पारसेक खगोलीय दूरी का सबसे बड़ा मात्रक है (1 पारसेक = 3.26 प्रकाश वर्ष = 3.08 × 10¹⁶ m)।'
+      },
+      {
+        id: 4, diff: 'Easy', chapter: 'Ch 1', topic: 'Units & Measurement',
+        en: 'Which of the following physical quantities has a unit but NO dimensions?',
+        hi: 'निम्नलिखित में से किस भौतिक राशि का मात्रक होता है परंतु विमा नहीं होती?',
+        opts: [
+          { en: 'Strain', hi: 'विकृति' },
+          { en: 'Refractive index', hi: 'अपवर्तनांक' },
+          { en: 'Plane angle', hi: 'समतल कोण' },
+          { en: 'Relative density', hi: 'आपेक्षिक घनत्व' }
+        ],
+        ans: 2,
+        expEn: 'Plane angle (radian) and Solid angle (steradian) are supplementary SI units — they have units but are dimensionless.',
+        expHi: 'समतल कोण (रेडियन) और घन कोण (स्टेरेडियन) पूरक मात्रक हैं — इनका मात्रक होता है लेकिन ये विमाहीन होते हैं।'
+      },
+      {
+        id: 5, diff: 'Easy', chapter: 'Ch 1', topic: 'Units & Measurement',
+        en: '1 kilowatt-hour (kWh) is equal to how many Joules?',
+        hi: '1 किलोवाट-घंटा (kWh) कितने जूल के बराबर होता है?',
+        opts: [
+          { en: '3.6 × 10⁵ J', hi: '3.6 × 10⁵ J' },
+          { en: '3.6 × 10⁶ J', hi: '3.6 × 10⁶ J' },
+          { en: '3.6 × 10⁴ J', hi: '3.6 × 10⁴ J' },
+          { en: '10⁶ J', hi: '10⁶ J' }
+        ],
+        ans: 1,
+        expEn: '1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J. Note: kWh is a unit of Energy, not Power.',
+        expHi: '1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ जूल। यह ऊर्जा का मात्रक है, शक्ति का नहीं।'
+      },
+      {
+        id: 6, diff: 'Easy', chapter: 'Ch 1', topic: 'Units & Measurement',
+        en: 'One Fermi (fm), used to measure nuclear size, is equal to:',
+        hi: 'नाभिक का आकार मापने के लिए प्रयुक्त एक फर्मी (Fermi) बराबर होता है:',
+        opts: [
+          { en: '10⁻¹⁰ m', hi: '10⁻¹⁰ m' },
+          { en: '10⁻¹² m', hi: '10⁻¹² m' },
+          { en: '10⁻¹⁵ m', hi: '10⁻¹⁵ m' },
+          { en: '10⁻⁹ m', hi: '10⁻⁹ m' }
+        ],
+        ans: 2,
+        expEn: '1 Fermi (fm) = 10⁻¹⁵ m (nuclear size), whereas 1 Angstrom (Å) = 10⁻¹⁰ m (atomic size).',
+        expHi: '1 फर्मी = 10⁻¹⁵ मीटर होता है (जबकि 1 ऐंग्स्ट्रॉम = 10⁻¹⁰ मीटर)।'
+      },
+      {
+        id: 7, diff: 'Easy', chapter: 'Ch 1', topic: 'Dimensions',
+        en: 'Which of the following pairs has the SAME dimensional formula?',
+        hi: 'निम्नलिखित में से किस युग्म का विमीय सूत्र समान है?',
+        opts: [
+          { en: 'Force and Power', hi: 'बल तथा शक्ति' },
+          { en: 'Impulse and Linear Momentum', hi: 'आवेग तथा रेखीय संवेग' },
+          { en: 'Torque and Force', hi: 'बल आघूर्ण तथा बल' },
+          { en: 'Stress and Strain', hi: 'प्रतिबल तथा विकृति' }
+        ],
+        ans: 1,
+        expEn: 'Both Impulse (F·Δt) and Linear Momentum (m·v) have the dimensional formula [M¹ L¹ T⁻¹].',
+        expHi: 'आवेग (F·Δt) और रेखीय संवेग (mv) दोनों का विमीय सूत्र [M¹ L¹ T⁻¹] होता है।'
+      },
+      {
+        id: 8, diff: 'Easy', chapter: 'Ch 1', topic: 'Dimensions',
+        en: 'Which of the following physical quantities is dimensionless?',
+        hi: 'निम्नलिखित में से कौन-सी भौतिक राशि विमाहीन (Dimensionless) है?',
+        opts: [
+          { en: 'Angular momentum', hi: 'कोणीय संवेग' },
+          { en: 'Surface tension', hi: 'पृष्ठ तनाव' },
+          { en: "Poisson's ratio", hi: 'प्वासों अनुपात' },
+          { en: 'Gravitational constant', hi: 'गुरुत्वाकर्षण नियतांक' }
+        ],
+        ans: 2,
+        expEn: "Poisson's ratio = Lateral strain / Longitudinal strain. Being a ratio of two strains, it has neither unit nor dimension.",
+        expHi: 'प्वासों अनुपात दो विकृतियों का अनुपात है, अतः यह विमाहीन और मात्रकहीन है।'
+      },
+      {
+        id: 9, diff: 'Easy', chapter: 'Ch 1', topic: 'Significant Figures',
+        en: 'What is the number of significant figures in 6.02 × 10²³?',
+        hi: 'संख्या 6.02 × 10²³ में सार्थक अंकों (Significant Figures) की संख्या क्या है?',
+        opts: [
+          { en: '23', hi: '23' },
+          { en: '26', hi: '26' },
+          { en: '3', hi: '3' },
+          { en: '2', hi: '2' }
+        ],
+        ans: 2,
+        expEn: 'Powers of 10 do not count toward significant figures. The digits 6, 0, 2 give 3 significant figures.',
+        expHi: '10 की घात (10²³) को सार्थक अंकों में नहीं गिना जाता। 6.02 में कुल 3 सार्थक अंक हैं।'
+      },
+      {
+        id: 10, diff: 'Easy', chapter: 'Ch 1', topic: 'Errors in Measurement',
+        en: 'Random errors in a physical experiment can be minimized by:',
+        hi: 'किसी भौतिक प्रयोग में यादृच्छिक त्रुटियों (Random Errors) को किस प्रकार कम किया जा सकता है?',
+        opts: [
+          { en: 'Using a cheaper instrument', hi: 'सस्ते यंत्र का उपयोग करके' },
+          { en: 'Taking a large number of observations and finding their mean', hi: 'अधिक पाठ्यांक लेकर उनका माध्य निकालने से' },
+          { en: 'Changing the system of units', hi: 'मात्रक पद्धति बदलकर' },
+          { en: 'Ignoring decimal places', hi: 'दशमलव अंक छोड़कर' }
+        ],
+        ans: 1,
+        expEn: 'Repeating measurements n times and taking the arithmetic mean reduces random error by a factor of 1/n.',
+        expHi: 'अधिक संख्या में पाठ्यांक लेकर उनका औसत (माध्य) निकालने से यादृच्छिक त्रुटि कम हो जाती है।'
+      },
+      {
+        id: 11, diff: 'Easy', chapter: 'Ch 2', topic: 'Distance & Displacement',
+        en: 'For a moving body, the ratio of Distance travelled to the magnitude of Displacement is always:',
+        hi: 'किसी गतिमान वस्तु के लिए तय की गई दूरी तथा विस्थापन के परिमाण का अनुपात सदैव होता है:',
+        opts: [
+          { en: 'Less than 1', hi: '1 से कम' },
+          { en: 'Greater than or equal to 1', hi: '1 से अधिक या बराबर (≥ 1)' },
+          { en: 'Always equal to 1', hi: 'सदैव 1 के बराबर' },
+          { en: 'Always zero', hi: 'सदैव शून्य' }
+        ],
+        ans: 1,
+        expEn: 'Distance ≥ |Displacement|, so Distance / |Displacement| ≥ 1. Equality (= 1) holds only for straight-line motion without reversing direction.',
+        expHi: 'चूँकि दूरी ≥ |विस्थापन|, अतः अनुपात सदैव ≥ 1 होता है। यह 1 के बराबर केवल सीधी रेखा में एक ही दिशा में गति करने पर होता है।'
+      },
+      {
+        id: 12, diff: 'Easy', chapter: 'Ch 2', topic: 'Speed & Velocity',
+        en: 'A vehicle is moving with a speed of 72 km/h. Its speed in m/s is:',
+        hi: 'एक वाहन 72 km/h की चाल से चल रहा है। m/s में इसकी चाल क्या होगी?',
+        opts: [
+          { en: '10 m/s', hi: '10 m/s' },
+          { en: '15 m/s', hi: '15 m/s' },
+          { en: '20 m/s', hi: '20 m/s' },
+          { en: '25 m/s', hi: '25 m/s' }
+        ],
+        ans: 2,
+        expEn: 'Multiply km/h by 5/18: 72 × (5/18) = 4 × 5 = 20 m/s.',
+        expHi: 'km/h को m/s में बदलने के लिए 5/18 से गुणा करें: 72 × (5/18) = 20 m/s।'
+      },
+      {
+        id: 13, diff: 'Easy', chapter: 'Ch 2', topic: 'Distance & Displacement',
+        en: 'Ramesh walks on a straight road from his house to a market 4 km away at 2 km/h, finds it closed, and walks back home at 4 km/h. Find the magnitude of his average velocity.',
+        hi: 'रमेश अपने घर से 4 km दूर बाजार तक सीधी सड़क पर 2 km/h की चाल से जाता है। बाजार बंद पाकर वह तुरंत 4 km/h की चाल से घर लौट आता है। उसके औसत वेग का परिमाण ज्ञात कीजिए।',
+        opts: [
+          { en: '8/3 km/h', hi: '8/3 km/h' },
+          { en: '3 km/h', hi: '3 km/h' },
+          { en: '4 km/h', hi: '4 km/h' },
+          { en: '0 km/h', hi: '0 km/h' }
+        ],
+        ans: 3,
+        expEn: 'Since Ramesh returns to his starting point (house), Net Displacement = 0. Therefore Average Velocity = 0 / Total Time = 0 km/h. (Exam trap: 8/3 km/h is average speed!)',
+        expHi: 'चूँकि रमेश अपने प्रारंभिक स्थान (घर) पर लौट आता है, कुल विस्थापन = 0। अतः औसत वेग = 0 km/h। (सावधानी: 8/3 km/h औसत चाल है, वेग नहीं!)'
+      },
+      {
+        id: 14, diff: 'Easy', chapter: 'Ch 2', topic: 'Graphs',
+        en: 'The slope of a velocity–time (v–t) graph represents:',
+        hi: 'वेग–समय (v–t) ग्राफ की ढाल (Slope) क्या दर्शाती है?',
+        opts: [
+          { en: 'Average velocity', hi: 'औसत वेग' },
+          { en: 'Displacement', hi: 'विस्थापन' },
+          { en: 'Force', hi: 'बल' },
+          { en: 'Acceleration', hi: 'त्वरण' }
+        ],
+        ans: 3,
+        expEn: 'Slope of v–t graph = Δv / Δt = dv/dt = Acceleration. Area under v–t graph gives Displacement.',
+        expHi: 'v–t ग्राफ की ढाल = dv/dt = त्वरण (Acceleration) दर्शाती है।'
+      },
+      {
+        id: 15, diff: 'Easy', chapter: 'Ch 2', topic: 'Motion Under Gravity',
+        en: 'Two bodies of different masses are thrown vertically upward with equal initial speeds. Consider: (a) Both attain equal maximum height. (b) Both take equal time to reach maximum height. Which is correct?',
+        hi: 'भिन्न द्रव्यमानों की दो वस्तुओं को समान चाल से ऊर्ध्वाधर ऊपर फेंका जाता है। कथन: (a) दोनों समान अधिकतम ऊँचाई प्राप्त करेंगी। (b) दोनों को अधिकतम ऊँचाई तक पहुँचने में समान समय लगेगा। कौन-सा सही है?',
+        opts: [
+          { en: 'Only (a)', hi: 'केवल (a)' },
+          { en: 'Only (b)', hi: 'केवल (b)' },
+          { en: 'Both (a) and (b)', hi: '(a) और (b) दोनों' },
+          { en: 'Neither (a) nor (b)', hi: 'न तो (a) न ही (b)' }
+        ],
+        ans: 2,
+        expEn: 'H = u²/(2g) and t = u/g are both independent of mass m (neglecting air drag). Hence both (a) and (b) are correct.',
+        expHi: 'H = u²/(2g) और t = u/g दोनों सूत्र द्रव्यमान m से स्वतंत्र हैं, अतः दोनों कथन सही हैं।'
+      },
+      {
+        id: 16, diff: 'Easy', chapter: 'Ch 2', topic: 'Scalars & Vectors',
+        en: 'Which of the following is a SCALAR quantity?',
+        hi: 'निम्नलिखित में से कौन-सी एक अदिश (Scalar) राशि है?',
+        opts: [
+          { en: 'Pressure', hi: 'दाब (Pressure)' },
+          { en: 'Displacement', hi: 'विस्थापन' },
+          { en: 'Torque', hi: 'बल आघूर्ण' },
+          { en: 'Linear Momentum', hi: 'रेखीय संवेग' }
+        ],
+        ans: 0,
+        expEn: 'Pressure has only magnitude (no unique direction obeying vector addition), so it is a scalar quantity. Displacement, torque, and momentum are vectors.',
+        expHi: 'दाब (Pressure) एक अदिश राशि है। विस्थापन, बल आघूर्ण और संवेग सदिश राशियाँ हैं।'
+      },
+      {
+        id: 17, diff: 'Easy', chapter: 'Ch 2', topic: 'Scalars & Vectors',
+        en: 'Which of the following is equal to the vector cross product A × B?',
+        hi: 'निम्नलिखित में से कौन सदिश गुणनफल (A × B) के बराबर है?',
+        opts: [
+          { en: '−(A × B)', hi: '−(A × B)' },
+          { en: 'A · B', hi: 'A · B' },
+          { en: 'B × A', hi: 'B × A' },
+          { en: '−(B × A)', hi: '−(B × A)' }
+        ],
+        ans: 3,
+        expEn: 'Vector cross product is anti-commutative: reversing the order reverses the direction of the unit normal vector, so A × B = −(B × A).',
+        expHi: 'सदिश गुणनफल प्रति-क्रमविनिमेय होता है, अतः क्रम बदलने पर चिह्न बदल जाता है: A × B = −(B × A)।'
+      },
+
+      // -------- MODERATE (Q18 - Q34) --------
+      {
+        id: 18, diff: 'Moderate', chapter: 'Ch 1', topic: 'Fundamental Forces',
+        en: 'Conservation of linear momentum is a consequence of which symmetry of nature?',
+        hi: 'रेखीय संवेग का संरक्षण प्रकृति की किस सममिति का परिणाम है?',
+        opts: [
+          { en: 'Homogeneity of time', hi: 'समय की एकरूपता' },
+          { en: 'Isotropy of space', hi: 'दिक् की समदैशिकता' },
+          { en: 'Homogeneity of space', hi: 'दिक् की एकरूपता' },
+          { en: 'Charge invariance', hi: 'आवेश निश्चरता' }
+        ],
+        ans: 2,
+        expEn: 'Homogeneity of space → Conservation of linear momentum; Homogeneity of time → Energy; Isotropy of space → Angular momentum.',
+        expHi: 'दिक् की एकरूपता से रेखीय संवेग संरक्षण, समय की एकरूपता से ऊर्जा संरक्षण तथा दिक् की समदैशिकता से कोणीय संवेग संरक्षण प्राप्त होता है।'
+      },
+      {
+        id: 19, diff: 'Moderate', chapter: 'Ch 1', topic: 'Units & Measurement',
+        en: 'Which is the correct ascending order of astronomical units of distance?',
+        hi: 'दूरी के खगोलीय मात्रकों का सही बढ़ता क्रम कौन-सा है?',
+        opts: [
+          { en: 'AU < Light Year < Parsec', hi: 'AU < प्रकाश वर्ष < पारसेक' },
+          { en: 'Light Year < AU < Parsec', hi: 'प्रकाश वर्ष < AU < पारसेक' },
+          { en: 'Parsec < Light Year < AU', hi: 'पारसेक < प्रकाश वर्ष < AU' },
+          { en: 'AU < Parsec < Light Year', hi: 'AU < पारसेक < प्रकाश वर्ष' }
+        ],
+        ans: 0,
+        expEn: '1 AU (1.496 × 10¹¹ m) < 1 Light Year (9.46 × 10¹⁵ m) < 1 Parsec (3.08 × 10¹⁶ m).',
+        expHi: '1 AU (~10¹¹ m) < 1 प्रकाश वर्ष (~10¹⁶ m) < 1 पारसेक (~3.08 × 10¹⁶ m)।'
+      },
+      {
+        id: 20, diff: 'Moderate', chapter: 'Ch 1', topic: 'Dimensions',
+        en: 'What is the dimensional formula of Coefficient of Viscosity (η)?',
+        hi: 'श्यानता गुणांक (η) का विमीय सूत्र क्या है?',
+        opts: [
+          { en: '[M L⁻¹ T⁻¹]', hi: '[M L⁻¹ T⁻¹]' },
+          { en: '[M L⁻¹ T⁻²]', hi: '[M L⁻¹ T⁻²]' },
+          { en: '[M L T⁻¹]', hi: '[M L T⁻¹]' },
+          { en: '[M L⁻² T⁻¹]', hi: '[M L⁻² T⁻¹]' }
+        ],
+        ans: 0,
+        expEn: "From Stokes' law F = 6πηrv ⇒ [η] = [MLT⁻²] / ([L][LT⁻¹]) = [M L⁻¹ T⁻¹].",
+        expHi: 'स्टोक्स के नियम F = 6πηrv से [η] = [MLT⁻²] / ([L][LT⁻¹]) = [M L⁻¹ T⁻¹] प्राप्त होता है।'
+      },
+      {
+        id: 21, diff: 'Moderate', chapter: 'Ch 1', topic: 'Dimensions',
+        en: 'The dimensional formula of 1 / √(μ₀ε₀) is identical to that of:',
+        hi: '1 / √(μ₀ε₀) का विमीय सूत्र निम्नलिखित में से किसके समान है?',
+        opts: [
+          { en: 'Acceleration', hi: 'त्वरण' },
+          { en: 'Velocity', hi: 'वेग' },
+          { en: 'Force', hi: 'बल' },
+          { en: 'Time period', hi: 'आवर्तकाल' }
+        ],
+        ans: 1,
+        expEn: 'Speed of light in vacuum c = 1 / √(μ₀ε₀), so its dimensional formula is that of Velocity [L T⁻¹].',
+        expHi: 'निर्वात में प्रकाश की चाल c = 1 / √(μ₀ε₀) होती है, अतः इसकी विमा वेग [L T⁻¹] के समान है।'
+      },
+      {
+        id: 22, diff: 'Moderate', chapter: 'Ch 1', topic: 'Errors in Measurement',
+        en: 'If the percentage error in measuring the radius of a sphere is 2%, what will be the percentage error in its volume?',
+        hi: 'यदि किसी गोले की त्रिज्या के मापन में 2% की त्रुटि है, तो उसके आयतन के मापन में प्रतिशत त्रुटि कितनी होगी?',
+        opts: [
+          { en: '2%', hi: '2%' },
+          { en: '4%', hi: '4%' },
+          { en: '6%', hi: '6%' },
+          { en: '8%', hi: '8%' }
+        ],
+        ans: 2,
+        expEn: 'Volume of sphere V = (4/3)πr³ ⇒ % error in V = 3 × (% error in r) = 3 × 2% = 6%.',
+        expHi: 'गोले का आयतन V = (4/3)πr³ ⇒ आयतन में प्रतिशत त्रुटि = 3 × 2% = 6%।'
+      },
+      {
+        id: 23, diff: 'Moderate', chapter: 'Ch 1', topic: 'Errors in Measurement',
+        en: 'Two resistances R₁ = (10 ± 0.2) Ω and R₂ = (20 ± 0.3) Ω are connected in series. Their equivalent resistance is:',
+        hi: 'दो प्रतिरोध R₁ = (10 ± 0.2) Ω और R₂ = (20 ± 0.3) Ω श्रेणीक्रम में जुड़े हैं। तुल्य प्रतिरोध होगा:',
+        opts: [
+          { en: '(30 ± 0.1) Ω', hi: '(30 ± 0.1) Ω' },
+          { en: '(30 ± 0.5) Ω', hi: '(30 ± 0.5) Ω' },
+          { en: '(10 ± 0.5) Ω', hi: '(10 ± 0.5) Ω' },
+          { en: '(30 ± 0.6) Ω', hi: '(30 ± 0.6) Ω' }
+        ],
+        ans: 1,
+        expEn: 'In series: R = R₁ + R₂ = 10 + 20 = 30 Ω, and absolute errors add: ΔR = 0.2 + 0.3 = 0.5 Ω.',
+        expHi: 'श्रेणीक्रम में R = 10 + 20 = 30 Ω तथा त्रुटियाँ सदैव जुड़ती हैं: ΔR = 0.2 + 0.3 = 0.5 Ω।'
+      },
+      {
+        id: 24, diff: 'Moderate', chapter: 'Ch 1', topic: 'Significant Figures',
+        en: 'Find the number of significant figures in 0.004050.',
+        hi: 'संख्या 0.004050 में सार्थक अंकों (Significant Figures) की संख्या ज्ञात कीजिए।',
+        opts: [
+          { en: '3', hi: '3' },
+          { en: '4', hi: '4' },
+          { en: '5', hi: '5' },
+          { en: '6', hi: '6' }
+        ],
+        ans: 1,
+        expEn: 'Leading zeros (0.00) are never significant, while trapped and trailing zeros after a decimal (4, 0, 5, 0) are significant ⇒ 4 SF.',
+        expHi: 'बाईं ओर के प्रारंभिक शून्य (0.00) सार्थक नहीं होते। अंक 4, 0, 5, 0 सार्थक हैं ⇒ कुल 4 सार्थक अंक।'
+      },
+      {
+        id: 25, diff: 'Moderate', chapter: 'Ch 1', topic: 'Significant Figures',
+        en: 'Subtract 4.2 from 15.654 and express the result up to appropriate significant figures.',
+        hi: '15.654 में से 4.2 को घटाकर उत्तर को उचित सार्थक अंकों तक लिखिए।',
+        opts: [
+          { en: '11.454', hi: '11.454' },
+          { en: '11.45', hi: '11.45' },
+          { en: '11.5', hi: '11.5' },
+          { en: '11', hi: '11' }
+        ],
+        ans: 2,
+        expEn: '15.654 − 4.2 = 11.454. In subtraction, keep the least number of decimal places (1 decimal place like 4.2). Since 0.054 > 0.05, it rounds up to 11.5.',
+        expHi: '15.654 − 4.2 = 11.454। घटाने में न्यूनतम दशमलव अंक (1 अंक) रखते हैं, अतः सन्निकटन करने पर 11.5 प्राप्त होगा।'
+      },
+      {
+        id: 26, diff: 'Moderate', chapter: 'Ch 2', topic: 'Distance & Displacement',
+        en: 'An athlete completes 1.5 rounds on a circular track of radius R = 70 m. Find total distance and displacement. (Take π = 22/7)',
+        hi: 'एक धावक R = 70 m त्रिज्या के वृत्ताकार ट्रैक पर 1.5 चक्कर पूरा करता है। कुल दूरी तथा विस्थापन ज्ञात कीजिए। (π = 22/7 लें)',
+        opts: [
+          { en: 'Distance = 660 m, Displacement = 140 m', hi: 'दूरी = 660 m, विस्थापन = 140 m' },
+          { en: 'Distance = 440 m, Displacement = 70 m', hi: 'दूरी = 440 m, विस्थापन = 70 m' },
+          { en: 'Distance = 660 m, Displacement = 0 m', hi: 'दूरी = 660 m, विस्थापन = 0 m' },
+          { en: 'Distance = 220 m, Displacement = 140 m', hi: 'दूरी = 220 m, विस्थापन = 140 m' }
+        ],
+        ans: 0,
+        expEn: 'Distance = 1.5 × 2πR = 3 × (22/7) × 70 = 660 m. After 1 full round displacement is 0; remaining 0.5 round gives diameter = 2R = 140 m.',
+        expHi: 'दूरी = 1.5 × 2πR = 3 × (22/7) × 70 = 660 m। 1.5 चक्कर बाद धावक व्यास के विपरीत सिरे पर होगा, अतः विस्थापन = 2R = 140 m।'
+      },
+      {
+        id: 27, diff: 'Moderate', chapter: 'Ch 2', topic: 'Speed & Velocity',
+        en: 'If an object covers two equal distances with speeds of 12 km/h and 18 km/h respectively, what is its average speed?',
+        hi: 'यदि कोई वस्तु दो समान दूरियों को क्रमशः 12 km/h और 18 km/h की चाल से तय करती है, तो उसकी औसत चाल क्या होगी?',
+        opts: [
+          { en: '15 km/h', hi: '15 km/h' },
+          { en: '14.4 km/h', hi: '14.4 km/h' },
+          { en: '16 km/h', hi: '16 km/h' },
+          { en: '13.5 km/h', hi: '13.5 km/h' }
+        ],
+        ans: 1,
+        expEn: 'For equal distances, v_avg = 2v₁v₂ / (v₁ + v₂) = (2 × 12 × 18) / (12 + 18) = 432 / 30 = 14.4 km/h.',
+        expHi: 'समान दूरी के लिए औसत चाल = 2v₁v₂ / (v₁ + v₂) = (2 × 12 × 18) / 30 = 14.4 km/h।'
+      },
+      {
+        id: 28, diff: 'Moderate', chapter: 'Ch 2', topic: 'Calculus in Kinematics',
+        en: 'The displacement of a particle is given by x = 2 + 5t + 3t² (in SI units). What is its initial velocity (at t = 0)?',
+        hi: 'किसी कण का विस्थापन x = 2 + 5t + 3t² (SI मात्रक में) है। इसका प्रारंभिक वेग (t = 0 पर) क्या होगा?',
+        opts: [
+          { en: '6 m/s', hi: '6 m/s' },
+          { en: '2 m/s', hi: '2 m/s' },
+          { en: '5 m/s', hi: '5 m/s' },
+          { en: '3 m/s', hi: '3 m/s' }
+        ],
+        ans: 2,
+        expEn: 'Differentiate x with respect to t: v = dx/dt = 5 + 6t. At t = 0, initial velocity u = 5 + 6(0) = 5 m/s.',
+        expHi: 'अवकलन करने पर v = dx/dt = 5 + 6t। t = 0 रखने पर प्रारंभिक वेग u = 5 m/s प्राप्त होता है।'
+      },
+      {
+        id: 29, diff: 'Moderate', chapter: 'Ch 2', topic: 'Equations of Motion',
+        en: 'A particle moves in a straight line with constant acceleration. It changes its velocity from 10 m/s to 20 m/s while passing through a distance of 135 m in t seconds. Find t:',
+        hi: 'एक कण नियत त्वरण से सीधी रेखा में गति करता है। यह t सेकंड में 135 m की दूरी तय करते हुए अपना वेग 10 m/s से 20 m/s कर लेता है। समय t का मान है:',
+        opts: [
+          { en: '12 s', hi: '12 s' },
+          { en: '9 s', hi: '9 s' },
+          { en: '10 s', hi: '10 s' },
+          { en: '1.8 s', hi: '1.8 s' }
+        ],
+        ans: 1,
+        expEn: 'Fastest shortcut: s = [(u + v)/2] × t ⇒ 135 = [(10 + 20)/2] × t = 15t ⇒ t = 135 / 15 = 9 s.',
+        expHi: 'शॉर्टकट सूत्र: s = [(u + v)/2] × t ⇒ 135 = 15t ⇒ t = 9 सेकंड।'
+      },
+      {
+        id: 30, diff: 'Moderate', chapter: 'Ch 2', topic: 'Equations of Motion',
+        en: 'The distance travelled by a particle starting from rest and moving with an acceleration of (4/3) m/s² in the third second is:',
+        hi: 'विरामावस्था से प्रारंभ होकर (4/3) m/s² के त्वरण से गतिमान कण द्वारा तीसरे सेकंड में तय की गई दूरी है:',
+        opts: [
+          { en: '10/3 m', hi: '10/3 m' },
+          { en: '19/3 m', hi: '19/3 m' },
+          { en: '6 m', hi: '6 m' },
+          { en: '4 m', hi: '4 m' }
+        ],
+        ans: 0,
+        expEn: 'Using Sₙ = u + (a/2)(2n − 1) with u = 0, a = 4/3, n = 3: S₃ = 0 + (2/3)(6 − 1) = 10/3 m.',
+        expHi: 'सूत्र Sₙ = u + (a/2)(2n − 1) में u = 0, a = 4/3, n = 3 रखने पर S₃ = (2/3) × 5 = 10/3 m।'
+      },
+      {
+        id: 31, diff: 'Moderate', chapter: 'Ch 2', topic: 'Equations of Motion',
+        en: 'A car moving with speed u can be stopped within a minimum distance s by applying brakes. If its initial speed is doubled (2u) with the same retardation, the new stopping distance will be:',
+        hi: 'u चाल से चलती हुई एक कार ब्रेक लगाने पर न्यूनतम s दूरी में रुक जाती है। यदि उसी मंदन के साथ प्रारंभिक चाल दोगुनी (2u) कर दी जाए, तो रुकने की नई दूरी होगी:',
+        opts: [
+          { en: 's', hi: 's' },
+          { en: '2s', hi: '2s' },
+          { en: '4s', hi: '4s' },
+          { en: '8s', hi: '8s' }
+        ],
+        ans: 2,
+        expEn: 'Stopping distance s = u² / (2a₀) ⇒ s ∝ u². Doubling u makes stopping distance 2² = 4 times (4s).',
+        expHi: 'रुकने की दूरी s = u²/(2a₀) ⇒ s ∝ u²। चाल दोगुनी करने पर रुकने की दूरी 2² = 4 गुनी (4s) हो जाती है।'
+      },
+      {
+        id: 32, diff: 'Moderate', chapter: 'Ch 2', topic: 'Relative Motion (Trains)', isTrain: true,
+        en: 'Two trains of length 200 m and 350 m are running on parallel tracks in OPPOSITE directions at speeds of 54 km/h and 45 km/h respectively. In how much time will they cross each other completely?',
+        hi: '200 m तथा 350 m लंबी दो ट्रेनें समांतर पटरियों पर विपरीत दिशाओं में क्रमशः 54 km/h और 45 km/h की चाल से चल रही हैं। वे एक-दूसरे को कितने समय में पूरी तरह पार कर लेंगी?',
+        opts: [
+          { en: '18 s', hi: '18 s' },
+          { en: '20 s', hi: '20 s' },
+          { en: '22 s', hi: '22 s' },
+          { en: '19 s', hi: '19 s' }
+        ],
+        ans: 1,
+        expEn: 'Total distance = 200 + 350 = 550 m. Opposite relative speed = 54 + 45 = 99 km/h = 99 × (5/18) = 27.5 m/s. Time = 550 / 27.5 = 20 s.',
+        expHi: 'कुल दूरी = 200 + 350 = 550 m। विपरीत दिशा में सापेक्ष चाल = 54 + 45 = 99 km/h = 27.5 m/s। समय = 550 / 27.5 = 20 सेकंड।'
+      },
+      {
+        id: 33, diff: 'Moderate', chapter: 'Ch 2', topic: 'Relative Motion (Trains)',
+        en: 'If an object moves towards a plane mirror with velocity v, with what relative speed does its image appear to approach the object?',
+        hi: 'यदि कोई वस्तु v वेग से समतल दर्पण की ओर गति करती है, तो उसका प्रतिबिंब वस्तु की ओर किस सापेक्ष चाल से आता हुआ प्रतीत होगा?',
+        opts: [
+          { en: 'v/2', hi: 'v/2' },
+          { en: 'v', hi: 'v' },
+          { en: '2v', hi: '2v' },
+          { en: '4v', hi: '4v' }
+        ],
+        ans: 2,
+        expEn: 'Object moves with +v and image moves in opposite direction with −v. Relative speed = v − (−v) = 2v.',
+        expHi: 'वस्तु का वेग = +v और प्रतिबिंब का वेग = −v (विपरीत दिशा)। अतः सापेक्ष चाल = v − (−v) = 2v।'
+      },
+      {
+        id: 34, diff: 'Moderate', chapter: 'Ch 2', topic: 'Scalars & Vectors',
+        en: 'At what angle between two equal vectors is the magnitude of their resultant equal to the magnitude of either vector?',
+        hi: 'दो समान सदिशों के बीच किस कोण पर उनके परिणामी का परिमाण प्रत्येक सदिश के परिमाण के बराबर होता है?',
+        opts: [
+          { en: '60°', hi: '60°' },
+          { en: '90°', hi: '90°' },
+          { en: '120°', hi: '120°' },
+          { en: '180°', hi: '180°' }
+        ],
+        ans: 2,
