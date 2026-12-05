@@ -998,3 +998,910 @@
           { en: '180°', hi: '180°' }
         ],
         ans: 2,
+        expEn: 'For two equal vectors P, R = 2P cos(θ/2). Setting R = P gives cos(θ/2) = 1/2 ⇒ θ/2 = 60° ⇒ θ = 120°.',
+        expHi: 'दो समान सदिशों के लिए R = 2P cos(θ/2)। R = P रखने पर cos(θ/2) = 1/2 ⇒ θ = 120° प्राप्त होता है।'
+      },
+
+      // -------- HARD (Q35 - Q50) --------
+      {
+        id: 35, diff: 'Hard', chapter: 'Ch 1', topic: 'Dimensions',
+        en: 'In the equation v = at + b / (t + c), where v is velocity and t is time, what are the dimensions of a, b, and c respectively?',
+        hi: 'समीकरण v = at + b / (t + c) में (जहाँ v = वेग, t = समय), a, b तथा c की विमाएँ क्रमशः हैं:',
+        opts: [
+          { en: '[LT⁻²], [L], [T]', hi: '[LT⁻²], [L], [T]' },
+          { en: '[L²], [T], [LT²]', hi: '[L²], [T], [LT²]' },
+          { en: '[LT²], [LT], [L]', hi: '[LT²], [LT], [L]' },
+          { en: '[L], [LT], [T²]', hi: '[L], [LT], [T²]' }
+        ],
+        ans: 0,
+        expEn: 'By Principle of Homogeneity: [c] = [t] = [T]; [at] = [v] ⇒ [a] = [LT⁻²]; [b]/[T] = [LT⁻¹] ⇒ [b] = [L].',
+        expHi: 'समघातीयता के सिद्धांत से: [c] = [T], [a] = [v]/[t] = [LT⁻²], तथा [b] = [v][t] = [L]।'
+      },
+      {
+        id: 36, diff: 'Hard', chapter: 'Ch 1', topic: 'Dimensions',
+        en: "Which of the following physical quantities has the SAME dimensional formula as Planck's constant (h)?",
+        hi: 'निम्नलिखित में से किस भौतिक राशि का विमीय सूत्र प्लांक नियतांक (h) के समान है?',
+        opts: [
+          { en: 'Linear momentum', hi: 'रेखीय संवेग' },
+          { en: 'Angular momentum', hi: 'कोणीय संवेग' },
+          { en: 'Torque', hi: 'बल आघूर्ण' },
+          { en: 'Energy density', hi: 'ऊर्जा घनत्व' }
+        ],
+        ans: 1,
+        expEn: "Planck's constant h = E/ν = [ML²T⁻²]/[T⁻¹] = [M¹ L² T⁻¹], which is identical to Angular Momentum L = mvr = [M¹ L² T⁻¹].",
+        expHi: 'प्लांक नियतांक h = E/ν तथा कोणीय संवेग L = mvr दोनों की विमा [M¹ L² T⁻¹] होती है।'
+      },
+      {
+        id: 37, diff: 'Hard', chapter: 'Ch 1', topic: 'Errors in Measurement',
+        en: 'A physical quantity is given by P = (a³ b²) / (√c · d). The percentage errors in a, b, c, and d are 1%, 3%, 4%, and 2% respectively. Find the maximum percentage error in P.',
+        hi: 'एक भौतिक राशि P = (a³ b²) / (√c · d) है। a, b, c और d में प्रतिशत त्रुटियाँ क्रमशः 1%, 3%, 4% और 2% हैं। P में अधिकतम प्रतिशत त्रुटि ज्ञात करें।',
+        opts: [
+          { en: '13%', hi: '13%' },
+          { en: '11%', hi: '11%' },
+          { en: '10%', hi: '10%' },
+          { en: '14%', hi: '14%' }
+        ],
+        ans: 0,
+        expEn: '% error in P = 3(%a) + 2(%b) + ½(%c) + 1(%d) = 3(1%) + 2(3%) + ½(4%) + 1(2%) = 3 + 6 + 2 + 2 = 13%.',
+        expHi: 'P में कुल प्रतिशत त्रुटि = 3(1%) + 2(3%) + ½(4%) + 1(2%) = 3 + 6 + 2 + 2 = 13%।'
+      },
+      {
+        id: 38, diff: 'Hard', chapter: 'Ch 1', topic: 'Errors in Measurement',
+        en: 'If the error in measuring the kinetic energy of a body is 6% (mass is constant), what is the percentage error in measuring its velocity?',
+        hi: 'यदि किसी पिंड की गतिज ऊर्जा के मापन में त्रुटि 6% है (द्रव्यमान नियत है), तो उसके वेग के मापन में प्रतिशत त्रुटि कितनी है?',
+        opts: [
+          { en: '3%', hi: '3%' },
+          { en: '12%', hi: '12%' },
+          { en: '6%', hi: '6%' },
+          { en: '1.5%', hi: '1.5%' }
+        ],
+        ans: 0,
+        expEn: 'K = ½mv² ⇒ %K = 2(%v) ⇒ 6% = 2(%v) ⇒ %v = 3%.',
+        expHi: 'K = ½mv² से %K = 2(%v) ⇒ 6% = 2(%v) ⇒ %v = 3%।'
+      },
+      {
+        id: 39, diff: 'Hard', chapter: 'Ch 1', topic: 'Dimensions',
+        en: 'Which of the following combinations does NOT have the dimensions of Time [M⁰ L⁰ T¹]?',
+        hi: 'निम्नलिखित में से किस संयोजन का विमीय सूत्र समय [M⁰ L⁰ T¹] के समान नहीं है?',
+        opts: [
+          { en: 'RC (Resistance × Capacitance)', hi: 'RC (प्रतिरोध × धारिता)' },
+          { en: 'L / R (Inductance / Resistance)', hi: 'L / R (प्रेरकत्व / प्रतिरोध)' },
+          { en: '√(LC)', hi: '√(LC)' },
+          { en: 'R / L (Resistance / Inductance)', hi: 'R / L (प्रतिरोध / प्रेरकत्व)' }
+        ],
+        ans: 3,
+        expEn: 'RC, L/R, and √(LC) are all time constants with dimension [T]. Therefore R/L is the reciprocal of time and has dimension [T⁻¹] (frequency).',
+        expHi: 'RC, L/R और √(LC) तीनों समय नियतांक हैं जिनकी विमा [T] होती है। अतः R/L की विमा [T⁻¹] (आवृत्ति) होगी, समय नहीं।'
+      },
+      {
+        id: 40, diff: 'Hard', chapter: 'Ch 2', topic: 'Calculus in Kinematics',
+        en: 'A force acts on a 1 kg block so that its position as a function of time is x = 3t² + 5 (in SI units). Find the work done by this force in the first 5 seconds.',
+        hi: '1 kg के एक गुटके पर एक बल इस प्रकार कार्य करता है कि समय के फलन के रूप में उसकी स्थिति x = 3t² + 5 (SI मात्रक में) है। प्रथम 5 सेकंड में बल द्वारा किया गया कार्य ज्ञात कीजिए।',
+        opts: [
+          { en: '450 J', hi: '450 J' },
+          { en: '300 J', hi: '300 J' },
+          { en: '600 J', hi: '600 J' },
+          { en: '900 J', hi: '900 J' }
+        ],
+        ans: 0,
+        expEn: 'v = dx/dt = 6t. At t = 0, v₁ = 0; at t = 5 s, v₂ = 30 m/s. By Work–Energy Theorem: W = ½m(v₂² − v₁²) = ½(1)(30² − 0) = 450 J.',
+        expHi: 'v = dx/dt = 6t। t = 0 पर v₁ = 0 तथा t = 5 s पर v₂ = 30 m/s। कार्य-ऊर्जा प्रमेय से W = ½ × 1 × (900 − 0) = 450 J।'
+      },
+      {
+        id: 41, diff: 'Hard', chapter: 'Ch 2', topic: 'Calculus in Kinematics',
+        en: 'The displacement of a particle is given by x⃗ = 2î + 3t²k̂ (in SI units). What is the magnitude and direction of its acceleration?',
+        hi: 'किसी कण का विस्थापन x⃗ = 2î + 3t²k̂ (SI मात्रक में) द्वारा दिया गया है। इसके त्वरण का परिमाण तथा दिशा क्या होगी?',
+        opts: [
+          { en: '2 m/s² along Y-axis', hi: 'Y-अक्ष के अनुदिश 2 m/s²' },
+          { en: '5 m/s² along Y-axis', hi: 'Y-अक्ष के अनुदिश 5 m/s²' },
+          { en: '6 m/s² along Z-axis', hi: 'Z-अक्ष के अनुदिश 6 m/s²' },
+          { en: '8 m/s² along Z-axis', hi: 'Z-अक्ष के अनुदिश 8 m/s²' }
+        ],
+        ans: 2,
+        expEn: 'v⃗ = dx⃗/dt = 0î + 6tk̂ = 6tk̂. Differentiating again: a⃗ = dv⃗/dt = 6k̂ m/s², which is 6 m/s² along Z-axis.',
+        expHi: 'पहला अवकलन v⃗ = 6tk̂ तथा दूसरा अवकलन a⃗ = 6k̂ m/s²। चूँकि k̂, Z-अक्ष का एकांक सदिश है, अतः त्वरण Z-अक्ष के अनुदिश 6 m/s² है।'
+      },
+      {
+        id: 42, diff: 'Hard', chapter: 'Ch 2', topic: 'Calculus in Kinematics',
+        en: 'At any instant t, the displacement of a particle is x(t) = 2t − 1 (in SI units) under a constant force of 5 N. What is the instantaneous power?',
+        hi: 'किसी क्षण t पर 5 N के नियत बल के अंतर्गत किसी कण का विस्थापन x(t) = 2t − 1 (SI मात्रक में) है। तात्क्षणिक शक्ति का मान क्या होगा?',
+        opts: [
+          { en: '10 W', hi: '10 W' },
+          { en: '5 W', hi: '5 W' },
+          { en: '2.5 W', hi: '2.5 W' },
+          { en: '20 W', hi: '20 W' }
+        ],
+        ans: 0,
+        expEn: 'Instantaneous velocity v = dx/dt = d(2t − 1)/dt = 2 m/s. Instantaneous power P = F × v = 5 × 2 = 10 W.',
+        expHi: 'तात्क्षणिक वेग v = dx/dt = 2 m/s। अतः तात्क्षणिक शक्ति P = F × v = 5 × 2 = 10 W।'
+      },
+      {
+        id: 43, diff: 'Hard', chapter: 'Ch 2', topic: 'Motion Under Gravity',
+        en: 'A ball initially at rest is dropped from height h above the floor and bounces repeatedly vertically. If the coefficient of restitution is e = 0.5, the total distance travelled before it comes to rest is:',
+        hi: 'विरामावस्था से एक गेंद को फर्श से h ऊँचाई से गिराया जाता है और वह बार-बार ऊर्ध्वाधर उछलती है। यदि प्रत्यावस्थान गुणांक e = 0.5 है, तो रुकने से पहले गेंद द्वारा तय कुल दूरी होगी:',
+        opts: [
+          { en: '8h / 3', hi: '8h / 3' },
+          { en: '5h / 3', hi: '5h / 3' },
+          { en: '3h', hi: '3h' },
+          { en: '2h', hi: '2h' }
+        ],
+        ans: 1,
+        expEn: 'H_total = h(1 + e²)/(1 − e²). Put e = 0.5 ⇒ e² = 1/4 ⇒ H_total = h(5/4)/(3/4) = 5h/3.',
+        expHi: 'सूत्र H_total = h(1 + e²)/(1 − e²) में e² = 1/4 रखने पर H_total = h(5/4)/(3/4) = 5h/3 प्राप्त होता है।'
+      },
+      {
+        id: 44, diff: 'Hard', chapter: 'Ch 2', topic: 'Motion Under Gravity',
+        en: 'A ball attains 100 m of maximum height when thrown vertically upward. What is its initial velocity? (Take g = 9.8 m/s²)',
+        hi: 'ऊर्ध्वाधर ऊपर की ओर फेंकी गई एक गेंद 100 m की अधिकतम ऊँचाई प्राप्त करती है। गेंद का प्रारंभिक वेग क्या होगा? (g = 9.8 m/s² लें)',
+        opts: [
+          { en: '9.8 m/s', hi: '9.8 m/s' },
+          { en: '19.6 m/s', hi: '19.6 m/s' },
+          { en: '29.4 m/s', hi: '29.4 m/s' },
+          { en: '44.27 m/s', hi: '44.27 m/s' }
+        ],
+        ans: 3,
+        expEn: 'From H = u²/(2g) ⇒ u = √(2gH) = √(2 × 9.8 × 100) = √1960 ≈ 44.27 m/s.',
+        expHi: 'सूत्र H = u²/(2g) से u = √(2 × 9.8 × 100) = √1960 ≈ 44.27 m/s।'
+      },
+      {
+        id: 45, diff: 'Hard', chapter: 'Ch 2', topic: 'Impossible Graphs', isGraph: true,
+        en: 'Identify which of the following Position–Time (x–t) graphs is PHYSICALLY IMPOSSIBLE for a particle moving in one dimension:',
+        hi: 'पहचानिए कि एकविमीय गति करते किसी कण के लिए निम्नलिखित में से कौन-सा स्थिति–समय (x–t) ग्राफ भौतिक रूप से असंभव (Impossible) है:',
+        opts: [
+          { en: 'Graph (A)', hi: 'ग्राफ (A)', svg: SVG_Q45_A },
+          { en: 'Graph (B)', hi: 'ग्राफ (B)', svg: SVG_Q45_B },
+          { en: 'Graph (C)', hi: 'ग्राफ (C)', svg: SVG_Q45_C },
+          { en: 'Graph (D)', hi: 'ग्राफ (D)', svg: SVG_Q45_D }
+        ],
+        ans: 2,
+        expEn: 'Graph (C) is IMPOSSIBLE because a vertical line cuts the curve at two points, meaning the particle occupies two different positions at the exact same instant of time t.',
+        expHi: 'ग्राफ (C) असंभव है क्योंकि एक ही समय t पर कण की दो अलग-अलग स्थितियाँ दिखाई गई हैं, जो भौतिक रूप से असंभव है।'
+      },
+      {
+        id: 46, diff: 'Hard', chapter: 'Ch 2', topic: 'Impossible Graphs', isGraph: true,
+        en: 'Which of the following kinematics graphs is IMPOSSIBLE in nature?',
+        hi: 'निम्नलिखित में से कौन-सा गतिकी ग्राफ प्रकृति में असंभव (Impossible) है?',
+        opts: [
+          { en: 'Graph (A)', hi: 'ग्राफ (A)', svg: SVG_Q46_A },
+          { en: 'Graph (B)', hi: 'ग्राफ (B)', svg: SVG_Q46_B },
+          { en: 'Graph (C)', hi: 'ग्राफ (C)', svg: SVG_Q46_C },
+          { en: 'Graph (D)', hi: 'ग्राफ (D)', svg: SVG_Q46_D }
+        ],
+        ans: 0,
+        expEn: 'Graph (A) is IMPOSSIBLE because total path length (Distance) of a moving body can NEVER decrease with time. (Displacement in Graph B can return to zero.)',
+        expHi: 'ग्राफ (A) असंभव है क्योंकि किसी गतिमान वस्तु द्वारा तय की गई दूरी (Distance) समय के साथ कभी घट नहीं सकती। (विस्थापन घटकर शून्य हो सकता है।)'
+      },
+      {
+        id: 47, diff: 'Hard', chapter: 'Ch 2', topic: 'Impossible Graphs', isGraph: true,
+        en: 'Which of the following graphs CANNOT represent real physical motion of an object?',
+        hi: 'निम्नलिखित में से कौन-सा ग्राफ किसी वस्तु की वास्तविक भौतिक गति को प्रदर्शित नहीं कर सकता?',
+        opts: [
+          { en: 'Graph (A)', hi: 'ग्राफ (A)', svg: SVG_Q47_A },
+          { en: 'Graph (B)', hi: 'ग्राफ (B)', svg: SVG_Q47_B },
+          { en: 'Graph (C)', hi: 'ग्राफ (C)', svg: SVG_Q47_C },
+          { en: 'Graph (D)', hi: 'ग्राफ (D)', svg: SVG_Q47_D }
+        ],
+        ans: 1,
+        expEn: 'Graph (B) shows a vertical straight line on an x–t graph (angle 90° with time axis), implying slope = tan 90° = ∞ (infinite velocity), which is physically impossible.',
+        expHi: 'ग्राफ (B) में x–t ग्राफ समय अक्ष के लंबवत (90°) है, जिसका अर्थ अनंत वेग (v = tan 90° = ∞) है, जो भौतिक रूप से असंभव है।'
+      },
+      {
+        id: 48, diff: 'Hard', chapter: 'Ch 2', topic: 'Graphs', isGraph: true,
+        stemSvg: SVG_Q48_STEM,
+        en: 'In the given Position–Time (x–t) graph, two particles A and B make angles 30° and 60° respectively with the time axis. The ratio of their velocities v_A : v_B is:',
+        hi: 'दिए गए स्थिति–समय (x–t) ग्राफ में दो कण A तथा B समय अक्ष से क्रमशः 30° और 60° का कोण बनाते हैं। उनके वेगों का अनुपात v_A : v_B होगा:',
+        opts: [
+          { en: '1 : 3', hi: '1 : 3' },
+          { en: '3 : 1', hi: '3 : 1' },
+          { en: '1 : √3', hi: '1 : √3' },
+          { en: '√3 : 1', hi: '√3 : 1' }
+        ],
+        ans: 0,
+        expEn: 'On an x–t graph, velocity = slope = tan θ. Therefore v_A / v_B = tan 30° / tan 60° = (1/√3) / √3 = 1/3 (i.e. 1 : 3).',
+        expHi: 'x–t ग्राफ में वेग = ढाल = tan θ। अतः v_A / v_B = tan 30° / tan 60° = (1/√3) / √3 = 1 : 3।'
+      },
+      {
+        id: 49, diff: 'Hard', chapter: 'Ch 2', topic: 'Relative Motion (Trains)', isTrain: true,
+        en: 'Two trains of lengths 150 m and 250 m are running on parallel tracks in the SAME direction at speeds of 90 km/h and 54 km/h respectively. How much time will the faster train take to completely overtake the slower train?',
+        hi: '150 m और 250 m लंबी दो ट्रेनें समांतर पटरियों पर एक ही दिशा (Same Direction) में क्रमशः 90 km/h और 54 km/h की चाल से चल रही हैं। तेज ट्रेन को धीमी ट्रेन को पूरी तरह पार करने में कितना समय लगेगा?',
+        opts: [
+          { en: '25 s', hi: '25 s' },
+          { en: '30 s', hi: '30 s' },
+          { en: '40 s', hi: '40 s' },
+          { en: '50 s', hi: '50 s' }
+        ],
+        ans: 2,
+        expEn: 'Total distance = 150 + 250 = 400 m. Same direction relative speed = |90 − 54| = 36 km/h = 36 × (5/18) = 10 m/s. Time = 400 / 10 = 40 s.',
+        expHi: 'कुल दूरी = 150 + 250 = 400 m। एक ही दिशा में सापेक्ष चाल = 90 − 54 = 36 km/h = 10 m/s। समय = 400 / 10 = 40 सेकंड।'
+      },
+      {
+        id: 50, diff: 'Hard', chapter: 'Ch 2', topic: 'Scalars & Vectors',
+        en: 'Let a⃗ = 2î − 3ĵ + 4k̂, b⃗ = 7î + 2ĵ − 3k̂, and c⃗ = î + ĵ + k̂. Find the value of a⃗ · (b⃗ × c⃗).',
+        hi: 'यदि a⃗ = 2î − 3ĵ + 4k̂, b⃗ = 7î + 2ĵ − 3k̂ तथा c⃗ = î + ĵ + k̂ हो, तो a⃗ · (b⃗ × c⃗) का मान ज्ञात कीजिए।',
+        opts: [
+          { en: '40', hi: '40' },
+          { en: '0', hi: '0' },
+          { en: '60', hi: '60' },
+          { en: '85', hi: '85' }
+        ],
+        ans: 2,
+        expEn: 'b⃗ × c⃗ = (2 − (−3))î − (7 − (−3))ĵ + (7 − 2)k̂ = 5î − 10ĵ + 5k̂. Dot product with a⃗: (2)(5) + (−3)(−10) + (4)(5) = 10 + 30 + 20 = 60.',
+        expHi: 'पहले b⃗ × c⃗ = 5î − 10ĵ + 5k̂। अब a⃗ के साथ अदिश गुणनफल: (2)(5) + (−3)(−10) + (4)(5) = 10 + 30 + 20 = 60।'
+      }
+    ];
+
+    // ==================== STATE ====================
+    const TOTAL_SECONDS = 50 * 60;
+    const state = {
+      studentName: '',
+      studentRoll: '',
+      lang: 'both',
+      currentIdx: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      visited: new Array(QUESTIONS.length).fill(false),
+      marked: new Array(QUESTIONS.length).fill(false),
+      secondsLeft: TOTAL_SECONDS,
+      timerId: null,
+      submitted: false,
+      startTimeMs: 0,
+      timeTakenSec: 0,
+      solFilter: 'all',
+      charts: { diff: null, topic: null }
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // ==================== DOM HELPERS ====================
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const box = $('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function setLanguage(mode) {
+      state.lang = mode;
+      document.body.classList.remove('lang-both', 'lang-hi', 'lang-en');
+      document.body.classList.add('lang-' + mode);
+      const map = { both: 'langBothBtn', hi: 'langHiBtn', en: 'langEnBtn' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = $(id);
+        if (!el) return;
+        if (k === mode) {
+          el.className = 'px-2.5 py-1 rounded-md bg-white text-blue-900';
+        } else {
+          el.className = 'px-2.5 py-1 rounded-md text-blue-100 hover:text-white';
+        }
+      });
+      document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
+        const active = btn.dataset.langMobile === mode;
+        btn.className = active
+          ? 'mobile-lang-btn px-2.5 py-1 rounded-md bg-blue-700 text-white font-semibold'
+          : 'mobile-lang-btn px-2.5 py-1 rounded-md bg-blue-100 text-blue-900 font-semibold';
+      });
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    // ==================== EXAM FLOW ====================
+    function startExam() {
+      const nameVal = $('studentNameInput').value.trim();
+      if (!nameVal) {
+        $('nameErrorMsg').classList.remove('hidden');
+        $('studentNameInput').focus();
+        return;
+      }
+      $('nameErrorMsg').classList.add('hidden');
+      state.studentName = nameVal;
+      state.studentRoll = $('studentRollInput').value.trim() || 'Airforce Group X';
+      state.currentIdx = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.visited = new Array(QUESTIONS.length).fill(false);
+      state.marked = new Array(QUESTIONS.length).fill(false);
+      state.secondsLeft = TOTAL_SECONDS;
+      state.submitted = false;
+      state.startTimeMs = Date.now();
+
+      $('desktopStudentName').textContent = state.studentName;
+      $('desktopStudentRoll').textContent = state.studentRoll;
+      $('mobileStudentBadge').textContent = `${state.studentName} • ${state.studentRoll}`;
+
+      $('startView').classList.add('hidden');
+      $('resultView').classList.add('hidden');
+      $('examView').classList.remove('hidden');
+      $('headerTimerBox').classList.remove('hidden');
+      $('headerTimerBox').classList.add('flex');
+      $('headerSubmitBtn').classList.remove('hidden');
+
+      startTimer();
+      goToQuestion(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        if (state.submitted) {
+          clearInterval(state.timerId);
+          return;
+        }
+        state.secondsLeft--;
+        updateTimerUI();
+        if (state.secondsLeft <= 0) {
+          clearInterval(state.timerId);
+          showToast('Time is up! Submitting test automatically...');
+          finalizeTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const el = $('timerDisplay');
+      const box = $('headerTimerBox');
+      el.textContent = formatMMSS(Math.max(0, state.secondsLeft));
+      box.classList.remove('text-blue-900', 'text-amber-700', 'text-rose-700', 'bg-rose-50');
+      if (state.secondsLeft <= 300) {
+        box.classList.add('text-rose-700', 'bg-rose-50');
+      } else if (state.secondsLeft <= 600) {
+        box.classList.add('text-amber-700');
+      } else {
+        box.classList.add('text-blue-900');
+      }
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIdx = idx;
+      state.visited[idx] = true;
+      renderQuestion();
+      renderPalettes();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIdx];
+      $('qNumberBadge').textContent = `Q ${q.id} / ${QUESTIONS.length}`;
+      $('qTopicBadge').textContent = `${q.chapter} • ${q.topic}`;
+
+      const diffEl = $('qDifficultyBadge');
+      if (q.diff === 'Easy') {
+        diffEl.textContent = 'Easy / आसान';
+        diffEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      } else if (q.diff === 'Moderate') {
+        diffEl.textContent = 'Moderate / मध्यम';
+        diffEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+      } else {
+        diffEl.textContent = 'Hard / कठिन';
+        diffEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+      }
+
+      $('qTextEn').textContent = `Q${q.id}. ${q.en}`;
+      $('qTextHi').textContent = `प्र${q.id}. ${q.hi}`;
+
+      // Stem SVG (if present)
+      const stemBox = $('qStemSvgContainer');
+      if (q.stemSvg) {
+        stemBox.innerHTML = q.stemSvg;
+        stemBox.classList.remove('hidden');
+      } else {
+        stemBox.innerHTML = '';
+        stemBox.classList.add('hidden');
+      }
+
+      // Options (2x2 grid if visual SVG options, else 1-col / 2-col responsive)
+      const optBox = $('optionsContainer');
+      const hasSvgOpts = q.opts.some(o => o.svg);
+      optBox.className = hasSvgOpts
+        ? 'mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5'
+        : 'mt-5 grid grid-cols-1 gap-2.5';
+
+      const selected = state.answers[state.currentIdx];
+      optBox.innerHTML = q.opts.map((opt, oi) => {
+        const isSel = selected === oi;
+        return `
+          <button type="button" data-opt-idx="${oi}" class="option-card text-left w-full p-3.5 rounded-xl border-2 ${isSel ? 'option-selected' : 'border-slate-200 bg-white'}">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-800 border border-blue-200'}">${LETTERS[oi]}</span>
+              <div class="flex-1 min-w-0">
+                <div class="en-text text-sm sm:text-base font-semibold text-slate-800">${opt.en}</div>
+                <div class="hi-text text-sm sm:text-base font-medium text-blue-950 ${opt.en === opt.hi ? 'hidden' : ''}">${opt.hi}</div>
+                ${opt.svg ? `<div class="mt-2 svg-graph-box">${opt.svg}</div>` : ''}
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+
+      optBox.querySelectorAll('button[data-opt-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.answers[state.currentIdx] = Number(btn.dataset.optIdx);
+          renderQuestion();
+          renderPalettes();
+        });
+      });
+
+      $('prevBtn').disabled = state.currentIdx === 0;
+      $('nextBtn').textContent = state.currentIdx === QUESTIONS.length - 1
+        ? 'Save & Review / पूर्ण'
+        : 'Save & Next / अगला →';
+      $('markReviewBtn').textContent = state.marked[state.currentIdx] ? 'Unmark Review' : 'Mark Review';
+    }
+
+    function getPaletteColor(i) {
+      if (state.marked[i]) return 'bg-purple-600 text-white border-purple-700';
+      if (state.answers[i] !== null) return 'bg-emerald-500 text-white border-emerald-600';
+      if (state.visited[i]) return 'bg-rose-500 text-white border-rose-600';
+      return 'bg-slate-100 text-slate-700 border-slate-300';
+    }
+
+    function renderPalettes() {
+      let ans = 0, notAns = 0, rev = 0, unvis = 0;
+      QUESTIONS.forEach((_, i) => {
+        if (state.marked[i]) rev++;
+        if (state.answers[i] !== null) ans++;
+        else if (state.visited[i]) notAns++;
+        else unvis++;
+      });
+      $('countAns').textContent = ans;
+      $('countNotAns').textContent = notAns;
+      $('countReview').textContent = rev;
+      $('countUnvisited').textContent = unvis;
+      $('mobileAnsweredCount').textContent = ans;
+
+      const buildRange = (start, end, containerId) => {
+        const el = $(containerId);
+        let html = '';
+        for (let i = start; i <= end; i++) {
+          const cur = i === state.currentIdx ? 'palette-current' : '';
+          html += `<button type="button" data-qidx="${i}" class="palette-btn h-8 rounded-lg border text-xs font-bold ${getPaletteColor(i)} ${cur}">${i + 1}</button>`;
+        }
+        el.innerHTML = html;
+        el.querySelectorAll('button[data-qidx]').forEach(b => {
+          b.addEventListener('click', () => goToQuestion(Number(b.dataset.qidx)));
+        });
+      };
+
+      buildRange(0, 16, 'paletteEasy');
+      buildRange(17, 33, 'paletteModerate');
+      buildRange(34, 49, 'paletteHard');
+
+      // Mobile modal grid
+      const mob = $('mobilePaletteGrid');
+      mob.innerHTML = QUESTIONS.map((_, i) => {
+        const cur = i === state.currentIdx ? 'palette-current' : '';
+        return `<button type="button" data-qidx="${i}" class="palette-btn h-9 rounded-lg border text-xs font-bold ${getPaletteColor(i)} ${cur}">${i + 1}</button>`;
+      }).join('');
+      mob.querySelectorAll('button[data-qidx]').forEach(b => {
+        b.addEventListener('click', () => {
+          goToQuestion(Number(b.dataset.qidx));
+          $('mobilePaletteModal').classList.add('hidden');
+        });
+      });
+    }
+
+    function openSubmitModal() {
+      const ans = state.answers.filter(a => a !== null).length;
+      const rev = state.marked.filter(Boolean).length;
+      $('modalAnsCount').textContent = ans;
+      $('modalUnansCount').textContent = QUESTIONS.length - ans;
+      $('modalRevCount').textContent = rev;
+      $('submitModal').classList.remove('hidden');
+    }
+
+    // ==================== EVALUATION & RESULTS ====================
+    function computeResults() {
+      let correct = 0, wrong = 0, unattempted = 0;
+      const byDiff = {
+        Easy: { c: 0, w: 0, u: 0, total: 0 },
+        Moderate: { c: 0, w: 0, u: 0, total: 0 },
+        Hard: { c: 0, w: 0, u: 0, total: 0 }
+      };
+      const byTopic = {};
+
+      QUESTIONS.forEach((q, i) => {
+        const chosen = state.answers[i];
+        byDiff[q.diff].total++;
+        if (!byTopic[q.topic]) byTopic[q.topic] = { c: 0, w: 0, u: 0, total: 0 };
+        byTopic[q.topic].total++;
+
+        if (chosen === null) {
+          unattempted++;
+          byDiff[q.diff].u++;
+          byTopic[q.topic].u++;
+        } else if (chosen === q.ans) {
+          correct++;
+          byDiff[q.diff].c++;
+          byTopic[q.topic].c++;
+        } else {
+          wrong++;
+          byDiff[q.diff].w++;
+          byTopic[q.topic].w++;
+        }
+      });
+
+      const netScore = Number((correct * 1 - wrong * 0.25).toFixed(2));
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      return { correct, wrong, unattempted, netScore, attempted, accuracy, byDiff, byTopic };
+    }
+
+    function finalizeTest() {
+      if (state.submitted) return;
+      state.submitted = true;
+      if (state.timerId) clearInterval(state.timerId);
+      state.timeTakenSec = Math.min(TOTAL_SECONDS, Math.max(1, TOTAL_SECONDS - state.secondsLeft));
+
+      $('submitModal').classList.add('hidden');
+      $('mobilePaletteModal').classList.add('hidden');
+      $('examView').classList.add('hidden');
+      $('headerTimerBox').classList.add('hidden');
+      $('headerSubmitBtn').classList.add('hidden');
+      $('resultView').classList.remove('hidden');
+
+      renderResultsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderResultsView() {
+      const res = computeResults();
+      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+      $('resStudentHeading').textContent = `${state.studentName} — Scorecard`;
+      $('resMetaSub').textContent = `Batch/Roll: ${state.studentRoll} • Submitted: ${nowStr} • Airforce Group X Physics (50Q / 50M)`;
+      $('resNetScore').textContent = res.netScore.toFixed(2);
+      $('resCorrect').textContent = res.correct;
+      $('resWrong').textContent = res.wrong;
+      $('resUnattempted').textContent = res.unattempted;
+      $('resAccuracy').textContent = `${res.accuracy}%`;
+      $('resTimeTaken').textContent = formatMMSS(state.timeTakenSec);
+
+      // Performance Remark & Weak Topics
+      const weakTopics = Object.entries(res.byTopic)
+        .filter(([_, d]) => (d.c / d.total) < 0.6)
+        .map(([name]) => name);
+
+      const remarkBox = $('resRemarkBox');
+      let tierText = '';
+      if (res.netScore >= 38) {
+        remarkBox.className = 'rounded-xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm';
+        tierText = '<strong>Excellent / उत्कृष्ट प्रदर्शन (Selection Ready):</strong> Strong command across Units, Dimensions, Calculus, Trains & Impossible Graphs!';
+      } else if (res.netScore >= 25) {
+        remarkBox.className = 'rounded-xl p-4 border bg-blue-50 border-blue-200 text-blue-950 text-sm';
+        tierText = '<strong>Good / अच्छा प्रदर्शन:</strong> Solid foundation. Focus on reducing negative marks (−0.25) and revising Hard-level traps.';
+      } else {
+        remarkBox.className = 'rounded-xl p-4 border bg-amber-50 border-amber-200 text-amber-950 text-sm';
+        tierText = '<strong>Needs Revision / पुनरावृत्ति आवश्यक:</strong> Revise formulas from both PDFs and practice step-by-step numericals below.';
+      }
+      remarkBox.innerHTML = `${tierText}<div class="mt-1.5 text-xs sm:text-sm"><strong>Focus Topics (सुधार के क्षेत्र):</strong> ${weakTopics.length ? weakTopics.join(', ') : 'None — Great consistency across all topics!'}</div>`;
+
+      renderCharts(res);
+      renderSolutionsList();
+    }
+
+    function renderCharts(res) {
+      if (typeof Chart === 'undefined') return;
+      if (state.charts.diff) state.charts.diff.destroy();
+      if (state.charts.topic) state.charts.topic.destroy();
+
+      state.charts.diff = new Chart($('difficultyChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Easy (Q1-17)', 'Moderate (Q18-34)', 'Hard (Q35-50)'],
+          datasets: [
+            { label: 'Correct', data: [res.byDiff.Easy.c, res.byDiff.Moderate.c, res.byDiff.Hard.c], backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'Wrong', data: [res.byDiff.Easy.w, res.byDiff.Moderate.w, res.byDiff.Hard.w], backgroundColor: '#ef4444', borderRadius: 6 },
+            { label: 'Skipped', data: [res.byDiff.Easy.u, res.byDiff.Moderate.u, res.byDiff.Hard.u], backgroundColor: '#cbd5e1', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, ticks: { stepSize: 4 } } }
+        }
+      });
+
+      const topicNames = Object.keys(res.byTopic);
+      const topicAcc = topicNames.map(t => Math.round((res.byTopic[t].c / res.byTopic[t].total) * 100));
+
+      state.charts.topic = new Chart($('topicChart'), {
+        type: 'bar',
+        data: {
+          labels: topicNames,
+          datasets: [{
+            label: 'Score %',
+            data: topicAcc,
+            backgroundColor: topicAcc.map(v => v >= 70 ? '#2563eb' : v >= 45 ? '#f59e0b' : '#ef4444'),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } }, y: { ticks: { font: { size: 10 } } } }
+        }
+      });
+    }
+
+    function renderSolutionsList() {
+      const container = $('solutionsList');
+      const filtered = QUESTIONS.map((q, i) => ({ q, i, chosen: state.answers[i] })).filter(item => {
+        if (state.solFilter === 'correct') return item.chosen === item.q.ans;
+        if (state.solFilter === 'wrong') return item.chosen !== null && item.chosen !== item.q.ans;
+        if (state.solFilter === 'unattempted') return item.chosen === null;
+        if (state.solFilter === 'graphs') return item.q.isGraph || item.q.isTrain;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500 font-medium">No questions in this filter category.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ q, chosen }) => {
+        const isCorrect = chosen === q.ans;
+        const isSkipped = chosen === null;
+        const badge = isCorrect
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Correct (+1)</span>'
+          : isSkipped
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">– Skipped (0)</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✗ Wrong (−0.25)</span>';
+
+        const diffPill = q.diff === 'Easy' ? 'bg-emerald-50 text-emerald-700' : q.diff === 'Moderate' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700';
+
+        const optsHtml = q.opts.map((o, oi) => {
+          let cls = 'border-slate-200 bg-white';
+          let tag = '';
+          if (oi === q.ans) {
+            cls = 'border-emerald-400 bg-emerald-50';
+            tag = ' <span class="text-emerald-700 font-extrabold">(Correct)</span>';
+          } else if (oi === chosen) {
+            cls = 'border-rose-400 bg-rose-50';
+            tag = ' <span class="text-rose-700 font-extrabold">(Your Choice)</span>';
+          }
+          return `
+            <div class="p-2.5 rounded-xl border ${cls} text-xs sm:text-sm">
+              <span class="font-extrabold text-blue-900 mr-1.5">(${LETTERS[oi]})</span>
+              <span class="en-text font-medium">${o.en}</span>
+              <span class="hi-text text-blue-950 ${o.en === o.hi ? 'hidden' : ''}"> / ${o.hi}</span>${tag}
+              ${o.svg ? `<div class="mt-2 svg-graph-box">${o.svg}</div>` : ''}
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="border border-blue-100 rounded-xl p-4 bg-slate-50/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-blue-900 text-sm">Q${q.id}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${diffPill}">${q.diff}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${q.chapter} • ${q.topic}</span>
+              </div>
+              ${badge}
+            </div>
+            <p class="en-text text-sm font-semibold text-slate-900">${q.en}</p>
+            <p class="hi-text text-sm font-medium text-blue-950 mt-0.5">${q.hi}</p>
+            ${q.stemSvg ? `<div class="mt-3 svg-stem-box">${q.stemSvg}</div>` : ''}
+            <div class="mt-3 grid ${q.opts.some(o => o.svg) ? 'sm:grid-cols-2' : 'sm:grid-cols-2'} gap-2">${optsHtml}</div>
+            <div class="mt-3 p-3 rounded-lg bg-blue-50/80 border border-blue-100 text-xs sm:text-sm space-y-1">
+              <p class="en-text text-slate-800"><strong>Explanation:</strong> ${q.expEn}</p>
+              <p class="hi-text text-blue-950"><strong>व्याख्या:</strong> ${q.expHi}</p>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== 1-CLICK STUDENT PDF REPORT GENERATOR ====================
+    async function downloadStudentPdf() {
+      const btn = $('downloadPdfBtn');
+      const label = $('pdfBtnLabel');
+      const res = computeResults();
+      const safeName = state.studentName.replace(/[^a-zA-Z0-9_\- ]/g, '').trim().replace(/\s+/g, '_') || 'Student';
+      const fileName = `Trishakti_${safeName}_Physics_50Q_Report.pdf`;
+
+      if (typeof window.html2pdf === 'undefined') {
+        showToast('Opening print dialog to save PDF...');
+        window.print();
+        return;
+      }
+
+      btn.disabled = true;
+      label.textContent = 'Generating PDF... / PDF बन रही है...';
+
+      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+      const topicRows = Object.entries(res.byTopic).map(([topic, d]) => {
+        const pct = Math.round((d.c / d.total) * 100);
+        return `<tr>
+          <td style="padding:5px 8px;border:1px solid #cbd5e1;font-weight:600;">${topic}</td>
+          <td style="padding:5px 8px;border:1px solid #cbd5e1;text-align:center;">${d.total}</td>
+          <td style="padding:5px 8px;border:1px solid #cbd5e1;text-align:center;color:#047857;font-weight:700;">${d.c}</td>
+          <td style="padding:5px 8px;border:1px solid #cbd5e1;text-align:center;color:#be123c;font-weight:700;">${d.w}</td>
+          <td style="padding:5px 8px;border:1px solid #cbd5e1;text-align:center;">${d.u}</td>
+          <td style="padding:5px 8px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${pct}%</td>
+        </tr>`;
+      }).join('');
+
+      const qRows = QUESTIONS.map((q, i) => {
+        const chosen = state.answers[i];
+        const status = chosen === null ? 'Skipped' : chosen === q.ans ? 'Correct' : 'Wrong';
+        const sColor = status === 'Correct' ? '#047857' : status === 'Wrong' ? '#be123c' : '#64748b';
+        const marks = status === 'Correct' ? '+1' : status === 'Wrong' ? '−0.25' : '0';
+        const stuAns = chosen !== null ? LETTERS[chosen] : '—';
+        const corAns = LETTERS[q.ans];
+        return `<tr style="page-break-inside:avoid;">
+          <td style="padding:4px 6px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">Q${q.id}</td>
+          <td style="padding:4px 6px;border:1px solid #cbd5e1;">
+            <div style="font-weight:600;color:#0f172a;">${q.en}</div>
+            <div style="color:#1e3a8a;font-size:10px;margin-top:1px;">${q.hi}</div>
+          </td>
+          <td style="padding:4px 6px;border:1px solid #cbd5e1;text-align:center;font-size:10px;">${q.diff}</td>
+          <td style="padding:4px 6px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${stuAns}</td>
+          <td style="padding:4px 6px;border:1px solid #cbd5e1;text-align:center;font-weight:700;color:#047857;">${corAns}</td>
+          <td style="padding:4px 6px;border:1px solid #cbd5e1;text-align:center;font-weight:700;color:${sColor};">${status} (${marks})</td>
+        </tr>`;
+      }).join('');
+
+      const wrapper = document.createElement('div');
+      wrapper.style.cssText = 'position:fixed;left:-9999px;top:0;width:760px;background:#ffffff;color:#0f172a;font-family:Inter,"Noto Sans Devanagari",sans-serif;font-size:11px;line-height:1.4;padding:12px;';
+      wrapper.innerHTML = `
+        <div style="background:#1e3a8a;color:#ffffff;padding:14px 18px;border-radius:10px;margin-bottom:12px;">
+          <div style="font-size:18px;font-weight:800;letter-spacing:0.3px;">TRISHAKTI DEFENCE ACADEMY, BHIM (RAJASTHAN)</div>
+          <div style="font-size:11px;color:#dbeafe;margin-top:2px;">Indian Air Force Agniveer Vayu (Group X) • Physics 50Q / 50M CBT Official Result Report • Contact: +91 9799662820</div>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:11px;">
+          <tr>
+            <td style="padding:6px 10px;border:1px solid #bfdbfe;background:#eff6ff;"><strong>Student Name / छात्र:</strong> ${state.studentName}</td>
+            <td style="padding:6px 10px;border:1px solid #bfdbfe;background:#eff6ff;"><strong>Batch / Roll:</strong> ${state.studentRoll}</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 10px;border:1px solid #bfdbfe;"><strong>Date &amp; Time:</strong> ${nowStr}</td>
+            <td style="padding:6px 10px;border:1px solid #bfdbfe;"><strong>Time Taken:</strong> ${formatMMSS(state.timeTakenSec)} / 50:00</td>
+          </tr>
+        </table>
+
+        <table style="width:100%;border-collapse:collapse;margin-bottom:14px;text-align:center;">
+          <tr>
+            <td style="padding:8px;border:1px solid #93c5fd;background:#dbeafe;"><div style="font-size:18px;font-weight:800;color:#1e3a8a;">${res.netScore.toFixed(2)} / 50</div><div style="font-size:10px;font-weight:700;">Net Score</div></td>
+            <td style="padding:8px;border:1px solid #a7f3d0;background:#ecfdf5;"><div style="font-size:18px;font-weight:800;color:#047857;">${res.correct}</div><div style="font-size:10px;font-weight:700;">Correct (+1)</div></td>
+            <td style="padding:8px;border:1px solid #fecdd3;background:#fff1f2;"><div style="font-size:18px;font-weight:800;color:#be123c;">${res.wrong}</div><div style="font-size:10px;font-weight:700;">Wrong (−0.25)</div></td>
+            <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><div style="font-size:18px;font-weight:800;color:#475569;">${res.unattempted}</div><div style="font-size:10px;font-weight:700;">Skipped</div></td>
+            <td style="padding:8px;border:1px solid #c7d2fe;background:#eef2ff;"><div style="font-size:18px;font-weight:800;color:#3730a3;">${res.accuracy}%</div><div style="font-size:10px;font-weight:700;">Accuracy</div></td>
+          </tr>
+        </table>
+
+        <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">1. Difficulty-Wise Summary / कठिनाई स्तर सारांश</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:10.5px;text-align:center;">
+          <tr style="background:#1e3a8a;color:#ffffff;">
+            <th style="padding:5px;border:1px solid #1e3a8a;">Level</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;">Total</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;">Correct</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;">Wrong</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;">Skipped</th>
+          </tr>
+          <tr><td style="padding:5px;border:1px solid #cbd5e1;font-weight:700;">Easy (Q1–Q17)</td><td style="padding:5px;border:1px solid #cbd5e1;">17</td><td style="padding:5px;border:1px solid #cbd5e1;color:#047857;font-weight:700;">${res.byDiff.Easy.c}</td><td style="padding:5px;border:1px solid #cbd5e1;color:#be123c;">${res.byDiff.Easy.w}</td><td style="padding:5px;border:1px solid #cbd5e1;">${res.byDiff.Easy.u}</td></tr>
+          <tr><td style="padding:5px;border:1px solid #cbd5e1;font-weight:700;">Moderate (Q18–Q34)</td><td style="padding:5px;border:1px solid #cbd5e1;">17</td><td style="padding:5px;border:1px solid #cbd5e1;color:#047857;font-weight:700;">${res.byDiff.Moderate.c}</td><td style="padding:5px;border:1px solid #cbd5e1;color:#be123c;">${res.byDiff.Moderate.w}</td><td style="padding:5px;border:1px solid #cbd5e1;">${res.byDiff.Moderate.u}</td></tr>
+          <tr><td style="padding:5px;border:1px solid #cbd5e1;font-weight:700;">Hard &amp; Graphs (Q35–Q50)</td><td style="padding:5px;border:1px solid #cbd5e1;">16</td><td style="padding:5px;border:1px solid #cbd5e1;color:#047857;font-weight:700;">${res.byDiff.Hard.c}</td><td style="padding:5px;border:1px solid #cbd5e1;color:#be123c;">${res.byDiff.Hard.w}</td><td style="padding:5px;border:1px solid #cbd5e1;">${res.byDiff.Hard.u}</td></tr>
+        </table>
+
+        <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">2. Topic-Wise Performance / विषयवार प्रदर्शन</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10px;">
+          <tr style="background:#1e3a8a;color:#ffffff;">
+            <th style="padding:5px 8px;border:1px solid #1e3a8a;text-align:left;">Topic</th>
+            <th style="padding:5px 8px;border:1px solid #1e3a8a;">Qs</th>
+            <th style="padding:5px 8px;border:1px solid #1e3a8a;">Correct</th>
+            <th style="padding:5px 8px;border:1px solid #1e3a8a;">Wrong</th>
+            <th style="padding:5px 8px;border:1px solid #1e3a8a;">Skipped</th>
+            <th style="padding:5px 8px;border:1px solid #1e3a8a;">Score %</th>
+          </tr>
+          ${topicRows}
+        </table>
+
+        <div style="page-break-before:always;font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px;">3. Complete 50-Question Response &amp; Answer Key Sheet</div>
+        <table style="width:100%;border-collapse:collapse;font-size:10px;">
+          <tr style="background:#1e3a8a;color:#ffffff;">
+            <th style="padding:5px;border:1px solid #1e3a8a;width:36px;">Q#</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;text-align:left;">Question (English + हिंदी)</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;width:58px;">Level</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;width:42px;">Yours</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;width:42px;">Key</th>
+            <th style="padding:5px;border:1px solid #1e3a8a;width:82px;">Status</th>
+          </tr>
+          ${qRows}
+        </table>
+      `;
+
+      document.body.appendChild(wrapper);
+      try {
+        await window.html2pdf()
+          .set({
+            margin: [8, 8, 8, 8],
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.94 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+          })
+          .from(wrapper)
+          .save();
+        showToast(`PDF Downloaded: ${fileName}`);
+      } catch (err) {
+        showToast('Direct download blocked — opening Print/Save PDF...');
+        window.print();
+      } finally {
+        wrapper.remove();
+        btn.disabled = false;
+        label.textContent = 'Download Student PDF (1-Click)';
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    $('langBothBtn').addEventListener('click', () => setLanguage('both'));
+    $('langHiBtn').addEventListener('click', () => setLanguage('hi'));
+    $('langEnBtn').addEventListener('click', () => setLanguage('en'));
+    document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.langMobile));
+    });
+
+    $('startTestBtn').addEventListener('click', startExam);
+    $('studentNameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') startExam();
+    });
+
+    $('prevBtn').addEventListener('click', () => goToQuestion(state.currentIdx - 1));
+    $('nextBtn').addEventListener('click', () => {
+      if (state.currentIdx < QUESTIONS.length - 1) goToQuestion(state.currentIdx + 1);
+      else openSubmitModal();
+    });
+    $('clearBtn').addEventListener('click', () => {
+      state.answers[state.currentIdx] = null;
+      renderQuestion();
+      renderPalettes();
+    });
+    $('markReviewBtn').addEventListener('click', () => {
+      state.marked[state.currentIdx] = !state.marked[state.currentIdx];
+      renderQuestion();
+      renderPalettes();
+    });
+
+    $('headerSubmitBtn').addEventListener('click', openSubmitModal);
+    $('sidebarSubmitBtn').addEventListener('click', openSubmitModal);
+    $('mobileModalSubmitBtn').addEventListener('click', () => {
+      $('mobilePaletteModal').classList.add('hidden');
+      openSubmitModal();
+    });
+    $('cancelSubmitBtn').addEventListener('click', () => $('submitModal').classList.add('hidden'));
+    $('confirmSubmitBtn').addEventListener('click', finalizeTest);
+
+    $('openPaletteDrawerBtn').addEventListener('click', () => $('mobilePaletteModal').classList.remove('hidden'));
+    $('closeMobilePaletteBtn').addEventListener('click', () => $('mobilePaletteModal').classList.add('hidden'));
+
+    $('downloadPdfBtn').addEventListener('click', downloadStudentPdf);
+    $('printReportBtn').addEventListener('click', () => window.print());
+    $('retakeBtn').addEventListener('click', () => {
+      $('resultView').classList.add('hidden');
+      $('startView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('.sol-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.solFilter = btn.dataset.filter;
+        document.querySelectorAll('.sol-filter-btn').forEach(b => {
+          b.className = b === btn
+            ? 'sol-filter-btn px-3 py-1.5 rounded-lg bg-blue-700 text-white'
+            : 'sol-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderSolutionsList();
+      });
+    });
+  </script>
+</body>
+</html>
