@@ -9,3 +9,14 @@ Use this standard process for each next Agniveer Vayu Group X Physics chapter.
 5. Match timer to chapter length; keep the UI colorful, polished and mobile responsive.
 6. Test the live page: start flow, language selection, every question and option, navigation, timer, scoring, result and PDF print. Check browser errors.
 7. Deploy through the existing Vercel project and return the exact live URL plus GitHub folder/commit.
+
+
+## Mandatory quality gate (apply to every chapter and every test)
+
+8. Before writing any HTML, classify every item as a verified PYQ (with source/page/year/question reference) or clearly labelled academy practice. Never present generated practice as a PYQ.
+9. Audit every MCQ: one unambiguous correct answer; all four options plausible, relevant and dimensionally consistent; no unrelated units or joke distractors. Independently recalculate every numerical answer and check theory answers against the source.
+10. Prepare a solution for every question in both Hindi and English. Split each solution into genuine numbered steps: concept/formula, substitution or reasoning, calculation, and a clearly highlighted final answer where applicable. Never rely on punctuation alone to guess step boundaries; author explicit step arrays.
+11. Answer-sheet review must show question number, attempt status, student's selected answer, correct answer, bilingual worked solution, and clear correct/incorrect/unattempted status. Check negative marking and percentage calculations, including negative scores and all-unattempted/all-correct cases.
+12. Validate the entire student flow on desktop and a narrow Android viewport: required student details, all language modes, start, navigation, answer persistence, timer expiry, manual submit, score, answer review, print/PDF layout and no clipped text or horizontal overflow. Verify every question, not only the first.
+13. Run a content audit after deployment: compare all 25 (or chapter-defined count) question stems, options, answer keys and explanations against the approved source bank. Record any unresolved source ambiguity rather than guessing.
+14. Commit the HTML and workflow updates without touching earlier test paths; verify the production deployment reaches READY, then open the exact live URL and test the deployed build before reporting it as verified.
