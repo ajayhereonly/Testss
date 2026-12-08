@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trishakti Defence Academy — IAF Agniveer Vayu 1-Hour Full CBT Mock Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f0f6ff;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .royal-gradient {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:hover {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .option-card.selected {
+      border-color: #1d4ed8;
+      background-color: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+    .palette-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .palette-btn:active {
+      transform: scale(0.95);
+    }
+    .palette-current {
+      box-shadow: 0 0 0 2.5px #1e3a8a, 0 2px 6px rgba(30, 58, 138, 0.35);
+    }
+    .timer-urgent {
+      animation: pulseUrgent 1s infinite;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { background-color: #dc2626; }
+      50% { background-color: #991b1b; }
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-xs rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl transition-opacity"></div>
+
+  <!-- ===================== START / LANDING SCREEN ===================== -->
+  <div id="startScreen" class="flex-1 flex flex-col">
+    <header class="royal-gradient text-white shadow-md">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">Trishakti Defence Academy</h1>
+            <p class="text-xs sm:text-sm text-blue-100 truncate">Bhim, Rajasthan • IAF Agniveer Vayu Online CBT Portal</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Full 1-Hour CBT Live
+        </span>
+      </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 flex-1">
+      <div class="bg-white rounded-2xl shadow-sm border border-blue-100 overflow-hidden">
+        <!-- Banner -->
+        <div class="bg-blue-50/80 border-b border-blue-100 px-5 py-5 sm:px-7">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-1 rounded-md mb-2">
+                IAF Agniveer Vayu • Full 60-Minute Mock Test
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Complete CBT Mock Test — English + Physics + Mathematics
+              </h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Ek hi complete 1-hour exam: pehle <strong>English (20 min)</strong>, fir <strong>Physics — Kinematics (20 min)</strong>, aur ant me <strong>Mathematics — Quadratic Equations (20 min)</strong>.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 bg-white border border-blue-200 rounded-xl px-4 py-2.5 shadow-xs">
+              <div class="text-center pr-3 border-r border-slate-200">
+                <div class="text-lg font-extrabold text-blue-700">+1.00</div>
+                <div class="text-[11px] font-medium text-slate-500">Correct</div>
+              </div>
+              <div class="text-center pl-1">
+                <div class="text-lg font-extrabold text-rose-600">-0.25</div>
+                <div class="text-[11px] font-medium text-slate-500">Wrong</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Section Blueprint Cards -->
+        <div class="p-5 sm:p-7 space-y-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">
+                Exam Pattern (60 Questions • 60 Marks • 60 Minutes)
+              </h3>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                All 3 Sections Live • Separate 20-Min Timers
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <!-- English Card -->
+              <div class="rounded-xl border-2 border-blue-600 bg-blue-50/40 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded">Part 1</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> LIVE
+                  </span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-base">English (Mock #2)</h4>
+                <p class="text-xs text-slate-600 mt-1">Tenses, Error Spotting, Vocab, Idioms, One-Word &amp; Spelling</p>
+                <div class="mt-3 pt-3 border-t border-blue-100 flex items-center justify-between text-xs font-semibold text-blue-900">
+                  <span>20 Questions</span>
+                  <span>20:00 Min</span>
+                </div>
+              </div>
+
+              <!-- Physics Card -->
+              <div class="rounded-xl border-2 border-blue-200 bg-blue-50/20 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded">Part 2</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> LIVE
+                  </span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-base">Physics (Kinematics)</h4>
+                <p class="text-xs text-slate-600 mt-1">Bilingual (English + हिंदी) • Easy, Moderate &amp; Hard PYQs (Q1–Q20)</p>
+                <div class="mt-3 pt-3 border-t border-blue-100 flex items-center justify-between text-xs font-semibold text-blue-900">
+                  <span>20 Questions</span>
+                  <span>20:00 Min</span>
+                </div>
+              </div>
+
+              <!-- Math Card -->
+              <div class="rounded-xl border-2 border-blue-200 bg-blue-50/20 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded">Part 3</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> LIVE
+                  </span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-base">Mathematics</h4>
+                <p class="text-xs text-slate-600 mt-1">Quadratic Equations (द्विघात समीकरण) • Bilingual PYQs (Q1–Q20)</p>
+                <div class="mt-3 pt-3 border-t border-blue-100 flex items-center justify-between text-xs font-semibold text-blue-900">
+                  <span>20 Questions</span>
+                  <span>20:00 Min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instructions & Candidate Details -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-900 mb-2.5">Important Instructions / निर्देश</h3>
+              <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc pl-4">
+                <li><strong>Sectional Timers:</strong> Har section ke liye alag 20 minute milenge (English &rarr; Physics &rarr; Math). Ek section ka time khatam hone par agla section apne aap start ho jayega.</li>
+                <li><strong>Marking Scheme:</strong> +1.00 har sahi uttar par, -0.25 har galat uttar par, 0 chhode gaye sawal par. Physics me <strong>g = 10 m/s<sup>2</sup></strong> maanein.</li>
+                <li><strong>Sequential Flow:</strong> Ek section submit hone ke baad wapas pichhle section me nahi ja sakte (bilkul real IAF CBT ki tarah).</li>
+                <li><strong>Result &amp; PDF:</strong> Teeno sections poore hone par combined scorecard, subject-wise analysis aur full 60-question PDF download milega.</li>
+              </ul>
+            </div>
+
+            <div class="bg-blue-50/60 rounded-xl p-4 border border-blue-100 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <h3 class="text-sm font-bold text-blue-950">Candidate Details / विद्यार्थी विवरण</h3>
+                <div>
+                  <label for="studentNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Student Name (Result PDF ke liye)</label>
+                  <input
+                    id="studentNameInput"
+                    type="text"
+                    placeholder="Enter your full name (e.g., Rahul Singh)"
+                    class="w-full rounded-lg border border-blue-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                </div>
+                <div>
+                  <label for="batchInput" class="block text-xs font-semibold text-slate-700 mb-1">Batch / Roll No. (Optional)</label>
+                  <input
+                    id="batchInput"
+                    type="text"
+                    placeholder="e.g., Agniveer Vayu Group X - Batch 01"
+                    class="w-full rounded-lg border border-blue-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                </div>
+              </div>
+              <button
+                id="startTestBtn"
+                type="button"
+                class="w-full royal-gradient text-white font-bold py-3 px-5 rounded-xl shadow-md hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2 text-sm sm:text-base"
+              >
+                <span>Start Full 1-Hour CBT Test</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center py-4 text-xs text-slate-500">
+      Trishakti Defence Academy, Bhim (Rajasthan) • Faculty: Ajay Singh • Contact: +91 9799662820
+    </footer>
+  </div>
+
+  <!-- ===================== EXAM / CBT SCREEN ===================== -->
+  <div id="examScreen" class="hidden flex-1 flex flex-col min-h-screen">
+    <!-- Top Exam Header -->
+    <header class="royal-gradient text-white sticky top-0 z-30 shadow-md">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">Trishakti CBT</span>
+            <span class="hidden md:inline text-xs text-blue-200">| IAF Agniveer Vayu Full 1-Hr Test</span>
+          </div>
+          <div id="headerStudentLabel" class="text-[11px] text-blue-100 truncate">Candidate: Guest</div>
+        </div>
+
+        <!-- Timer & Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="timerBox" class="flex items-center gap-1.5 bg-white/15 border border-white/25 rounded-lg px-2.5 sm:px-3.5 py-1.5">
+            <svg class="w-4 h-4 text-blue-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+            </svg>
+            <span id="timerDisplay" class="font-mono font-extrabold text-sm sm:text-base tracking-wider">20:00</span>
+          </div>
+
+          <button
+            id="mobilePaletteToggle"
+            type="button"
+            class="lg:hidden inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/25 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>Qs</span>
+          </button>
+
+          <button
+            id="openSubmitModalBtn"
+            type="button"
+            class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-lg shadow transition whitespace-nowrap"
+          >
+            Next Section &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Section Bar -->
+      <div class="bg-blue-950/60 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-2 overflow-x-auto" id="sectionTabsBar">
+          <button type="button" data-sec-idx="0" class="section-tab shrink-0 inline-flex items-center gap-1.5 rounded-md bg-white text-blue-900 font-bold text-xs px-3 py-1">
+            <span>1. English</span>
+            <span class="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-mono" id="tabTimer0">20:00</span>
+          </button>
+          <button type="button" data-sec-idx="1" class="section-tab shrink-0 inline-flex items-center gap-1.5 rounded-md bg-white/10 text-blue-200 font-medium text-xs px-3 py-1">
+            <span>2. Physics (Kinematics)</span>
+            <span class="text-[10px] bg-white/15 px-1.5 py-0.5 rounded font-mono" id="tabTimer1">20:00</span>
+          </button>
+          <button type="button" data-sec-idx="2" class="section-tab shrink-0 inline-flex items-center gap-1.5 rounded-md bg-white/10 text-blue-200 font-medium text-xs px-3 py-1">
+            <span>3. Mathematics</span>
+            <span class="text-[10px] bg-white/15 px-1.5 py-0.5 rounded font-mono" id="tabTimer2">20:00</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exam Workspace -->
+    <div class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left: Question Area -->
+      <section class="lg:col-span-8 xl:col-span-9 bg-white rounded-2xl shadow-sm border border-blue-100 flex flex-col overflow-hidden">
+        <!-- Question Meta Strip -->
+        <div class="px-4 sm:px-6 py-3 bg-blue-50/70 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qNumberBadge" class="bg-blue-700 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Q1 / 20</span>
+            <span id="qTopicBadge" class="text-xs font-bold text-blue-900 bg-blue-100 px-2.5 py-1 rounded-lg">Section I</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-semibold">
+            <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">+1.00</span>
+            <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">-0.25</span>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="p-4 sm:p-6 flex-1 space-y-4">
+          <div id="qDirection" class="text-xs font-semibold text-blue-700 bg-blue-50/80 border-l-4 border-blue-600 px-3 py-2 rounded-r-lg"></div>
+          <div id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></div>
+          <div id="qTextHi" class="hidden text-sm sm:text-base font-medium text-slate-700 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5"></div>
+          <div id="qFigure" class="hidden"></div>
+
+          <!-- Options Container -->
+          <div id="optionsContainer" class="space-y-2.5 pt-1"></div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button
+              id="clearResponseBtn"
+              type="button"
+              class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition"
+            >
+              Clear
+            </button>
+            <button
+              id="markReviewBtn"
+              type="button"
+              class="px-3 py-2 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs sm:text-sm font-semibold transition"
+            >
+              Mark for Review &amp; Next
+            </button>
+          </div>
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              id="prevBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-lg border border-blue-200 bg-white hover:bg-blue-50 text-blue-800 text-xs sm:text-sm font-bold transition disabled:opacity-40"
+            >
+              &larr; Prev
+            </button>
+            <button
+              id="saveNextBtn"
+              type="button"
+              class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-xs transition"
+            >
+              Save &amp; Next &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Question Palette (Desktop Sidebar) -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-sm border border-blue-100 p-4 sticky top-28">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="paletteTitle" class="text-sm font-extrabold text-slate-900">English Palette</h3>
+          <span id="paletteProgressText" class="text-xs font-bold text-blue-700">0 / 20</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 mb-4 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded bg-emerald-500 inline-block shrink-0"></span>
+            <span>Answered (<strong id="countAnswered">0</strong>)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded bg-rose-500 inline-block shrink-0"></span>
+            <span>Not Ans (<strong id="countNotAnswered">0</strong>)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded bg-purple-600 inline-block shrink-0"></span>
+            <span>Review (<strong id="countMarked">0</strong>)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 inline-block shrink-0"></span>
+            <span>Unvisited (<strong id="countNotVisited">20</strong>)</span>
+          </div>
+        </div>
+
+        <div id="desktopPaletteGrid" class="grid grid-cols-5 gap-2"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile Palette Drawer -->
+  <div id="mobilePaletteModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 shadow-2xl max-h-[82vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="mobilePaletteTitle" class="text-base font-extrabold text-slate-900">Question Palette</h3>
+        <button id="closeMobilePaletteBtn" type="button" class="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Answered (<strong id="mCountAnswered">0</strong>)</div>
+        <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Not Answered (<strong id="mCountNotAnswered">0</strong>)</div>
+        <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-600 inline-block"></span> Review (<strong id="mCountMarked">0</strong>)</div>
+        <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Unvisited (<strong id="mCountNotVisited">20</strong>)</div>
+      </div>
+      <div id="mobilePaletteGrid" class="grid grid-cols-5 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Section / Final Submit Confirmation Modal -->
+  <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="royal-gradient text-white px-5 py-4">
+        <h3 id="submitModalTitle" class="text-lg font-extrabold">Proceed to Next Section?</h3>
+        <p id="submitModalSub" class="text-xs text-blue-100 mt-0.5">Is section ko lock karne ke baad aap wapas nahi aa sakenge.</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+            <div id="modalAnswered" class="text-xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs font-semibold text-emerald-900">Answered</div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+            <div id="modalNotAnswered" class="text-xl font-extrabold text-rose-700">0</div>
+            <div class="text-xs font-semibold text-rose-900">Not Answered</div>
+          </div>
+          <div class="rounded-xl bg-purple-50 border border-purple-200 p-3">
+            <div id="modalMarked" class="text-xl font-extrabold text-purple-700">0</div>
+            <div class="text-xs font-semibold text-purple-900">Marked Review</div>
+          </div>
+          <div class="rounded-xl bg-slate-100 border border-slate-200 p-3">
+            <div id="modalNotVisited" class="text-xl font-extrabold text-slate-700">20</div>
+            <div class="text-xs font-semibold text-slate-800">Not Visited</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            id="cancelSubmitBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold"
+          >
+            Back to Test
+          </button>
+          <button
+            id="confirmSubmitBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow"
+          >
+            Confirm &amp; Continue
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RESULT & SOLUTIONS SCREEN ===================== -->
+  <div id="resultScreen" class="hidden flex-1 flex flex-col">
+    <header class="royal-gradient text-white shadow-md">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold">Trishakti Defence Academy — Official Result Card</h1>
+          <p id="resultSubHeader" class="text-xs sm:text-sm text-blue-100">IAF Agniveer Vayu • 1-Hour Full CBT Mock Test</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="downloadPdfBtn"
+            type="button"
+            class="bg-white text-blue-800 hover:bg-blue-50 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 20h16" />
+            </svg>
+            <span>Download Full PDF</span>
+          </button>
+          <button
+            id="retakeTestBtn"
+            type="button"
+            class="bg-blue-900/70 hover:bg-blue-900 border border-white/25 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition"
+          >
+            Retake Test
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+      <!-- Score Overview Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-xs text-center">
+          <div class="text-xs font-bold uppercase text-slate-500">Total Net Score</div>
+          <div id="resNetScore" class="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-1">0.00</div>
+          <div class="text-xs text-slate-500 mt-0.5">out of 60.00</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-xs text-center">
+          <div class="text-xs font-bold uppercase text-slate-500">Overall Accuracy</div>
+          <div id="resAccuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0%</div>
+          <div id="resAttempted" class="text-xs text-slate-500 mt-0.5">0 / 60 Attempted</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-xs text-center">
+          <div class="text-xs font-bold uppercase text-slate-500">Correct / Wrong</div>
+          <div class="text-2xl sm:text-3xl font-extrabold mt-1">
+            <span id="resCorrect" class="text-emerald-600">0</span>
+            <span class="text-slate-300 text-xl">/</span>
+            <span id="resWrong" class="text-rose-600">0</span>
+          </div>
+          <div id="resNegative" class="text-xs text-rose-600 mt-0.5">-0.00 penalty</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-xs text-center">
+          <div class="text-xs font-bold uppercase text-slate-500">Total Time Taken</div>
+          <div id="resTimeTaken" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">00:00</div>
+          <div class="text-xs text-slate-500 mt-0.5">of 60:00 limit</div>
+        </div>
+      </div>
+
+      <!-- Subject-wise Scorecard Table -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs overflow-x-auto">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3">Subject-wise Performance Breakdown</h3>
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[520px]">
+          <thead>
+            <tr class="bg-blue-50 text-blue-900 border-b border-blue-100">
+              <th class="py-2.5 px-3 font-bold rounded-tl-lg">Subject</th>
+              <th class="py-2.5 px-3 font-bold text-center">Correct</th>
+              <th class="py-2.5 px-3 font-bold text-center">Wrong</th>
+              <th class="py-2.5 px-3 font-bold text-center">Skipped</th>
+              <th class="py-2.5 px-3 font-bold text-center">Accuracy</th>
+              <th class="py-2.5 px-3 font-bold text-center">Time</th>
+              <th class="py-2.5 px-3 font-bold text-right rounded-tr-lg">Score / 20</th>
+            </tr>
+          </thead>
+          <tbody id="subjectTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-5 bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Overall Attempt Distribution</h3>
+          <div class="relative h-56">
+            <canvas id="resultChart"></canvas>
+          </div>
+        </div>
+        <div class="md:col-span-7 bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Subject-wise Score Comparison</h3>
+          <div class="relative h-56">
+            <canvas id="subjectBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Solutions -->
+      <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+          <h3 class="text-base font-extrabold text-slate-900">Detailed Solutions &amp; Answer Key (60 Questions)</h3>
+          <div class="flex flex-wrap items-center gap-1.5" id="solutionSubjectBar">
+            <button type="button" data-subj="all" class="sol-subj-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white">All (60)</button>
+            <button type="button" data-subj="english" class="sol-subj-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">English (20)</button>
+            <button type="button" data-subj="physics" class="sol-subj-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Physics (20)</button>
+            <button type="button" data-subj="math" class="sol-subj-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Math (20)</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 mb-4" id="solutionFilterBar">
+          <button type="button" data-filter="all" class="sol-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white">All Status</button>
+          <button type="button" data-filter="correct" class="sol-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Correct</button>
+          <button type="button" data-filter="wrong" class="sol-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Wrong</button>
+          <button type="button" data-filter="skipped" class="sol-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Skipped</button>
+        </div>
+
+        <div id="solutionsList" class="space-y-4"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // INLINE SVG FOR PHYSICS Q18 (v-t TRAPEZOID GRAPH)
+    // =========================================================================
+    const PHYSICS_Q18_SVG = `
+      <div class="my-2 inline-block bg-white border border-slate-200 rounded-xl p-3 shadow-xs max-w-full">
+        <svg viewBox="0 0 320 155" class="w-full max-w-[320px] h-auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowHead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b" />
+            </marker>
+          </defs>
+          <!-- Shaded trapezoid area -->
+          <polygon points="50,120 110,35 200,35 260,120" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2" />
+          <!-- Dashed guides -->
+          <line x1="110" y1="35" x2="110" y2="120" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+          <line x1="200" y1="35" x2="200" y2="120" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+          <line x1="50" y1="35" x2="110" y2="35" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+          <!-- Axes -->
+          <line x1="50" y1="120" x2="295" y2="120" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrowHead)" />
+          <line x1="50" y1="120" x2="50" y2="16" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrowHead)" />
+          <!-- Labels -->
+          <text x="16" y="18" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">v (m/s)</text>
+          <text x="27" y="39" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">10</text>
+          <text x="46" y="136" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">0</text>
+          <text x="106" y="136" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">2</text>
+          <text x="196" y="136" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">5</text>
+          <text x="256" y="136" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">7</text>
+          <text x="250" y="150" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">t (s)</text>
+        </svg>
+      </div>
+    `;
+
+    // =========================================================================
+    // SECTION 1: ENGLISH (20 QUESTIONS — MOCK TEST #2)
+    // =========================================================================
+    const ENGLISH_QUESTIONS = [
+      {
+        id: "E1", num: 1,
+        section: "Section I: Fill in the Blanks (Tenses)",
+        direction: "Choose the most appropriate tense form to complete the sentence.",
+        question: "My father ______ the newspaper every morning before breakfast.",
+        options: ["read", "reads", "is reading", "was reading"],
+        correct: 1,
+        explanation: "Present Simple: Daily habits (every morning) with a singular subject (My father) take V1 + s/es -> reads.",
+        pdfQ: "My father ______ the newspaper every morning before breakfast.",
+        pdfOpts: ["read", "reads", "is reading", "was reading"],
+        pdfExp: "Present Simple: Daily habits (every morning) with singular subject take V1 + s/es -> reads."
+      },
+      {
+        id: "E2", num: 2,
+        section: "Section I: Fill in the Blanks (Tenses)",
+        direction: "Choose the most appropriate tense form to complete the sentence.",
+        question: "Please lower your voice; the baby ______ in the next room right now.",
+        options: ["sleeps", "slept", "is sleeping", "will sleep"],
+        correct: 2,
+        explanation: "Present Progressive: An action happening at the exact moment of speaking (right now) uses is/am/are + V-ing -> is sleeping.",
+        pdfQ: "Please lower your voice; the baby ______ in the next room right now.",
+        pdfOpts: ["sleeps", "slept", "is sleeping", "will sleep"],
+        pdfExp: "Present Progressive: Action happening right now uses is/am/are + V-ing -> is sleeping."
+      },
+      {
+        id: "E3", num: 3,
+        section: "Section I: Fill in the Blanks (Tenses)",
+        direction: "Choose the most appropriate tense form to complete the sentence.",
+        question: "They ______ a new house in Jaipur last month.",
+        options: ["buy", "are buying", "bought", "will buy"],
+        correct: 2,
+        explanation: "Past Simple: Finished past time markers (last month) require V2 -> bought.",
+        pdfQ: "They ______ a new house in Jaipur last month.",
+        pdfOpts: ["buy", "are buying", "bought", "will buy"],
+        pdfExp: "Past Simple: Finished past time markers (last month) require V2 -> bought."
+      },
+      {
+        id: "E4", num: 4,
+        section: "Section I: Fill in the Blanks (Tenses)",
+        direction: "Choose the most appropriate tense form to complete the sentence.",
+        question: "When the lights went out, she ______ her homework.",
+        options: ["does", "was doing", "is doing", "will be doing"],
+        correct: 1,
+        explanation: "Past Progressive: An ongoing past action interrupted by a Past Simple event (went out) uses was/were + V-ing -> was doing.",
+        pdfQ: "When the lights went out, she ______ her homework.",
+        pdfOpts: ["does", "was doing", "is doing", "will be doing"],
+        pdfExp: "Past Progressive: Ongoing past action interrupted by Past Simple uses was/were + V-ing -> was doing."
+      },
+      {
+        id: "E5", num: 5,
+        section: "Section I: Fill in the Blanks (Tenses)",
+        direction: "Choose the most appropriate tense form to complete the sentence.",
+        question: "This time tomorrow, we ______ over the Arabian Sea.",
+        options: ["fly", "flew", "were flying", "will be flying"],
+        correct: 3,
+        explanation: "Future Progressive: An action in progress at a specific future moment (This time tomorrow) uses will be + V-ing -> will be flying.",
+        pdfQ: "This time tomorrow, we ______ over the Arabian Sea.",
+        pdfOpts: ["fly", "flew", "were flying", "will be flying"],
+        pdfExp: "Future Progressive: Action in progress at a specific future moment uses will be + V-ing -> will be flying."
+      },
+      {
+        id: "E6", num: 6,
+        section: "Section II: Spotting the Error (Tenses)",
+        direction: "Identify the part (A), (B), or (C) that contains a grammatical error. If there is no error, select (D).",
+        question: "(A) The sun / (B) is rising / (C) in the east every day. / (D) No error.",
+        options: ["The sun", "is rising", "in the east every day.", "No error."],
+        correct: 1,
+        explanation: "Replace 'is rising' with 'rises'. Universal truths and daily facts always use Present Simple.",
+        pdfQ: "(A) The sun / (B) is rising / (C) in the east every day. / (D) No error.",
+        pdfOpts: ["The sun", "is rising", "in the east every day.", "No error."],
+        pdfExp: "Replace 'is rising' with 'rises'. Universal truths always use Present Simple."
+      },
+      {
+        id: "E7", num: 7,
+        section: "Section II: Spotting the Error (Tenses)",
+        direction: "Identify the part (A), (B), or (C) that contains a grammatical error. If there is no error, select (D).",
+        question: "(A) Did you / (B) went to the Air Force museum / (C) yesterday? / (D) No error.",
+        options: ["Did you", "went to the Air Force museum", "yesterday?", "No error."],
+        correct: 1,
+        explanation: "Replace 'went' with 'go'. In Past Simple questions, 'Did' is always followed by the base verb (V1).",
+        pdfQ: "(A) Did you / (B) went to the Air Force museum / (C) yesterday? / (D) No error.",
+        pdfOpts: ["Did you", "went to the Air Force museum", "yesterday?", "No error."],
+        pdfExp: "Replace 'went' with 'go'. Did is always followed by base verb (V1)."
+      },
+      {
+        id: "E8", num: 8,
+        section: "Section II: Spotting the Error (Tenses)",
+        direction: "Identify the part (A), (B), or (C) that contains a grammatical error. If there is no error, select (D).",
+        question: "(A) I will / (B) calling you / (C) as soon as I reach home. / (D) No error.",
+        options: ["I will", "calling you", "as soon as I reach home.", "No error."],
+        correct: 1,
+        explanation: "Replace 'calling' with 'call'. Future Simple takes will + V1 (never will + V-ing without be).",
+        pdfQ: "(A) I will / (B) calling you / (C) as soon as I reach home. / (D) No error.",
+        pdfOpts: ["I will", "calling you", "as soon as I reach home.", "No error."],
+        pdfExp: "Replace 'calling' with 'call'. Future Simple takes will + V1."
+      },
+      {
+        id: "E9", num: 9,
+        section: "Section III: Synonyms",
+        direction: "Choose the word that is most similar in meaning to the given word.",
+        question: "CANDID",
+        options: ["Devious", "Frank", "Biased", "Cunning"],
+        correct: 1,
+        explanation: "Candid (निष्कपट/स्पष्ट) means honest and straightforward; its synonym is Frank.",
+        pdfQ: "Synonym of CANDID",
+        pdfOpts: ["Devious", "Frank", "Biased", "Cunning"],
+        pdfExp: "Candid means honest and straightforward; its synonym is Frank."
+      },
+      {
+        id: "E10", num: 10,
+        section: "Section III: Synonyms",
+        direction: "Choose the word that is most similar in meaning to the given word.",
+        question: "ERUDITE",
+        options: ["Ignorant", "Clumsy", "Scholarly", "Rude"],
+        correct: 2,
+        explanation: "Erudite (विद्वान) means learned and knowledgeable; its synonym is Scholarly.",
+        pdfQ: "Synonym of ERUDITE",
+        pdfOpts: ["Ignorant", "Clumsy", "Scholarly", "Rude"],
+        pdfExp: "Erudite means learned and knowledgeable; its synonym is Scholarly."
+      },
+      {
+        id: "E11", num: 11,
+        section: "Section IV: Antonyms",
+        direction: "Choose the word that is most opposite in meaning to the given word.",
+        question: "BARREN",
+        options: ["Infertile", "Desolate", "Fertile", "Unproductive"],
+        correct: 2,
+        explanation: "Barren (बांझ) means unproductive or infertile; its antonym is Fertile (उपजाऊ).",
+        pdfQ: "Antonym of BARREN",
+        pdfOpts: ["Infertile", "Desolate", "Fertile", "Unproductive"],
+        pdfExp: "Barren means unproductive or infertile; its antonym is Fertile."
+      },
+      {
+        id: "E12", num: 12,
+        section: "Section IV: Antonyms",
+        direction: "Choose the word that is most opposite in meaning to the given word.",
+        question: "OBSTINATE",
+        options: ["Stubborn", "Flexible", "Arrogant", "Harsh"],
+        correct: 1,
+        explanation: "Obstinate (ज़िद्दी) means stubborn; its antonym is Flexible (लचीला/विनम्र).",
+        pdfQ: "Antonym of OBSTINATE",
+        pdfOpts: ["Stubborn", "Flexible", "Arrogant", "Harsh"],
+        pdfExp: "Obstinate means stubborn; its antonym is Flexible."
+      },
+      {
+        id: "E13", num: 13,
+        section: "Section V: Idioms & Phrases",
+        direction: "Choose the option that best expresses the meaning of the given idiom.",
+        question: "A bone of contention",
+        options: [
+          "A very easy achievement",
+          "A narrow escape from danger",
+          "Cause of dispute or quarrel",
+          "A sudden and pleasant surprise"
+        ],
+        correct: 2,
+        explanation: "A bone of contention (झगड़े की जड़) means a cause of dispute or quarrel.",
+        pdfQ: "Idiom: A bone of contention",
+        pdfOpts: ["A very easy achievement", "A narrow escape from danger", "Cause of dispute or quarrel", "A sudden and pleasant surprise"],
+        pdfExp: "A bone of contention means a cause of dispute or quarrel."
+      },
+      {
+        id: "E14", num: 14,
+        section: "Section V: Idioms & Phrases",
+        direction: "Choose the option that best expresses the meaning of the given idiom.",
+        question: "A bull in a China shop",
+        options: [
+          "A very wealthy businessman",
+          "A clumsy person in a delicate situation",
+          "A brave soldier in battle",
+          "A busy and crowded marketplace"
+        ],
+        correct: 1,
+        explanation: "A bull in a China shop (शीशमहल में बंदर) refers to an extremely awkward, clumsy person in a delicate situation.",
+        pdfQ: "Idiom: A bull in a China shop",
+        pdfOpts: ["A very wealthy businessman", "A clumsy person in a delicate situation", "A brave soldier in battle", "A busy and crowded marketplace"],
+        pdfExp: "A bull in a China shop refers to a clumsy person in a delicate situation."
+      },
+      {
+        id: "E15", num: 15,
+        section: "Section V: Idioms & Phrases",
+        direction: "Choose the option that best expresses the meaning of the given idiom.",
+        question: "A chip off the old block",
+        options: [
+          "Someone similar in character to one's father",
+          "A complicated situation or problem",
+          "Something completely useless",
+          "A change in one's opinion"
+        ],
+        correct: 0,
+        explanation: "A chip off the old block (जैसा बाप वैसा बेटा) means someone who resembles their father/parents in character.",
+        pdfQ: "Idiom: A chip off the old block",
+        pdfOpts: ["Someone similar in character to one's father", "A complicated situation or problem", "Something completely useless", "A change in one's opinion"],
+        pdfExp: "A chip off the old block means someone similar in character to one's father."
+      },
+      {
+        id: "E16", num: 16,
+        section: "Section VI: One-Word Substitution",
+        direction: "Choose the single word that best substitutes the given phrase.",
+        question: "Formally put an end to a system, practice, or institution",
+        options: ["Abridge", "Abolish", "Accord", "Abate"],
+        correct: 1,
+        explanation: "Abolish means to formally put an end to a system, practice, or institution.",
+        pdfQ: "Formally put an end to a system, practice, or institution",
+        pdfOpts: ["Abridge", "Abolish", "Accord", "Abate"],
+        pdfExp: "Abolish means to formally put an end to a system, practice, or institution."
+      },
+      {
+        id: "E17", num: 17,
+        section: "Section VI: One-Word Substitution",
+        direction: "Choose the single word that best substitutes the given phrase.",
+        question: "The original inhabitants living from earliest times in a country",
+        options: ["Aborigines", "Abbots", "Accomplices", "Amateurs"],
+        correct: 0,
+        explanation: "Aborigines are the original inhabitants or natives of a country living from earliest times.",
+        pdfQ: "The original inhabitants living from earliest times in a country",
+        pdfOpts: ["Aborigines", "Abbots", "Accomplices", "Amateurs"],
+        pdfExp: "Aborigines are the original inhabitants living from earliest times in a country."
+      },
+      {
+        id: "E18", num: 18,
+        section: "Section VI: One-Word Substitution",
+        direction: "Choose the single word that best substitutes the given phrase.",
+        question: "To shorten a piece of writing without losing the sense",
+        options: ["Abrogate", "Accelerate", "Abridge", "Abandon"],
+        correct: 2,
+        explanation: "Abridge means to shorten a piece of writing without losing its essential meaning.",
+        pdfQ: "To shorten a piece of writing without losing the sense",
+        pdfOpts: ["Abrogate", "Accelerate", "Abridge", "Abandon"],
+        pdfExp: "Abridge means to shorten a piece of writing without losing the sense."
+      },
+      {
+        id: "E19", num: 19,
+        section: "Section VII: Spelling Test",
+        direction: "Select the correctly spelt word.",
+        question: "Identify the correctly spelt word:",
+        options: ["Absense", "Abscence", "Absence", "Absance"],
+        correct: 2,
+        explanation: "Absence is spelled A-b-s-e-n-c-e (single s, ends in -ence).",
+        pdfQ: "Select the correctly spelt word (Absence):",
+        pdfOpts: ["Absense", "Abscence", "Absence", "Absance"],
+        pdfExp: "Absence is spelled A-b-s-e-n-c-e (single s, ends in -ence)."
+      },
+      {
+        id: "E20", num: 20,
+        section: "Section VII: Spelling Test",
+        direction: "Select the correctly spelt word.",
+        question: "Identify the correctly spelt word:",
+        options: ["Abundence", "Abundance", "Abundanse", "Aboundance"],
+        correct: 1,
+        explanation: "Abundance is spelled A-b-u-n-d-a-n-c-e (single u, ends in -ance).",
+        pdfQ: "Select the correctly spelt word (Abundance):",
+        pdfOpts: ["Abundence", "Abundance", "Abundanse", "Aboundance"],
+        pdfExp: "Abundance is spelled A-b-u-n-d-a-n-c-e (single u, ends in -ance)."
+      }
+    ];
+
+    // =========================================================================
+    // SECTION 2: PHYSICS — KINEMATICS (Q1–Q20 FROM UPLOADED PDF)
+    // =========================================================================
+    const PHYSICS_QUESTIONS = [
+      {
+        id: "P1", num: 1,
+        section: "Easy Level • Circular Track",
+        direction: "Kinematics (गतिकी) — Take g = 10 m/s² unless stated otherwise.",
+        question: "A particle moves along a circular track of radius <b>R</b> and completes half a revolution. The ratio of distance covered to the magnitude of displacement is:",
+        questionHi: "एक कण R त्रिज्या के वृत्ताकार पथ पर गति करता है और आधा चक्कर पूरा करता है। तय की गई दूरी और विस्थापन के परिमाण का अनुपात क्या होगा?",
+        options: ["&pi; : 1", "&pi; : 2", "2 : &pi;", "1 : 2"],
+        correct: 1,
+        explanation: "Distance = &pi;R, Displacement = 2R &rArr; Ratio = &pi;R / 2R = &pi; : 2.",
+        pdfQ: "A particle moves along a circular track of radius R and completes half a revolution. Ratio of distance to displacement magnitude is:",
+        pdfOpts: ["pi : 1", "pi : 2", "2 : pi", "1 : 2"],
+        pdfExp: "Distance = pi*R, Displacement = 2R => Ratio = pi : 2."
+      },
+      {
+        id: "P2", num: 2,
+        section: "Easy Level • Scalars & Vectors",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "Which of the following physical quantities has both magnitude and direction, yet is a scalar quantity?",
+        questionHi: "निम्नलिखित में से किस भौतिक राशि में परिमाण और दिशा दोनों होते हैं, फिर भी यह एक अदिश राशि (Scalar) है?",
+        options: ["Displacement (विस्थापन)", "Velocity (वेग)", "Electric Current (विद्युत धारा)", "Acceleration (त्वरण)"],
+        correct: 2,
+        explanation: "Electric current obeys algebraic addition, not the vector law of addition (अदिश राशि).",
+        pdfQ: "Which physical quantity has both magnitude and direction, yet is a scalar quantity?",
+        pdfOpts: ["Displacement", "Velocity", "Electric Current", "Acceleration"],
+        pdfExp: "Electric current obeys algebraic addition, not vector law."
+      },
+      {
+        id: "P3", num: 3,
+        section: "Easy Level • Calculus Kinematics",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "The displacement of a particle is given by <b>x = 4 + 7t + 2t<sup>2</sup></b> (where x is in metre and t is in second). What is the magnitude of its initial velocity?",
+        questionHi: "एक कण का विस्थापन x = 4 + 7t + 2t<sup>2</sup> द्वारा दिया गया है (x मीटर में, t सेकंड में)। इसके प्रारंभिक वेग का परिमाण क्या होगा?",
+        options: ["4 m/s", "7 m/s", "2 m/s", "11 m/s"],
+        correct: 1,
+        explanation: "v = dx/dt = 7 + 4t &rArr; at t = 0, initial velocity v = 7 m/s.",
+        pdfQ: "Displacement x = 4 + 7t + 2t^2 (m, s). Magnitude of initial velocity:",
+        pdfOpts: ["4 m/s", "7 m/s", "2 m/s", "11 m/s"],
+        pdfExp: "v = dx/dt = 7 + 4t => at t = 0, v = 7 m/s."
+      },
+      {
+        id: "P4", num: 4,
+        section: "Easy Level • Projectile Motion",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "To achieve maximum horizontal range on level ground, a projectile should be launched at an angle <b>&theta;</b> with the horizontal equal to:",
+        questionHi: "समतल भूमि पर अधिकतम क्षैतिज परास (Maximum Horizontal Range) प्राप्त करने के लिए किसी प्रक्षेप्य को क्षैतिज से किस कोण &theta; पर फेंका जाना चाहिए?",
+        options: ["30&deg;", "45&deg;", "60&deg;", "90&deg;"],
+        correct: 1,
+        explanation: "R = (u<sup>2</sup> sin 2&theta;)/g is maximum when sin 2&theta; = 1 &rArr; 2&theta; = 90&deg; &rArr; &theta; = 45&deg;.",
+        pdfQ: "To achieve maximum horizontal range on level ground, projectile launch angle theta =",
+        pdfOpts: ["30 deg", "45 deg", "60 deg", "90 deg"],
+        pdfExp: "R = (u^2 sin 2theta)/g is maximum when sin 2theta = 1 => theta = 45 deg."
+      },
+      {
+        id: "P5", num: 5,
+        section: "Easy Level • Circular Motion",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "A body moves in a uniform circular motion of radius <b>r</b> with constant speed <b>v</b>. The work done by the centripetal force in one complete revolution is:",
+        questionHi: "एक पिंड r त्रिज्या के वृत्ताकार पथ पर नियत चाल v से एकसमान वृत्तीय गति कर रहा है। एक पूरे चक्कर में अभिकेंद्रीय बल द्वारा किया गया कार्य कितना होगा?",
+        options: ["mv<sup>2</sup> / r", "2&pi;mv<sup>2</sup>", "Zero (शून्य)", "&pi;mv<sup>2</sup>"],
+        correct: 2,
+        explanation: "Centripetal force is always &perp; to displacement &rArr; W = F&middot;s cos 90&deg; = 0.",
+        pdfQ: "Work done by centripetal force in one complete revolution of uniform circular motion:",
+        pdfOpts: ["mv^2 / r", "2*pi*mv^2", "Zero", "pi*mv^2"],
+        pdfExp: "Centripetal force is always perpendicular to displacement => W = F*s cos 90 = 0."
+      },
+      {
+        id: "P6", num: 6,
+        section: "Moderate Level • Average Speed",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "A car travels from city A to city B at a uniform speed of <b>30 km/h</b> and returns from B to A at <b>60 km/h</b>. Find the average speed and average velocity for the complete round trip.",
+        questionHi: "एक कार शहर A से शहर B तक 30 km/h की चाल से जाती है और B से A तक 60 km/h की चाल से वापस लौटती है। पूरी यात्रा के लिए औसत चाल और औसत वेग ज्ञात कीजिए।",
+        options: ["45 km/h, 0", "40 km/h, 0", "40 km/h, 40 km/h", "45 km/h, 45 km/h"],
+        correct: 1,
+        explanation: "v<sub>avg</sub> = 2v<sub>1</sub>v<sub>2</sub> / (v<sub>1</sub> + v<sub>2</sub>) = 2(30)(60)/90 = 40 km/h; Net displacement = 0 &rArr; avg velocity = 0.",
+        pdfQ: "Car goes A to B at 30 km/h and returns at 60 km/h. Average speed and average velocity:",
+        pdfOpts: ["45 km/h, 0", "40 km/h, 0", "40 km/h, 40 km/h", "45 km/h, 45 km/h"],
+        pdfExp: "v_avg = 2*30*60/(30+60) = 40 km/h; Net displacement = 0 => avg velocity = 0."
+      },
+      {
+        id: "P7", num: 7,
+        section: "Moderate Level • Kinematics Graphs",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "The area under the velocity&ndash;time (v&ndash;t) graph with the time axis represents:",
+        questionHi: "वेग&ndash;समय (v&ndash;t) ग्राफ और समय-अक्ष के बीच का क्षेत्रफल (Area) किसे दर्शाता है?",
+        options: ["Acceleration (त्वरण)", "Displacement (विस्थापन)", "Force (बल)", "Change in Velocity (वेग में परिवर्तन)"],
+        correct: 1,
+        explanation: "Area under v&ndash;t graph with time axis gives Displacement (वेग&ndash;समय ग्राफ का क्षेत्रफल = विस्थापन).",
+        pdfQ: "The area under the velocity-time (v-t) graph with the time axis represents:",
+        pdfOpts: ["Acceleration", "Displacement", "Force", "Change in Velocity"],
+        pdfExp: "Area under v-t graph with time axis gives Displacement."
+      },
+      {
+        id: "P8", num: 8,
+        section: "Moderate Level • Motion Under Gravity",
+        direction: "Kinematics (गतिकी) — Take g = 10 m/s².",
+        question: "A stone is dropped freely from rest from the top of a tall tower. What is the distance covered by it in the <b>4th second</b> of its fall?",
+        questionHi: "एक पत्थर को किसी ऊँची मीनार के शीर्ष से विराम से मुक्त रूप से गिराया जाता है। गिरने के चौथे (4th) सेकंड में इसके द्वारा तय की गई दूरी कितनी होगी?",
+        options: ["25 m", "35 m", "45 m", "80 m"],
+        correct: 1,
+        explanation: "s<sub>n</sub> = u + (g/2)(2n &minus; 1) = 0 + (10/2)(2&times;4 &minus; 1) = 5 &times; 7 = 35 m.",
+        pdfQ: "Stone dropped freely from rest. Distance covered in the 4th second (g = 10 m/s^2):",
+        pdfOpts: ["25 m", "35 m", "45 m", "80 m"],
+        pdfExp: "s_n = u + (g/2)(2n - 1) = 0 + 5(8 - 1) = 35 m."
+      },
+      {
+        id: "P9", num: 9,
+        section: "Moderate Level • Equations of Motion",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "A particle starting from rest with constant acceleration covers distance <b>x<sub>1</sub></b> in the first <b>5 s</b> and distance <b>x<sub>2</sub></b> in the next <b>5 s</b>. The relation between x<sub>1</sub> and x<sub>2</sub> is:",
+        questionHi: "विराम से नियत त्वरण से चलना शुरू करने वाला एक कण पहले 5 s में x<sub>1</sub> दूरी तथा अगले 5 s में x<sub>2</sub> दूरी तय करता है। x<sub>1</sub> और x<sub>2</sub> के बीच संबंध है:",
+        options: ["x<sub>2</sub> = x<sub>1</sub>", "x<sub>2</sub> = 2x<sub>1</sub>", "x<sub>2</sub> = 3x<sub>1</sub>", "x<sub>2</sub> = 4x<sub>1</sub>"],
+        correct: 2,
+        explanation: "Galileo's odd number rule from rest: x<sub>1</sub> : x<sub>2</sub> = 1 : 3 &rArr; x<sub>2</sub> = 3x<sub>1</sub>.",
+        pdfQ: "Particle from rest with constant acceleration covers x1 in first 5 s and x2 in next 5 s. Relation:",
+        pdfOpts: ["x2 = x1", "x2 = 2x1", "x2 = 3x1", "x2 = 4x1"],
+        pdfExp: "Galileo's odd number rule from rest: x1 : x2 = 1 : 3 => x2 = 3x1."
+      },
+      {
+        id: "P10", num: 10,
+        section: "Moderate Level • Stopping Distance",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "A car moving at <b>40 km/h</b> can be stopped by applying brakes in a minimum distance of <b>2 m</b>. If the same car moves at <b>80 km/h</b>, the minimum stopping distance will be:",
+        questionHi: "40 km/h की चाल से चलती हुई एक कार ब्रेक लगाने पर न्यूनतम 2 m की दूरी में रुक जाती है। यदि वही कार 80 km/h की चाल से चले, तो न्यूनतम अवरोधन दूरी कितनी होगी?",
+        options: ["4 m", "6 m", "8 m", "16 m"],
+        correct: 2,
+        explanation: "Stopping distance s &prop; u<sup>2</sup> &rArr; doubling speed makes s = 4 &times; 2 = 8 m.",
+        pdfQ: "Car at 40 km/h stops in 2 m. At 80 km/h, minimum stopping distance will be:",
+        pdfOpts: ["4 m", "6 m", "8 m", "16 m"],
+        pdfExp: "Stopping distance s proportional to u^2 => doubling speed makes s = 4 * 2 = 8 m."
+      },
+      {
+        id: "P11", num: 11,
+        section: "Moderate Level • Relative Velocity 1D",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "Two trains of lengths <b>150 m</b> and <b>100 m</b> move in opposite directions on parallel tracks with speeds <b>15 m/s</b> and <b>10 m/s</b> respectively. How much time will they take to completely cross each other?",
+        questionHi: "150 m और 100 m लंबी दो रेलगाड़ियाँ समांतर पटरियों पर विपरीत दिशाओं में क्रमशः 15 m/s और 10 m/s की चाल से चल रही हैं। वे एक-दूसरे को पूरी तरह पार करने में कितना समय लेंगी?",
+        options: ["5 s", "10 s", "15 s", "25 s"],
+        correct: 1,
+        explanation: "t = (L<sub>1</sub> + L<sub>2</sub>) / (v<sub>1</sub> + v<sub>2</sub>) = (150 + 100) / (15 + 10) = 250 / 25 = 10 s.",
+        pdfQ: "Two trains (150 m, 100 m) move in opposite directions at 15 m/s and 10 m/s. Time to cross:",
+        pdfOpts: ["5 s", "10 s", "15 s", "25 s"],
+        pdfExp: "t = (L1 + L2)/(v1 + v2) = (150 + 100)/(15 + 10) = 250/25 = 10 s."
+      },
+      {
+        id: "P12", num: 12,
+        section: "Moderate Level • Vector Dot Product",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "If two vectors <b>A = 3&icirc; + 2&jcirc; + k&#770;</b> and <b>B = 2&icirc; &minus; 5&jcirc; + nk&#770;</b> are perpendicular to each other, then the value of <b>n</b> is:",
+        questionHi: "यदि दो सदिश A = 3&icirc; + 2&jcirc; + k&#770; और B = 2&icirc; &minus; 5&jcirc; + nk&#770; एक-दूसरे के लंबवत (Perpendicular) हैं, तो n का मान क्या होगा?",
+        options: ["2", "&minus;4", "4", "&minus;2"],
+        correct: 2,
+        explanation: "A&middot;B = 0 &rArr; (3)(2) + (2)(&minus;5) + (1)(n) = 0 &rArr; 6 &minus; 10 + n = 0 &rArr; n = 4.",
+        pdfQ: "Vectors A = 3i + 2j + k and B = 2i - 5j + nk are perpendicular. Value of n:",
+        pdfOpts: ["2", "-4", "4", "-2"],
+        pdfExp: "A.B = 0 => (3)(2) + (2)(-5) + (1)(n) = 0 => -4 + n = 0 => n = 4."
+      },
+      {
+        id: "P13", num: 13,
+        section: "Moderate Level • Projectile Motion",
+        direction: "Kinematics (गतिकी) — Take g = 10 m/s².",
+        question: "A projectile is fired with an initial velocity of <b>40 m/s</b> at an angle of <b>30&deg;</b> with the horizontal. Find its Time of Flight (T) and Maximum Height (H).",
+        questionHi: "एक प्रक्षेप्य को क्षैतिज से 30&deg; के कोण पर 40 m/s के प्रारंभिक वेग से फेंका जाता है। इसका उड्डयन काल (T) और अधिकतम ऊँचाई (H) ज्ञात कीजिए।",
+        options: ["4 s, 20 m", "2 s, 10 m", "4 s, 40 m", "8 s, 20 m"],
+        correct: 0,
+        explanation: "T = (2u sin 30&deg;)/g = (2&times;40&times;0.5)/10 = 4 s; H = (u<sup>2</sup> sin<sup>2</sup> 30&deg;)/(2g) = (1600&times;0.25)/20 = 20 m.",
+        pdfQ: "Projectile fired at 40 m/s at 30 deg with horizontal. Find Time of Flight (T) and Max Height (H):",
+        pdfOpts: ["4 s, 20 m", "2 s, 10 m", "4 s, 40 m", "8 s, 20 m"],
+        pdfExp: "T = (2u sin 30)/g = 4 s; H = (u^2 sin^2 30)/(2g) = 20 m."
+      },
+      {
+        id: "P14", num: 14,
+        section: "Moderate Level • Projectile Motion",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "At the highest point of an oblique projectile trajectory launched with speed <b>u</b> at angle <b>&theta;</b>, the speed of the projectile and the angle between velocity and acceleration vectors are respectively:",
+        questionHi: "क्षैतिज से &theta; कोण पर u चाल से फेंके गए प्रक्षेप्य के उच्चतम बिंदु पर उसकी चाल तथा वेग व त्वरण सदिशों के बीच का कोण क्रमशः क्या होता है?",
+        options: ["0, 90&deg;", "u cos &theta;, 90&deg;", "u sin &theta;, 0&deg;", "u cos &theta;, 180&deg;"],
+        correct: 1,
+        explanation: "At highest point, v<sub>y</sub> = 0 &rArr; speed = u cos &theta; (horizontal), while g is vertically downward &rArr; angle = 90&deg;.",
+        pdfQ: "At highest point of oblique projectile (u, theta), speed and angle between velocity & acceleration vectors:",
+        pdfOpts: ["0, 90 deg", "u cos theta, 90 deg", "u sin theta, 0 deg", "u cos theta, 180 deg"],
+        pdfExp: "At highest point, v_y = 0 => speed = u cos theta (horizontal), g is downward => 90 deg."
+      },
+      {
+        id: "P15", num: 15,
+        section: "Moderate Level • Circular Motion",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "A body moves in a circular path with centripetal acceleration <b>a</b>. If its speed is increased to three times (<b>3v</b>) keeping the radius constant, what will be the new centripetal acceleration?",
+        questionHi: "एक पिंड वृत्ताकार पथ पर अभिकेंद्रीय त्वरण a से गति कर रहा है। यदि त्रिज्या नियत रखते हुए इसकी चाल तीन गुनी (3v) कर दी जाए, तो नया अभिकेंद्रीय त्वरण क्या होगा?",
+        options: ["3a", "6a", "9a", "18a"],
+        correct: 2,
+        explanation: "a<sub>c</sub> = v<sup>2</sup>/r &prop; v<sup>2</sup> &rArr; (3v)<sup>2</sup>/r = 9a.",
+        pdfQ: "Body in circular path with centripetal acceleration a. If speed becomes 3v (r constant), new acceleration:",
+        pdfOpts: ["3a", "6a", "9a", "18a"],
+        pdfExp: "a_c = v^2/r proportional to v^2 => (3v)^2/r = 9a."
+      },
+      {
+        id: "P16", num: 16,
+        section: "Hard Level • Calculus PYQ",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "The motion of a particle along a straight line is described by <b>x = 8 + 12t &minus; t<sup>3</sup></b> (where x is in metre and t in second). The retardation of the particle when its velocity becomes zero is:",
+        questionHi: "एक सीधी रेखा में गतिमान कण की गति का समीकरण x = 8 + 12t &minus; t<sup>3</sup> है (x मीटर में, t सेकंड में)। जब कण का वेग शून्य हो जाता है, तब उसका मंदन (Retardation) कितना होगा?",
+        options: ["6 m/s<sup>2</sup>", "12 m/s<sup>2</sup>", "24 m/s<sup>2</sup>", "Zero (शून्य)"],
+        correct: 1,
+        explanation: "v = 12 &minus; 3t<sup>2</sup> = 0 &rArr; t = 2 s; a = &minus;6t = &minus;12 m/s<sup>2</sup> &rArr; retardation = 12 m/s<sup>2</sup>.",
+        pdfQ: "x = 8 + 12t - t^3. Retardation of the particle when velocity becomes zero:",
+        pdfOpts: ["6 m/s^2", "12 m/s^2", "24 m/s^2", "Zero"],
+        pdfExp: "v = 12 - 3t^2 = 0 => t = 2 s; a = -6t = -12 m/s^2 => retardation = 12 m/s^2."
+      },
+      {
+        id: "P17", num: 17,
+        section: "Hard Level • Calculus PYQ",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "The velocity <b>v</b> of a particle varies with displacement <b>x</b> as <b>v<sup>2</sup> = &alpha; + &beta;x</b>, where &alpha; and &beta; are constants. The acceleration of the particle is:",
+        questionHi: "किसी कण का वेग v विस्थापन x के साथ v<sup>2</sup> = &alpha; + &beta;x के अनुसार बदलता है (&alpha; व &beta; नियतांक हैं)। कण का त्वरण होगा:",
+        options: ["&beta;", "&beta; / 2", "2&beta;", "Non-uniform (असमान)"],
+        correct: 1,
+        explanation: "Differentiate w.r.t. x: 2v(dv/dx) = &beta; &rArr; a = v(dv/dx) = &beta;/2.",
+        pdfQ: "Velocity varies with displacement as v^2 = alpha + beta*x. Acceleration of the particle:",
+        pdfOpts: ["beta", "beta / 2", "2*beta", "Non-uniform"],
+        pdfExp: "Differentiate w.r.t. x: 2v(dv/dx) = beta => a = v(dv/dx) = beta/2."
+      },
+      {
+        id: "P18", num: 18,
+        section: "Hard Level • v–t Graph Area",
+        direction: "Kinematics (गतिकी) — Observe the v–t graph carefully.",
+        question: "The velocity&ndash;time (v&ndash;t) graph of a particle moving in a straight line is shown below. What is the total distance travelled by the particle in <b>7 s</b>?",
+        questionHi: "सीधी रेखा में गतिमान किसी कण का वेग&ndash;समय (v&ndash;t) ग्राफ नीचे दर्शाया गया है। 7 s में कण द्वारा तय की गई कुल दूरी कितनी है?",
+        figureHtml: PHYSICS_Q18_SVG,
+        options: ["35 m", "50 m", "60 m", "70 m"],
+        correct: 1,
+        explanation: "Distance = Area of trapezoid = &frac12;(sum of parallel sides) &times; height = &frac12;(7 + 3) &times; 10 = 50 m.",
+        pdfQ: "Trapezoid v-t graph (0 to 2s rises to 10 m/s, 2 to 5s flat at 10 m/s, 5 to 7s drops to 0). Total distance in 7 s:",
+        pdfOpts: ["35 m", "50 m", "60 m", "70 m"],
+        pdfExp: "Distance = Area of trapezoid = 0.5 * (7 + 3) * 10 = 50 m."
+      },
+      {
+        id: "P19", num: 19,
+        section: "Hard Level • Gravity PYQ",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "A ball, initially at rest, is dropped from a height <b>h</b> above a horizontal floor and bounces repeatedly. If the coefficient of restitution is <b>e = 0.5</b>, the total distance travelled before coming to rest is:",
+        questionHi: "विराम से एक गेंद को फर्श से h ऊँचाई से गिराया जाता है और वह बार-बार ऊर्ध्वाधर उछलती है। यदि प्रत्यावस्थान गुणांक e = 0.5 है, तो रुकने से पहले गेंद द्वारा तय कुल दूरी क्या होगी?",
+        options: ["8h / 3", "5h / 3", "3h", "2h"],
+        correct: 1,
+        explanation: "D = h(1 + e<sup>2</sup>)/(1 &minus; e<sup>2</sup>) = h(1 + 0.25)/(1 &minus; 0.25) = h(1.25 / 0.75) = 5h/3.",
+        pdfQ: "Ball dropped from height h bounces repeatedly with e = 0.5. Total distance travelled before rest:",
+        pdfOpts: ["8h / 3", "5h / 3", "3h", "2h"],
+        pdfExp: "D = h(1 + e^2)/(1 - e^2) = h(1.25 / 0.75) = 5h/3."
+      },
+      {
+        id: "P20", num: 20,
+        section: "Hard Level • Relative Velocity PYQ",
+        direction: "Kinematics (गतिकी) — Choose the correct option.",
+        question: "At a metro station, a girl walks up a stationary escalator in time <b>t<sub>1</sub></b>. If she remains stationary on the moving escalator, it takes her up in time <b>t<sub>2</sub></b>. The time taken by her to walk up on the moving escalator will be:",
+        questionHi: "एक मेट्रो स्टेशन पर एक लड़की रुके हुए एस्केलेटर पर चलकर t<sub>1</sub> समय में ऊपर पहुँचती है। यदि वह चलते एस्केलेटर पर स्थिर खड़ी रहे, तो एस्केलेटर उसे t<sub>2</sub> समय में ऊपर ले जाता है। चलते एस्केलेटर पर चलकर ऊपर जाने में उसे कितना समय लगेगा?",
+        options: [
+          "(t<sub>1</sub> + t<sub>2</sub>) / 2",
+          "t<sub>1</sub>t<sub>2</sub> / (t<sub>2</sub> &minus; t<sub>1</sub>)",
+          "t<sub>1</sub>t<sub>2</sub> / (t<sub>1</sub> + t<sub>2</sub>)",
+          "t<sub>1</sub> &minus; t<sub>2</sub>"
+        ],
+        correct: 2,
+        explanation: "v = v<sub>1</sub> + v<sub>2</sub> &rArr; 1/t = 1/t<sub>1</sub> + 1/t<sub>2</sub> &rArr; t = t<sub>1</sub>t<sub>2</sub> / (t<sub>1</sub> + t<sub>2</sub>).",
+        pdfQ: "Girl walks up stationary escalator in t1, stands on moving escalator in t2. Time walking on moving escalator:",
+        pdfOpts: ["(t1 + t2) / 2", "t1*t2 / (t2 - t1)", "t1*t2 / (t1 + t2)", "t1 - t2"],
+        pdfExp: "v = v1 + v2 => 1/t = 1/t1 + 1/t2 => t = t1*t2 / (t1 + t2)."
+      }
+    ];
+
+    // =========================================================================
+    // SECTION 3: MATHEMATICS — QUADRATIC EQUATIONS (Q1–Q20 FROM UPLOADED PDF)
+    // =========================================================================
+    const MATH_QUESTIONS = [
+      {
+        id: "M1", num: 1,
+        section: "Easy Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "Find the ratio of the sum and product of the roots of the equation <b>7x<sup>2</sup> &minus; 12x + 18 = 0</b>.",
+        questionHi: "समीकरण 7x<sup>2</sup> &minus; 12x + 18 = 0 के मूलों के योगफल एवं गुणनफल का अनुपात क्या है?",
+        options: ["7 : 12", "2 : 3", "3 : 2", "7 : 18"],
+        correct: 1,
+        explanation: "Sum = 12/7, Product = 18/7 &rArr; Ratio = 12 : 18 = 2 : 3.",
+        pdfQ: "Find the ratio of the sum and product of the roots of 7x^2 - 12x + 18 = 0.",
+        pdfOpts: ["7 : 12", "2 : 3", "3 : 2", "7 : 18"],
+        pdfExp: "Sum = 12/7, Product = 18/7 => Ratio = 12 : 18 = 2 : 3."
+      },
+      {
+        id: "M2", num: 2,
+        section: "Easy Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "The roots of the equation <b>x<sup>2</sup> + 9 = 0</b> are:",
+        questionHi: "समीकरण x<sup>2</sup> + 9 = 0 के मूल हैं:",
+        options: ["&plusmn;3", "&plusmn;3i", "&plusmn;1/3", "None of these (इनमें से कोई नहीं)"],
+        correct: 1,
+        explanation: "x<sup>2</sup> = &minus;9 &rArr; x = &plusmn;&radic;(&minus;9) = &plusmn;3i.",
+        pdfQ: "The roots of the equation x^2 + 9 = 0 are:",
+        pdfOpts: ["+/- 3", "+/- 3i", "+/- 1/3", "None of these"],
+        pdfExp: "x^2 = -9 => x = +/- sqrt(-9) = +/- 3i."
+      },
+      {
+        id: "M3", num: 3,
+        section: "Easy Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If the sum of the roots of a quadratic equation is <b>6</b> and the product of its roots is also <b>6</b>, then the equation is:",
+        questionHi: "यदि किसी द्विघात समीकरण के मूलों का योग 6 है और उसके मूलों का गुणनफल भी 6 है, तो समीकरण है:",
+        options: [
+          "x<sup>2</sup> + 6x &minus; 6 = 0",
+          "x<sup>2</sup> &minus; 6x + 6 = 0",
+          "x<sup>2</sup> &minus; 6x &minus; 6 = 0",
+          "None of these (इनमें से कोई नहीं)"
+        ],
+        correct: 1,
+        explanation: "x<sup>2</sup> &minus; (Sum)x + Product = 0 &rArr; x<sup>2</sup> &minus; 6x + 6 = 0.",
+        pdfQ: "If sum of roots is 6 and product of roots is 6, the quadratic equation is:",
+        pdfOpts: ["x^2 + 6x - 6 = 0", "x^2 - 6x + 6 = 0", "x^2 - 6x - 6 = 0", "None of these"],
+        pdfExp: "x^2 - (Sum)x + Product = 0 => x^2 - 6x + 6 = 0."
+      },
+      {
+        id: "M4", num: 4,
+        section: "Easy Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "Find the quadratic equation whose roots are <b>1/2</b> and <b>3/2</b>.",
+        questionHi: "वह द्विघातीय समीकरण क्या है जिसके मूल 1/2 एवं 3/2 हैं?",
+        options: [
+          "x<sup>2</sup> &minus; 2x + 3 = 0",
+          "x<sup>2</sup> &minus; 8x + 3 = 0",
+          "3x<sup>2</sup> &minus; 8x + 2 = 0",
+          "4x<sup>2</sup> &minus; 8x + 3 = 0"
+        ],
+        correct: 3,
+        explanation: "Sum = 2, Product = 3/4 &rArr; x<sup>2</sup> &minus; 2x + 3/4 = 0 &rArr; 4x<sup>2</sup> &minus; 8x + 3 = 0.",
+        pdfQ: "Find the quadratic equation whose roots are 1/2 and 3/2:",
+        pdfOpts: ["x^2 - 2x + 3 = 0", "x^2 - 8x + 3 = 0", "3x^2 - 8x + 2 = 0", "4x^2 - 8x + 3 = 0"],
+        pdfExp: "Sum = 2, Product = 3/4 => x^2 - 2x + 3/4 = 0 => 4x^2 - 8x + 3 = 0."
+      },
+      {
+        id: "M5", num: 5,
+        section: "Easy Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If one root of the equation <b>2x<sup>2</sup> + px + 4 = 0</b> is <b>2</b>, then find the second root.",
+        questionHi: "यदि द्विघातीय समीकरण 2x<sup>2</sup> + px + 4 = 0 का एक मूल 2 है, तो दूसरा मूल क्या होगा?",
+        options: ["1", "2", "1/2", "4"],
+        correct: 0,
+        explanation: "Product of roots = 4/2 = 2 &rArr; 2 &times; &beta; = 2 &rArr; &beta; = 1.",
+        pdfQ: "If one root of 2x^2 + px + 4 = 0 is 2, find the second root:",
+        pdfOpts: ["1", "2", "1/2", "4"],
+        pdfExp: "Product of roots = 4/2 = 2 => 2 * beta = 2 => beta = 1."
+      },
+      {
+        id: "M6", num: 6,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "Find the quadratic equation with real coefficients whose one root is <b>2 + 3i</b>.",
+        questionHi: "वास्तविक गुणांकों वाला वह द्विघातीय समीकरण क्या है जिसका एक मूल 2 + 3i है?",
+        options: [
+          "x<sup>2</sup> &minus; 4x + 13 = 0",
+          "x<sup>2</sup> &minus; 13x + 4 = 0",
+          "x<sup>2</sup> + 4x &minus; 13 = 0",
+          "x<sup>2</sup> &minus; 4x &minus; 13 = 0"
+        ],
+        correct: 0,
+        explanation: "Conjugate root = 2 &minus; 3i; Sum = 4, Product = 4 + 9 = 13 &rArr; x<sup>2</sup> &minus; 4x + 13 = 0.",
+        pdfQ: "Quadratic equation with real coefficients whose one root is 2 + 3i:",
+        pdfOpts: ["x^2 - 4x + 13 = 0", "x^2 - 13x + 4 = 0", "x^2 + 4x - 13 = 0", "x^2 - 4x - 13 = 0"],
+        pdfExp: "Conjugate root = 2 - 3i; Sum = 4, Product = 13 => x^2 - 4x + 13 = 0."
+      },
+      {
+        id: "M7", num: 7,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "The quadratic equation with rational coefficients having <b>(2 &minus; &radic;3)</b> as one of its roots is:",
+        questionHi: "परिमेय गुणांकों वाला द्विघात समीकरण क्या होगा यदि इसके मूलों में से एक (2 &minus; &radic;3) है?",
+        options: [
+          "x<sup>2</sup> + 4x + 1 = 0",
+          "x<sup>2</sup> + 4x &minus; 1 = 0",
+          "x<sup>2</sup> &minus; 4x &minus; 1 = 0",
+          "x<sup>2</sup> &minus; 4x + 1 = 0"
+        ],
+        correct: 3,
+        explanation: "Other root = 2 + &radic;3; Sum = 4, Product = 4 &minus; 3 = 1 &rArr; x<sup>2</sup> &minus; 4x + 1 = 0.",
+        pdfQ: "Quadratic equation with rational coefficients having (2 - sqrt(3)) as one root:",
+        pdfOpts: ["x^2 + 4x + 1 = 0", "x^2 + 4x - 1 = 0", "x^2 - 4x - 1 = 0", "x^2 - 4x + 1 = 0"],
+        pdfExp: "Other root = 2 + sqrt(3); Sum = 4, Product = 1 => x^2 - 4x + 1 = 0."
+      },
+      {
+        id: "M8", num: 8,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "Find the value of <b>k</b> for which the equation <b>2x<sup>2</sup> &minus; kx + 1 = 0</b> has real and equal roots.",
+        questionHi: "k का मान क्या होगा यदि समीकरण 2x<sup>2</sup> &minus; kx + 1 = 0 के मूल वास्तविक एवं समान हों?",
+        options: ["2", "&minus;2", "&minus;2&radic;2", "&plusmn;2&radic;2"],
+        correct: 3,
+        explanation: "D = b<sup>2</sup> &minus; 4ac = 0 &rArr; k<sup>2</sup> &minus; 8 = 0 &rArr; k = &plusmn;2&radic;2.",
+        pdfQ: "Value of k for which 2x^2 - kx + 1 = 0 has real and equal roots:",
+        pdfOpts: ["2", "-2", "-2*sqrt(2)", "+/- 2*sqrt(2)"],
+        pdfExp: "D = b^2 - 4ac = 0 => k^2 - 8 = 0 => k = +/- 2*sqrt(2)."
+      },
+      {
+        id: "M9", num: 9,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If the roots of the equation <b>2x<sup>2</sup> + 3(&lambda; &minus; 2)x + &lambda; + 4 = 0</b> are equal in magnitude but opposite in sign, then <b>&lambda; =</b>",
+        questionHi: "यदि समीकरण 2x<sup>2</sup> + 3(&lambda; &minus; 2)x + &lambda; + 4 = 0 के मूल परिमाण में बराबर तथा चिन्ह में विपरीत हों, तो &lambda; =",
+        options: ["1", "2", "3", "2/3"],
+        correct: 1,
+        explanation: "Sum of roots = 0 &rArr; 3(&lambda; &minus; 2) = 0 &rArr; &lambda; = 2.",
+        pdfQ: "If roots of 2x^2 + 3(lambda - 2)x + lambda + 4 = 0 are equal in magnitude and opposite in sign, lambda =",
+        pdfOpts: ["1", "2", "3", "2/3"],
+        pdfExp: "Sum of roots = 0 => 3(lambda - 2) = 0 => lambda = 2."
+      },
+      {
+        id: "M10", num: 10,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "Find the value of <b>k</b> for which the sum and product of the roots of <b>3x<sup>2</sup> + (2k + 1)x &minus; k &minus; 5 = 0</b> are equal.",
+        questionHi: "k का मान क्या होगा जिससे कि समीकरण 3x<sup>2</sup> + (2k + 1)x &minus; k &minus; 5 = 0 के मूलों के योगफल एवं गुणनफल समान हों?",
+        options: ["0", "2", "3", "4"],
+        correct: 3,
+        explanation: "&minus;(2k + 1)/3 = &minus;(k + 5)/3 &rArr; 2k + 1 = k + 5 &rArr; k = 4.",
+        pdfQ: "Value of k for which sum and product of roots of 3x^2 + (2k + 1)x - k - 5 = 0 are equal:",
+        pdfOpts: ["0", "2", "3", "4"],
+        pdfExp: "-(2k + 1)/3 = -(k + 5)/3 => 2k + 1 = k + 5 => k = 4."
+      },
+      {
+        id: "M11", num: 11,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If <b>&alpha;</b> and <b>&beta;</b> are the roots of <b>x<sup>2</sup> &minus; 6x + 8 = 0</b>, then find the value of <b>&alpha;<sup>3</sup> + &beta;<sup>3</sup></b>.",
+        questionHi: "यदि &alpha; एवं &beta; द्विघातीय समीकरण x<sup>2</sup> &minus; 6x + 8 = 0 के मूल हों, तो &alpha;<sup>3</sup> + &beta;<sup>3</sup> का मान निम्नलिखित में से किसके बराबर है?",
+        options: ["216", "36", "72", "108"],
+        correct: 2,
+        explanation: "Roots are 2 and 4 &rArr; &alpha;<sup>3</sup> + &beta;<sup>3</sup> = 2<sup>3</sup> + 4<sup>3</sup> = 8 + 64 = 72.",
+        pdfQ: "If alpha and beta are roots of x^2 - 6x + 8 = 0, find alpha^3 + beta^3:",
+        pdfOpts: ["216", "36", "72", "108"],
+        pdfExp: "Roots are 2 and 4 => 2^3 + 4^3 = 8 + 64 = 72."
+      },
+      {
+        id: "M12", num: 12,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If the difference of the roots of the quadratic equation <b>x<sup>2</sup> &minus; px + q = 0</b> is <b>1</b>, then which of the following is true?",
+        questionHi: "यदि समीकरण x<sup>2</sup> &minus; px + q = 0 के मूलों में 1 का अंतर हो, तो निम्नलिखित में से कौन सत्य है?",
+        options: ["p<sup>2</sup> = 4q + 1", "p<sup>2</sup> = 4q &minus; 1", "q<sup>2</sup> = 4p + 1", "q<sup>2</sup> = 4p &minus; 1"],
+        correct: 0,
+        explanation: "|&alpha; &minus; &beta;| = &radic;(p<sup>2</sup> &minus; 4q) = 1 &rArr; p<sup>2</sup> = 4q + 1.",
+        pdfQ: "If difference of roots of x^2 - px + q = 0 is 1, which is true?",
+        pdfOpts: ["p^2 = 4q + 1", "p^2 = 4q - 1", "q^2 = 4p + 1", "q^2 = 4p - 1"],
+        pdfExp: "|alpha - beta| = sqrt(p^2 - 4q) = 1 => p^2 = 4q + 1."
+      },
+      {
+        id: "M13", num: 13,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If the sum of the squares of the roots of <b>x<sup>2</sup> + 2x &minus; p = 0</b> is <b>10</b>, then what is the value of <b>p</b>?",
+        questionHi: "यदि द्विघातीय समीकरण x<sup>2</sup> + 2x &minus; p = 0 के मूलों के वर्गों का योगफल 10 हो, तो p का मान निम्नलिखित में से किसके बराबर है?",
+        options: ["&minus;3", "3", "6", "&minus;6"],
+        correct: 1,
+        explanation: "&alpha;<sup>2</sup> + &beta;<sup>2</sup> = (&minus;2)<sup>2</sup> &minus; 2(&minus;p) = 4 + 2p = 10 &rArr; p = 3.",
+        pdfQ: "If sum of squares of roots of x^2 + 2x - p = 0 is 10, find p:",
+        pdfOpts: ["-3", "3", "6", "-6"],
+        pdfExp: "alpha^2 + beta^2 = (-2)^2 - 2(-p) = 4 + 2p = 10 => p = 3."
+      },
+      {
+        id: "M14", num: 14,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If <b>&alpha;</b> and <b>&beta;</b> are the roots of <b>x<sup>2</sup> &minus; 5x + 4 = 0</b>, then find the value of <b>(1/&alpha; + 1/&beta; &minus; 2&alpha;&beta;)</b>.",
+        questionHi: "यदि &alpha; एवं &beta; द्विघातीय समीकरण x<sup>2</sup> &minus; 5x + 4 = 0 के मूल हों, तो (1/&alpha; + 1/&beta; &minus; 2&alpha;&beta;) का मान होगा:",
+        options: ["0", "27 / 4", "&minus;27 / 4", "37 / 4"],
+        correct: 2,
+        explanation: "(&alpha; + &beta;)/(&alpha;&beta;) &minus; 2&alpha;&beta; = 5/4 &minus; 2(4) = 5/4 &minus; 8 = &minus;27/4.",
+        pdfQ: "If alpha, beta are roots of x^2 - 5x + 4 = 0, find (1/alpha + 1/beta - 2*alpha*beta):",
+        pdfOpts: ["0", "27/4", "-27/4", "37/4"],
+        pdfExp: "(alpha + beta)/(alpha*beta) - 2*alpha*beta = 5/4 - 8 = -27/4."
+      },
+      {
+        id: "M15", num: 15,
+        section: "Moderate Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If <b>&alpha;</b> and <b>&beta;</b> are the roots of <b>x<sup>2</sup> &minus; 2x + 3 = 0</b>, find the quadratic equation whose roots are <b>(&alpha; + 2)</b> and <b>(&beta; + 2)</b>.",
+        questionHi: "यदि &alpha; एवं &beta; द्विघातीय समीकरण x<sup>2</sup> &minus; 2x + 3 = 0 के मूल हों, तो वह समीकरण क्या है जिसके मूल (&alpha; + 2) एवं (&beta; + 2) हैं?",
+        options: [
+          "x<sup>2</sup> &minus; 4x + 5 = 0",
+          "x<sup>2</sup> &minus; 6x + 11 = 0",
+          "x<sup>2</sup> &minus; 5x + 23 = 0",
+          "x<sup>2</sup> + 6x &minus; 11 = 0"
+        ],
+        correct: 1,
+        explanation: "Substitute x &rarr; (x &minus; 2): (x &minus; 2)<sup>2</sup> &minus; 2(x &minus; 2) + 3 = 0 &rArr; x<sup>2</sup> &minus; 6x + 11 = 0.",
+        pdfQ: "If alpha, beta are roots of x^2 - 2x + 3 = 0, equation with roots (alpha + 2) and (beta + 2):",
+        pdfOpts: ["x^2 - 4x + 5 = 0", "x^2 - 6x + 11 = 0", "x^2 - 5x + 23 = 0", "x^2 + 6x - 11 = 0"],
+        pdfExp: "Substitute x -> (x - 2): (x - 2)^2 - 2(x - 2) + 3 = 0 => x^2 - 6x + 11 = 0."
+      },
+      {
+        id: "M16", num: 16,
+        section: "Hard Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If <b>&alpha;</b> and <b>&beta;</b> are the roots of <b>x<sup>2</sup> &minus; q(1 + x) &minus; r = 0</b>, then find the value of <b>(1 + &alpha;)(1 + &beta;)</b>.",
+        questionHi: "यदि &alpha;, &beta; द्विघातीय समीकरण x<sup>2</sup> &minus; q(1 + x) &minus; r = 0 के मूल हों, तो (1 + &alpha;)(1 + &beta;) का मान क्या होगा?",
+        options: ["1 &minus; r", "1 + r", "q &minus; r", "q + r"],
+        correct: 0,
+        explanation: "x<sup>2</sup> &minus; qx &minus; (q + r) = 0 &rArr; (1 + &alpha;)(1 + &beta;) = 1 + (&alpha; + &beta;) + &alpha;&beta; = 1 + q &minus; (q + r) = 1 &minus; r.",
+        pdfQ: "If alpha, beta are roots of x^2 - q(1 + x) - r = 0, find (1 + alpha)(1 + beta):",
+        pdfOpts: ["1 - r", "1 + r", "q - r", "q + r"],
+        pdfExp: "x^2 - qx - (q + r) = 0 => (1 + alpha)(1 + beta) = 1 + q - (q + r) = 1 - r."
+      },
+      {
+        id: "M17", num: 17,
+        section: "Hard Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If <b>&alpha;</b> and <b>&beta;</b> are the roots of <b>2x<sup>2</sup> &minus; 3x &minus; 5 = 0</b>, find the quadratic equation whose roots are <b>&alpha;<sup>2</sup></b> and <b>&beta;<sup>2</sup></b>.",
+        questionHi: "यदि &alpha; एवं &beta; द्विघातीय समीकरण 2x<sup>2</sup> &minus; 3x &minus; 5 = 0 के मूल हों, तो वह समीकरण क्या है जिसके मूल &alpha;<sup>2</sup> एवं &beta;<sup>2</sup> हैं?",
+        options: [
+          "4x<sup>2</sup> &minus; 29x + 25 = 0",
+          "4x<sup>2</sup> + 29x &minus; 25 = 0",
+          "4x<sup>2</sup> + 29x + 25 = 0",
+          "4x<sup>2</sup> &minus; 29x &minus; 25 = 0"
+        ],
+        correct: 0,
+        explanation: "&alpha;<sup>2</sup> + &beta;<sup>2</sup> = 9/4 + 5 = 29/4, &alpha;<sup>2</sup>&beta;<sup>2</sup> = 25/4 &rArr; 4x<sup>2</sup> &minus; 29x + 25 = 0.",
+        pdfQ: "If alpha, beta are roots of 2x^2 - 3x - 5 = 0, equation with roots alpha^2 and beta^2:",
+        pdfOpts: ["4x^2 - 29x + 25 = 0", "4x^2 + 29x - 25 = 0", "4x^2 + 29x + 25 = 0", "4x^2 - 29x - 25 = 0"],
+        pdfExp: "alpha^2 + beta^2 = 9/4 + 5 = 29/4, alpha^2*beta^2 = 25/4 => 4x^2 - 29x + 25 = 0."
+      },
+      {
+        id: "M18", num: 18,
+        section: "Hard Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "The values of <b>k</b> for which <b>2x<sup>2</sup> + kx + 2 = 0</b> has real roots are:",
+        questionHi: "k का मान जिसके लिए 2x<sup>2</sup> + kx + 2 = 0 के मूल वास्तविक हैं:",
+        options: [
+          "{k &isin; R : &minus;4 &le; k &le; 4}",
+          "{k &isin; R : k &ge; 4}",
+          "{k &isin; R : k &ge; 4 or k &le; &minus;4}",
+          "None of these (इनमें से कोई नहीं)"
+        ],
+        correct: 2,
+        explanation: "D = k<sup>2</sup> &minus; 16 &ge; 0 &rArr; k &ge; 4 or k &le; &minus;4.",
+        pdfQ: "Values of k for which 2x^2 + kx + 2 = 0 has real roots:",
+        pdfOpts: ["-4 <= k <= 4", "k >= 4", "k >= 4 or k <= -4", "None of these"],
+        pdfExp: "D = k^2 - 16 >= 0 => k >= 4 or k <= -4."
+      },
+      {
+        id: "M19", num: 19,
+        section: "Hard Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If <b>&alpha;, &beta;</b> are the roots of the equation <b>x<sup>2</sup> + x + 2 = 0</b>, then what is <b>(&alpha;<sup>10</sup> + &beta;<sup>10</sup>) / (&alpha;<sup>&minus;10</sup> + &beta;<sup>&minus;10</sup>)</b> equal to?",
+        questionHi: "यदि &alpha;, &beta; समीकरण x<sup>2</sup> + x + 2 = 0 के मूल हैं, तो (&alpha;<sup>10</sup> + &beta;<sup>10</sup>) / (&alpha;<sup>&minus;10</sup> + &beta;<sup>&minus;10</sup>) किसके बराबर है?",
+        options: ["4096", "2048", "1024", "512"],
+        correct: 2,
+        explanation: "(&alpha;<sup>10</sup> + &beta;<sup>10</sup>)/(&alpha;<sup>&minus;10</sup> + &beta;<sup>&minus;10</sup>) = (&alpha;&beta;)<sup>10</sup> = 2<sup>10</sup> = 1024.",
+        pdfQ: "If alpha, beta are roots of x^2 + x + 2 = 0, find (alpha^10 + beta^10)/(alpha^-10 + beta^-10):",
+        pdfOpts: ["4096", "2048", "1024", "512"],
+        pdfExp: "(alpha^10 + beta^10)/(alpha^-10 + beta^-10) = (alpha*beta)^10 = 2^10 = 1024."
+      },
+      {
+        id: "M20", num: 20,
+        section: "Hard Level • Quadratic Equations",
+        direction: "Mathematics (गणित) — Quadratic Equations (द्विघात समीकरण).",
+        question: "If <b>cot &alpha;</b> and <b>cot &beta;</b> are the roots of <b>x<sup>2</sup> + bx + c = 0</b> with <b>b &ne; 0</b>, then the value of <b>cot(&alpha; + &beta;)</b> is:",
+        questionHi: "यदि cot &alpha; और cot &beta; समीकरण x<sup>2</sup> + bx + c = 0 (b &ne; 0) के मूल हैं, तो cot(&alpha; + &beta;) का मान है:",
+        options: ["(c &minus; 1) / b", "(1 &minus; c) / b", "b / (c &minus; 1)", "b / (1 &minus; c)"],
+        correct: 1,
+        explanation: "cot(&alpha; + &beta;) = (cot &alpha; cot &beta; &minus; 1) / (cot &alpha; + cot &beta;) = (c &minus; 1) / (&minus;b) = (1 &minus; c) / b.",
+        pdfQ: "If cot(a) and cot(b) are roots of x^2 + bx + c = 0 (b != 0), find cot(a + b):",
+        pdfOpts: ["(c - 1)/b", "(1 - c)/b", "b/(c - 1)", "b/(1 - c)"],
+        pdfExp: "cot(a + b) = (cot a cot b - 1)/(cot a + cot b) = (c - 1)/(-b) = (1 - c)/b."
+      }
+    ];
+
+    const EXAM_SECTIONS = [
+      { id: "english", name: "English", shortName: "English", durationSec: 20 * 60, questions: ENGLISH_QUESTIONS },
+      { id: "physics", name: "Physics (Kinematics)", shortName: "Physics", durationSec: 20 * 60, questions: PHYSICS_QUESTIONS },
+      { id: "math", name: "Mathematics", shortName: "Math", durationSec: 20 * 60, questions: MATH_QUESTIONS }
+    ];
+
+    const OPTION_LABELS = ["A", "B", "C", "D"];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      studentName: "",
+      batch: "",
+      currentSecIdx: 0,
+      currentQIdx: 0,
+      answers: {},       // { [q.id]: optIdx }
+      marked: {},        // { [q.id]: true }
+      visited: {},       // { [q.id]: true }
+      secRemaining: [20 * 60, 20 * 60, 20 * 60],
+      secCompleted: [false, false, false],
+      timerId: null,
+      submitted: false,
+      solSubjectFilter: "all",
+      solStatusFilter: "all",
+      donutChart: null,
+      barChart: null
+    };
+
+    // DOM refs
+    const startScreen = document.getElementById("startScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const toastEl = document.getElementById("toast");
+
+    const studentNameInput = document.getElementById("studentNameInput");
+    const batchInput = document.getElementById("batchInput");
+    const startTestBtn = document.getElementById("startTestBtn");
+
+    const headerStudentLabel = document.getElementById("headerStudentLabel");
+    const timerBox = document.getElementById("timerBox");
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    const qNumberBadge = document.getElementById("qNumberBadge");
+    const qTopicBadge = document.getElementById("qTopicBadge");
+    const qDirection = document.getElementById("qDirection");
+    const qText = document.getElementById("qText");
+    const qTextHi = document.getElementById("qTextHi");
+    const qFigure = document.getElementById("qFigure");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    const clearResponseBtn = document.getElementById("clearResponseBtn");
+    const markReviewBtn = document.getElementById("markReviewBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const saveNextBtn = document.getElementById("saveNextBtn");
+
+    const paletteTitle = document.getElementById("paletteTitle");
+    const mobilePaletteTitle = document.getElementById("mobilePaletteTitle");
+    const desktopPaletteGrid = document.getElementById("desktopPaletteGrid");
+    const mobilePaletteGrid = document.getElementById("mobilePaletteGrid");
+    const mobilePaletteToggle = document.getElementById("mobilePaletteToggle");
+    const mobilePaletteModal = document.getElementById("mobilePaletteModal");
+    const closeMobilePaletteBtn = document.getElementById("closeMobilePaletteBtn");
+
+    const openSubmitModalBtn = document.getElementById("openSubmitModalBtn");
+    const submitModal = document.getElementById("submitModal");
+    const submitModalTitle = document.getElementById("submitModalTitle");
+    const submitModalSub = document.getElementById("submitModalSub");
+    const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+    const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+
+    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+    const retakeTestBtn = document.getElementById("retakeTestBtn");
+    const solutionSubjectBar = document.getElementById("solutionSubjectBar");
+    const solutionFilterBar = document.getElementById("solutionFilterBar");
+    const solutionsList = document.getElementById("solutionsList");
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 3000);
+    }
+
+    function formatTime(sec) {
+      const safe = Math.max(0, sec);
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getCurrentSection() {
+      return EXAM_SECTIONS[state.currentSecIdx];
+    }
+
+    function getSectionStatusCounts(secIdx) {
+      const qs = EXAM_SECTIONS[secIdx].questions;
+      let answered = 0, notAnswered = 0, marked = 0, notVisited = 0;
+      qs.forEach((q) => {
+        const hasAns = state.answers[q.id] !== undefined;
+        const isMarked = !!state.marked[q.id];
+        const isVisited = !!state.visited[q.id];
+        if (isMarked) marked++;
+        else if (hasAns) answered++;
+        else if (isVisited) notAnswered++;
+        else notVisited++;
+      });
+      return { answered, notAnswered, marked, notVisited };
+    }
+
+    function renderSectionTabs() {
+      document.querySelectorAll(".section-tab").forEach((tab) => {
+        const idx = Number(tab.dataset.secIdx);
+        const timerSpan = document.getElementById(`tabTimer${idx}`);
+        if (idx === state.currentSecIdx) {
+          tab.className = "section-tab shrink-0 inline-flex items-center gap-1.5 rounded-md bg-white text-blue-900 font-bold text-xs px-3 py-1 shadow-xs";
+          timerSpan.className = "text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-mono";
+          timerSpan.textContent = formatTime(state.secRemaining[idx]);
+        } else if (state.secCompleted[idx]) {
+          tab.className = "section-tab shrink-0 inline-flex items-center gap-1.5 rounded-md bg-emerald-500/20 text-emerald-100 border border-emerald-400/30 font-semibold text-xs px-3 py-1";
+          timerSpan.className = "text-[10px] bg-emerald-500/30 text-white px-1.5 py-0.5 rounded";
+          timerSpan.textContent = "Done";
+        } else {
+          tab.className = "section-tab shrink-0 inline-flex items-center gap-1.5 rounded-md bg-white/10 text-blue-200 font-medium text-xs px-3 py-1";
+          timerSpan.className = "text-[10px] bg-white/15 px-1.5 py-0.5 rounded font-mono";
+          timerSpan.textContent = formatTime(state.secRemaining[idx]);
+        }
+      });
+
+      openSubmitModalBtn.textContent =
+        state.currentSecIdx < EXAM_SECTIONS.length - 1
+          ? `Next: ${EXAM_SECTIONS[state.currentSecIdx + 1].shortName} →`
+          : "Submit Test";
+    }
+
+    function updateTimerUI() {
+      const rem = state.secRemaining[state.currentSecIdx];
+      const formatted = formatTime(rem);
+      timerDisplay.textContent = formatted;
+      const tabTimer = document.getElementById(`tabTimer${state.currentSecIdx}`);
+      if (tabTimer) tabTimer.textContent = formatted;
+
+      timerBox.classList.remove("timer-urgent", "bg-amber-500/80", "bg-white/15");
+      if (rem <= 120) {
+        timerBox.classList.add("timer-urgent");
+      } else if (rem <= 300) {
+        timerBox.classList.add("bg-amber-500/80");
+      } else {
+        timerBox.classList.add("bg-white/15");
+      }
+    }
+
+    function startSectionTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        if (state.submitted) {
+          clearInterval(state.timerId);
+          return;
+        }
+        state.secRemaining[state.currentSecIdx] -= 1;
+        updateTimerUI();
+        if (state.secRemaining[state.currentSecIdx] <= 0) {
+          clearInterval(state.timerId);
+          advanceSection(true);
+        }
+      }, 1000);
+    }
+
+    function advanceSection(autoTriggered) {
+      const finishedName = EXAM_SECTIONS[state.currentSecIdx].name;
+      state.secCompleted[state.currentSecIdx] = true;
+      submitModal.classList.add("hidden");
+      mobilePaletteModal.classList.add("hidden");
+
+      if (state.currentSecIdx < EXAM_SECTIONS.length - 1) {
+        state.currentSecIdx += 1;
+        state.currentQIdx = 0;
+        const nextName = EXAM_SECTIONS[state.currentSecIdx].name;
+        showToast(
+          autoTriggered
+            ? `${finishedName} time's up! Starting ${nextName} (20:00)...`
+            : `${finishedName} locked. Starting ${nextName} (20:00)...`
+        );
+        renderSectionTabs();
+        renderQuestion();
+        startSectionTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        if (autoTriggered) {
+          showToast("Mathematics time's up! Submitting full 1-hour CBT...");
+        }
+        submitFinalTest();
+      }
+    }
+
+    function renderPalette() {
+      const sec = getCurrentSection();
+      const counts = getSectionStatusCounts(state.currentSecIdx);
+      const totalAns = sec.questions.filter((q) => state.answers[q.id] !== undefined).length;
+
+      paletteTitle.textContent = `${sec.shortName} Palette`;
+      mobilePaletteTitle.textContent = `${sec.name} Palette`;
+      document.getElementById("paletteProgressText").textContent = `${totalAns} / ${sec.questions.length}`;
+
+      document.getElementById("countAnswered").textContent = counts.answered;
+      document.getElementById("countNotAnswered").textContent = counts.notAnswered;
+      document.getElementById("countMarked").textContent = counts.marked;
+      document.getElementById("countNotVisited").textContent = counts.notVisited;
+
+      document.getElementById("mCountAnswered").textContent = counts.answered;
+      document.getElementById("mCountNotAnswered").textContent = counts.notAnswered;
+      document.getElementById("mCountMarked").textContent = counts.marked;
+      document.getElementById("mCountNotVisited").textContent = counts.notVisited;
+
+      const buildGrid = (container, closeDrawer) => {
+        container.innerHTML = "";
+        sec.questions.forEach((q, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const hasAns = state.answers[q.id] !== undefined;
+          const isMarked = !!state.marked[q.id];
+          const isVisited = !!state.visited[q.id];
+          const isCurrent = idx === state.currentQIdx;
+
+          let colorCls = "bg-slate-100 text-slate-700 border border-slate-300";
+          if (isMarked && hasAns) colorCls = "bg-purple-600 text-white relative";
+          else if (isMarked) colorCls = "bg-purple-600 text-white";
+          else if (hasAns) colorCls = "bg-emerald-500 text-white";
+          else if (isVisited) colorCls = "bg-rose-500 text-white";
+
+          btn.className = `palette-btn h-9 rounded-lg text-xs font-extrabold flex items-center justify-center ${colorCls} ${isCurrent ? "palette-current" : ""}`;
+          btn.textContent = String(q.num);
+
+          if (isMarked && hasAns) {
+            const dot = document.createElement("span");
+            dot.className = "w-2 h-2 rounded-full bg-emerald-300 absolute top-1 right-1";
+            btn.appendChild(dot);
+          }
+
+          btn.addEventListener("click", () => {
+            state.currentQIdx = idx;
+            renderQuestion();
+            if (closeDrawer) mobilePaletteModal.classList.add("hidden");
+          });
+          container.appendChild(btn);
+        });
+      };
+
+      buildGrid(desktopPaletteGrid, false);
+      buildGrid(mobilePaletteGrid, true);
+    }
+
+    function renderQuestion() {
+      const sec = getCurrentSection();
+      const q = sec.questions[state.currentQIdx];
+      state.visited[q.id] = true;
+
+      qNumberBadge.textContent = `${sec.shortName} Q${q.num} / ${sec.questions.length}`;
+      qTopicBadge.textContent = q.section;
+      qDirection.textContent = q.direction;
+      qText.innerHTML = q.question;
+
+      if (q.questionHi) {
+        qTextHi.innerHTML = q.questionHi;
+        qTextHi.classList.remove("hidden");
+      } else {
+        qTextHi.innerHTML = "";
+        qTextHi.classList.add("hidden");
+      }
+
+      if (q.figureHtml) {
+        qFigure.innerHTML = q.figureHtml;
+        qFigure.classList.remove("hidden");
+      } else {
+        qFigure.innerHTML = "";
+        qFigure.classList.add("hidden");
+      }
+
+      optionsContainer.innerHTML = "";
+      const selectedIdx = state.answers[q.id];
+
+      q.options.forEach((optHtml, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = selectedIdx === optIdx;
+        btn.className = `option-card w-full text-left rounded-xl border-2 px-4 py-3 flex items-center gap-3.5 ${
+          isSelected ? "selected" : "border-slate-200 bg-white"
+        }`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm shrink-0 ${
+            isSelected ? "bg-blue-700 text-white" : "bg-blue-50 text-blue-800 border border-blue-200"
+          }">${OPTION_LABELS[optIdx]}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-900">${optHtml}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = optIdx;
+          renderQuestion();
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      prevBtn.disabled = state.currentQIdx === 0;
+      const isLastInSec = state.currentQIdx === sec.questions.length - 1;
+      saveNextBtn.textContent = isLastInSec
+        ? state.currentSecIdx < EXAM_SECTIONS.length - 1
+          ? `Finish ${sec.shortName} →`
+          : "Finish & Submit"
+        : "Save & Next →";
+
+      markReviewBtn.textContent = state.marked[q.id]
+        ? "Unmark Review"
+        : "Mark for Review & Next";
+
+      renderPalette();
+    }
+
+    function computeAllResults() {
+      let totalCorrect = 0, totalWrong = 0, totalSkipped = 0, totalTimeSec = 0;
+      const perSection = EXAM_SECTIONS.map((sec, idx) => {
+        let correct = 0, wrong = 0, skipped = 0;
+        sec.questions.forEach((q) => {
+          const ans = state.answers[q.id];
+          if (ans === undefined) skipped++;
+          else if (ans === q.correct) correct++;
+          else wrong++;
+        });
+        const attempted = correct + wrong;
+        const penalty = wrong * 0.25;
+        const netScore = correct - penalty;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const timeUsed = sec.durationSec - state.secRemaining[idx];
+        totalCorrect += correct;
+        totalWrong += wrong;
+        totalSkipped += skipped;
+        totalTimeSec += timeUsed;
+        return {
+          id: sec.id,
+          name: sec.name,
+          shortName: sec.shortName,
+          correct,
+          wrong,
+          skipped,
+          attempted,
+          penalty,
+          netScore,
+          accuracy,
+          timeUsed
+        };
+      });
+
+      const totalAttempted = totalCorrect + totalWrong;
+      const totalPenalty = totalWrong * 0.25;
+      const totalNetScore = totalCorrect - totalPenalty;
+      const overallAccuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+
+      return {
+        totalCorrect,
+        totalWrong,
+        totalSkipped,
+        totalAttempted,
+        totalPenalty,
+        totalNetScore,
+        overallAccuracy,
+        totalTimeSec,
+        perSection
+      };
+    }
+
+    function renderSolutions() {
+      document.querySelectorAll(".sol-subj-btn").forEach((b) => {
+        const active = b.dataset.subj === state.solSubjectFilter;
+        b.className = active
+          ? "sol-subj-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white"
+          : "sol-subj-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      document.querySelectorAll(".sol-filter-btn").forEach((b) => {
+        const active = b.dataset.filter === state.solStatusFilter;
+        b.className = active
+          ? "sol-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white"
+          : "sol-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      solutionsList.innerHTML = "";
+      let shown = 0;
+
+      EXAM_SECTIONS.forEach((sec) => {
+        if (state.solSubjectFilter !== "all" && state.solSubjectFilter !== sec.id) return;
+
+        sec.questions.forEach((q) => {
+          const userAns = state.answers[q.id];
+          const status = userAns === undefined ? "skipped" : userAns === q.correct ? "correct" : "wrong";
+          if (state.solStatusFilter !== "all" && state.solStatusFilter !== status) return;
+          shown++;
+
+          const badgeHtml =
+            status === "correct"
+              ? `<span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Correct (+1.00)</span>`
+              : status === "wrong"
+              ? `<span class="text-xs font-bold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">Wrong (-0.25)</span>`
+              : `<span class="text-xs font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">Skipped (0.00)</span>`;
+
+          const card = document.createElement("div");
+          card.className = "rounded-xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/40";
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold bg-blue-700 text-white px-2 py-0.5 rounded">${sec.shortName} Q${q.num}</span>
+                <span class="text-xs font-semibold text-blue-800">${q.section}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-900">${q.question}</p>
+            ${q.questionHi ? `<p class="text-xs sm:text-sm text-slate-600">${q.questionHi}</p>` : ""}
+            ${q.figureHtml ? q.figureHtml : ""}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              ${q.options
+                .map((opt, i) => {
+                  let cls = "border-slate-200 bg-white text-slate-700";
+                  if (i === q.correct) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+                  else if (i === userAns && userAns !== q.correct) cls = "border-rose-500 bg-rose-50 text-rose-900 font-bold";
+                  return `<div class="rounded-lg border px-3 py-2 flex items-center gap-2 ${cls}">
+                    <span class="font-extrabold">(${OPTION_LABELS[i]})</span>
+                    <span>${opt}</span>
+                  </div>`;
+                })
+                .join("")}
+            </div>
+            <div class="text-xs sm:text-sm bg-blue-50/80 border border-blue-100 rounded-lg px-3.5 py-2.5 text-slate-800">
+              <strong class="text-blue-900">Hint / Explanation:</strong> ${q.explanation}
+            </div>
+          `;
+          solutionsList.appendChild(card);
+        });
+      });
+
+      if (shown === 0) {
+        solutionsList.innerHTML = `<div class="text-center py-8 text-sm text-slate-500 font-medium">No questions match this filter.</div>`;
+      }
+    }
+
+    function submitFinalTest() {
+      if (state.submitted) return;
+      state.submitted = true;
+      if (state.timerId) clearInterval(state.timerId);
+      submitModal.classList.add("hidden");
+      mobilePaletteModal.classList.add("hidden");
+
+      const res = computeAllResults();
+
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      const studentLabel = state.studentName || "Candidate";
+      const batchLabel = state.batch ? ` • ${state.batch}` : "";
+      document.getElementById("resultSubHeader").textContent =
+        `${studentLabel}${batchLabel} • IAF Agniveer Vayu 1-Hour Full CBT`;
+
+      document.getElementById("resNetScore").textContent = res.totalNetScore.toFixed(2);
+      document.getElementById("resAccuracy").textContent = `${res.overallAccuracy}%`;
+      document.getElementById("resAttempted").textContent = `${res.totalAttempted} / 60 Attempted`;
+      document.getElementById("resCorrect").textContent = String(res.totalCorrect);
+      document.getElementById("resWrong").textContent = String(res.totalWrong);
+      document.getElementById("resNegative").textContent = `-${res.totalPenalty.toFixed(2)} penalty`;
+      document.getElementById("resTimeTaken").textContent = formatTime(res.totalTimeSec);
+
+      // Subject table
+      const tbody = document.getElementById("subjectTableBody");
+      tbody.innerHTML = "";
+      res.perSection.forEach((s) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-slate-900">${s.name}</td>
+          <td class="py-2.5 px-3 text-center font-bold text-emerald-600">${s.correct}</td>
+          <td class="py-2.5 px-3 text-center font-bold text-rose-600">${s.wrong}</td>
+          <td class="py-2.5 px-3 text-center text-slate-600">${s.skipped}</td>
+          <td class="py-2.5 px-3 text-center font-semibold text-slate-800">${s.accuracy}%</td>
+          <td class="py-2.5 px-3 text-center font-mono text-slate-600">${formatTime(s.timeUsed)}</td>
+          <td class="py-2.5 px-3 text-right font-extrabold text-blue-700">${s.netScore.toFixed(2)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      const totalRow = document.createElement("tr");
+      totalRow.className = "bg-blue-50/70 font-extrabold";
+      totalRow.innerHTML = `
+        <td class="py-2.5 px-3 text-blue-950">TOTAL (60 Qs)</td>
+        <td class="py-2.5 px-3 text-center text-emerald-700">${res.totalCorrect}</td>
+        <td class="py-2.5 px-3 text-center text-rose-700">${res.totalWrong}</td>
+        <td class="py-2.5 px-3 text-center text-slate-700">${res.totalSkipped}</td>
+        <td class="py-2.5 px-3 text-center text-blue-950">${res.overallAccuracy}%</td>
+        <td class="py-2.5 px-3 text-center font-mono text-blue-950">${formatTime(res.totalTimeSec)}</td>
+        <td class="py-2.5 px-3 text-right text-blue-800">${res.totalNetScore.toFixed(2)} / 60</td>
+      `;
+      tbody.appendChild(totalRow);
+
+      // Donut Chart
+      if (state.donutChart) state.donutChart.destroy();
+      if (state.barChart) state.barChart.destroy();
+      if (typeof Chart !== "undefined") {
+        const donutCtx = document.getElementById("resultChart").getContext("2d");
+        state.donutChart = new Chart(donutCtx, {
+          type: "doughnut",
+          data: {
+            labels: ["Correct", "Wrong", "Skipped"],
+            datasets: [{
+              data: [res.totalCorrect, res.totalWrong, res.totalSkipped],
+              backgroundColor: ["#10b981", "#f43f5e", "#cbd5e1"],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "65%",
+            plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { family: "Inter", size: 12 } } } }
+          }
+        });
+
+        const barCtx = document.getElementById("subjectBarChart").getContext("2d");
+        state.barChart = new Chart(barCtx, {
+          type: "bar",
+          data: {
+            labels: res.perSection.map((s) => s.shortName),
+            datasets: [
+              {
+                label: "Net Score (out of 20)",
+                data: res.perSection.map((s) => Number(s.netScore.toFixed(2))),
+                backgroundColor: ["#1d4ed8", "#2563eb", "#3b82f6"],
+                borderRadius: 8
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 20, grid: { color: "#e2e8f0" } },
+              x: { grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      state.solSubjectFilter = "all";
+      state.solStatusFilter = "all";
+      renderSolutions();
+    }
+
+    function generateFullResultPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("Opening browser print dialog for PDF...");
+        window.print();
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "mm", format: "a4" });
+      const res = computeAllResults();
+      const student = state.studentName || "Candidate";
+      const batch = state.batch || "IAF Agniveer Vayu (Group X)";
+
+      // Header bar
+      doc.setFillColor(29, 78, 216);
+      doc.rect(0, 0, 210, 28, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("TRISHAKTI DEFENCE ACADEMY, BHIM (RAJASTHAN)", 14, 12);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.text("IAF Agniveer Vayu 1-Hour Full CBT (English + Physics + Math) | Result & Solutions", 14, 20);
+
+      // Summary Box
+      doc.setTextColor(15, 23, 42);
+      doc.setFillColor(239, 246, 255);
+      doc.roundedRect(14, 34, 182, 26, 3, 3, "F");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text(`Student: ${student}`, 19, 42);
+      doc.text(`Batch: ${batch}`, 110, 42);
+      doc.text(`Total Score: ${res.totalNetScore.toFixed(2)} / 60.00`, 19, 49);
+      doc.text(`Accuracy: ${res.overallAccuracy}%`, 85, 49);
+      doc.text(`Time: ${formatTime(res.totalTimeSec)} / 60:00`, 132, 49);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.text(`Correct: ${res.totalCorrect} (+${res.totalCorrect}.00)  |  Wrong: ${res.totalWrong} (-${res.totalPenalty.toFixed(2)})  |  Skipped: ${res.totalSkipped}`, 19, 56);
+
+      // Subject-wise summary lines
+      let y = 68;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.setTextColor(29, 78, 216);
+      doc.text("Subject-wise Score Summary", 14, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.2);
+      doc.setTextColor(15, 23, 42);
+      res.perSection.forEach((s) => {
+        doc.text(
+          `${s.name}: Score ${s.netScore.toFixed(2)}/20 | Correct: ${s.correct}, Wrong: ${s.wrong}, Skipped: ${s.skipped} | Acc: ${s.accuracy}% | Time: ${formatTime(s.timeUsed)}`,
+          16,
+          y
+        );
+        y += 5.5;
+      });
+
+      y += 4;
+
+      // All 60 questions section by section
+      EXAM_SECTIONS.forEach((sec) => {
+        if (y > 255) {
+          doc.addPage();
+          y = 18;
+        }
+        doc.setFillColor(219, 234, 254);
+        doc.rect(14, y - 4, 182, 7.5, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10.5);
+        doc.setTextColor(30, 58, 138);
+        doc.text(`${sec.name} (20 Questions | 20 Min)`, 17, y + 1);
+        y += 9;
+
+        sec.questions.forEach((q) => {
+          if (y > 265) {
+            doc.addPage();
+            y = 18;
+          }
+          const userAns = state.answers[q.id];
+          const userLabel = userAns === undefined ? "Skipped" : `(${OPTION_LABELS[userAns]}) ${q.pdfOpts[userAns]}`;
+          const corrLabel = `(${OPTION_LABELS[q.correct]}) ${q.pdfOpts[q.correct]}`;
+          const statusTxt = userAns === undefined ? "[SKIPPED]" : userAns === q.correct ? "[CORRECT]" : "[WRONG]";
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9);
+          doc.setTextColor(15, 23, 42);
+          const qLines = doc.splitTextToSize(`Q${q.num}. ${q.pdfQ}  ${statusTxt}`, 182);
+          doc.text(qLines, 14, y);
+          y += qLines.length * 4.2;
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8.5);
+          doc.setTextColor(51, 65, 85);
+          const ansLines = doc.splitTextToSize(`Your Ans: ${userLabel}  |  Correct: ${corrLabel}`, 180);
+          doc.text(ansLines, 16, y);
+          y += ansLines.length * 3.9;
+
+          doc.setTextColor(30, 64, 175);
+          const expLines = doc.splitTextToSize(`Hint: ${q.pdfExp}`, 180);
+          doc.text(expLines, 16, y);
+          y += expLines.length * 3.9 + 2.6;
+        });
+
+        y += 3;
+      });
+
+      const safeName = student.replace(/[^a-z0-9]+/gi, "_");
+      doc.save(`Trishakti_Agniveer_Full_1Hr_CBT_${safeName}.pdf`);
+      showToast("Full 60-Question Result PDF downloaded!");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    startTestBtn.addEventListener("click", () => {
+      state.studentName = studentNameInput.value.trim();
+      state.batch = batchInput.value.trim();
+      try {
+        localStorage.setItem("trishakti_cbt_student", state.studentName);
+      } catch (e) {}
+
+      headerStudentLabel.textContent = `Candidate: ${state.studentName || "Guest"}`;
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+
+      state.currentSecIdx = 0;
+      state.currentQIdx = 0;
+      state.answers = {};
+      state.marked = {};
+      state.visited = {};
+      state.secRemaining = [20 * 60, 20 * 60, 20 * 60];
+      state.secCompleted = [false, false, false];
+      state.submitted = false;
+
+      renderSectionTabs();
+      renderQuestion();
+      startSectionTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Clicking locked/upcoming tabs explains sequential CBT flow
+    document.querySelectorAll(".section-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.dataset.secIdx);
+        if (idx === state.currentSecIdx) return;
+        if (state.secCompleted[idx]) {
+          showToast(`${EXAM_SECTIONS[idx].shortName} section is already completed & locked.`);
+        } else {
+          showToast(`Pehle ${EXAM_SECTIONS[state.currentSecIdx].shortName} complete karein, fir ${EXAM_SECTIONS[idx].shortName} open hoga.`);
+        }
+      });
+    });
+
+    clearResponseBtn.addEventListener("click", () => {
+      const q = getCurrentSection().questions[state.currentQIdx];
+      delete state.answers[q.id];
+      renderQuestion();
+    });
+
+    markReviewBtn.addEventListener("click", () => {
+      const sec = getCurrentSection();
+      const q = sec.questions[state.currentQIdx];
+      if (state.marked[q.id]) {
+        delete state.marked[q.id];
+      } else {
+        state.marked[q.id] = true;
+        if (state.currentQIdx < sec.questions.length - 1) {
+          state.currentQIdx += 1;
+        }
+      }
+      renderQuestion();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (state.currentQIdx > 0) {
+        state.currentQIdx -= 1;
+        renderQuestion();
+      }
+    });
+
+    saveNextBtn.addEventListener("click", () => {
+      const sec = getCurrentSection();
+      if (state.currentQIdx < sec.questions.length - 1) {
+        state.currentQIdx += 1;
+        renderQuestion();
+      } else {
+        openSubmitModalBtn.click();
+      }
+    });
+
+    mobilePaletteToggle.addEventListener("click", () => {
+      mobilePaletteModal.classList.remove("hidden");
+    });
+
+    closeMobilePaletteBtn.addEventListener("click", () => {
+      mobilePaletteModal.classList.add("hidden");
+    });
+
+    mobilePaletteModal.addEventListener("click", (e) => {
+      if (e.target === mobilePaletteModal) mobilePaletteModal.classList.add("hidden");
+    });
+
+    openSubmitModalBtn.addEventListener("click", () => {
+      const sec = getCurrentSection();
+      const c = getSectionStatusCounts(state.currentSecIdx);
+      document.getElementById("modalAnswered").textContent = c.answered;
+      document.getElementById("modalNotAnswered").textContent = c.notAnswered;
+      document.getElementById("modalMarked").textContent = c.marked;
+      document.getElementById("modalNotVisited").textContent = c.notVisited;
+
+      if (state.currentSecIdx < EXAM_SECTIONS.length - 1) {
+        const nextSec = EXAM_SECTIONS[state.currentSecIdx + 1];
+        submitModalTitle.textContent = `Lock ${sec.shortName} & Start ${nextSec.shortName}?`;
+        submitModalSub.textContent = `${sec.name} submit hone ke baad ${nextSec.name} ka 20-minute timer shuru ho jayega.`;
+        confirmSubmitBtn.textContent = `Start ${nextSec.shortName} (20:00) →`;
+      } else {
+        submitModalTitle.textContent = "Submit Full 1-Hour CBT Test?";
+        submitModalSub.textContent = "Final submit karne ke baad aapka teeno subjects ka combined result aur PDF ban jayega.";
+        confirmSubmitBtn.textContent = "Yes, Submit Final Test";
+      }
+
+      submitModal.classList.remove("hidden");
+    });
+
+    cancelSubmitBtn.addEventListener("click", () => {
+      submitModal.classList.add("hidden");
+    });
+
+    confirmSubmitBtn.addEventListener("click", () => {
+      advanceSection(false);
+    });
+
+    solutionSubjectBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".sol-subj-btn");
+      if (!btn) return;
+      state.solSubjectFilter = btn.dataset.subj;
+      renderSolutions();
+    });
+
+    solutionFilterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".sol-filter-btn");
+      if (!btn) return;
+      state.solStatusFilter = btn.dataset.filter;
+      renderSolutions();
+    });
+
+    downloadPdfBtn.addEventListener("click", generateFullResultPDF);
+
+    retakeTestBtn.addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Restore saved student name if available
+    try {
+      const savedName = localStorage.getItem("trishakti_cbt_student");
+      if (savedName) studentNameInput.value = savedName;
+    } catch (e) {}
+  </script>
+</body>
+</html>
