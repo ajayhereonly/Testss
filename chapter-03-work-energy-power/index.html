@@ -19,18 +19,19 @@ small{color:#64748b}
 </main>
 <script>
 (async()=>{
-  const files = Array.from({length:8},(_,i)=>`payload-${String(i+1).padStart(2,"0")}.txt`);
-  const parts = await Promise.all(files.map(async file=>{
-    const response = await fetch(file,{cache:"no-store"});
+  const order=[1,2,3,4,5,6,7,16,8,9,10,11,12,13,14,15];
+  const parts=await Promise.all(order.map(async number=>{
+    const file="chunk-"+String(number).padStart(2,"0")+".txt";
+    const response=await fetch(file,{cache:"no-store"});
     if(!response.ok) throw new Error(file+" could not be loaded ("+response.status+")");
     return (await response.text()).trim();
   }));
-  const base64 = parts.join("");
-  const binary = atob(base64);
-  const bytes = Uint8Array.from(binary, c=>c.charCodeAt(0));
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  const html = await new Response(stream).text();
-  if(!html.includes("</html>")) throw new Error("Test file is incomplete");
+  const base64=parts.join("");
+  const binary=atob(base64);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const html=await new Response(stream).text();
+  if(!html.includes("</html>") || !html.includes("Work, Energy")) throw new Error("Test file is incomplete");
   document.open();
   document.write(html);
   document.close();
