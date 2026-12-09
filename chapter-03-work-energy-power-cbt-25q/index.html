@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trishakti Defence Academy — Air Force Group X Physics CBT Test (25 Qs | 30 Min)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-dark: #0f2557;
+      --brand-primary: #1d4ed8;
+      --brand-accent: #2563eb;
+      --brand-soft: #eff6ff;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f0f5ff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .font-hi {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .option-card.selected {
+      border-color: #1d4ed8;
+      background-color: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+    .palette-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .palette-btn:hover {
+      transform: translateY(-1px);
+    }
+    .palette-btn.current-q {
+      box-shadow: 0 0 0 3px #1d4ed8;
+      transform: scale(1.06);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #resultView {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== VIEW 1: START / INSTRUCTION SCREEN ===================== -->
+  <div id="startView" class="flex-1 flex flex-col">
+    <!-- Top Academy Banner -->
+    <header class="bg-gradient-to-r from-[#0f2557] via-[#1e3a8a] to-[#1d4ed8] text-white shadow-lg">
+      <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-2">
+            <span>Agniveer Vayu • Group X (Science)</span>
+            <span>•</span>
+            <span>PYQ Based CBT</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">TRISHAKTI DEFENCE ACADEMY</h1>
+          <p class="text-blue-100 text-sm font-hi">त्रिशक्ति डिफेंस एकेडमी • भीम (राजस्थान) • संपर्क: +91 9799662820</p>
+        </div>
+        <div class="flex sm:flex-col items-start sm:items-end gap-1.5 text-xs sm:text-sm">
+          <span class="bg-white text-blue-900 font-bold px-3 py-1 rounded-lg shadow-sm">ONLINE CBT MOCK TEST</span>
+          <span class="text-blue-200 font-hi">द्विभाषी परीक्षा (English + हिंदी)</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+      <!-- Test Title Card -->
+      <section class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-blue-100 pb-5">
+          <div>
+            <span class="inline-block text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md mb-2">
+              PHYSICS COMBINED CHAPTER TEST • भौतिक विज्ञान संयुक्त परीक्षा
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Work, Energy &amp; Power (Modules 01–03) + Projectile Motion
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base font-hi mt-1">
+              कार्य, ऊर्जा एवं शक्ति (मॉड्यूल 01–03: 20 प्रश्न) + गतिकी: प्रक्षेप्य गति (5 प्रश्न) — पूर्णतः PYQ आधारित
+            </p>
+          </div>
+          <div class="shrink-0 flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-xl px-4 py-2.5">
+            <svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <div>
+              <div class="text-xs text-blue-700 font-semibold">Duration / समय</div>
+              <div class="text-lg font-extrabold text-blue-950">30 Minutes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Key Metric Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-5">
+          <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-blue-800">25</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Total Questions / कुल प्रश्न</div>
+          </div>
+          <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-blue-800">30 Min</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Time Limit / समय सीमा</div>
+          </div>
+          <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-emerald-700">+1.00</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Correct / सही उत्तर</div>
+          </div>
+          <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 text-center">
+            <div class="text-2xl font-extrabold text-rose-600">−0.25</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Negative / गलत उत्तर</div>
+          </div>
+        </div>
+
+        <!-- Syllabus Breakdown Table -->
+        <div class="mt-6">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-3">
+            Test Syllabus Breakdown / परीक्षा पाठ्यक्रम विवरण
+          </h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-blue-900 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-2.5">Section / खंड</th>
+                  <th class="px-4 py-2.5">Module &amp; Topic / मॉड्यूल एवं विषय</th>
+                  <th class="px-4 py-2.5 text-center">Questions / प्रश्न</th>
+                  <th class="px-4 py-2.5 text-center">Basis / आधार</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-blue-50/40">
+                  <td class="px-4 py-2.5 font-semibold text-blue-800">Module 01</td>
+                  <td class="px-4 py-2.5">
+                    <div class="font-medium text-slate-900">Scalar (Dot) Product &amp; Mathematical Base</div>
+                    <div class="text-xs text-slate-500 font-hi">अदिश गुणनफल एवं गणितीय आधार</div>
+                  </td>
+                  <td class="px-4 py-2.5 text-center font-bold">5 (Q1–Q5)</td>
+                  <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">PYQ Based</span></td>
+                </tr>
+                <tr class="hover:bg-blue-50/40">
+                  <td class="px-4 py-2.5 font-semibold text-blue-800">Module 02</td>
+                  <td class="px-4 py-2.5">
+                    <div class="font-medium text-slate-900">Work: Constant, Variable Force &amp; Hanging Chain</div>
+                    <div class="text-xs text-slate-500 font-hi">कार्य: नियत, परिवर्ती बल एवं लटकती चेन</div>
+                  </td>
+                  <td class="px-4 py-2.5 text-center font-bold">8 (Q6–Q13)</td>
+                  <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">PYQ Based</span></td>
+                </tr>
+                <tr class="hover:bg-blue-50/40">
+                  <td class="px-4 py-2.5 font-semibold text-blue-800">Module 03</td>
+                  <td class="px-4 py-2.5">
+                    <div class="font-medium text-slate-900">Kinetic Energy &amp; Momentum Relation</div>
+                    <div class="text-xs text-slate-500 font-hi">गतिज ऊर्जा एवं संवेग संबंध</div>
+                  </td>
+                  <td class="px-4 py-2.5 text-center font-bold">7 (Q14–Q20)</td>
+                  <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">PYQ Based</span></td>
+                </tr>
+                <tr class="hover:bg-blue-50/40 bg-blue-50/30">
+                  <td class="px-4 py-2.5 font-semibold text-indigo-800">Kinematics</td>
+                  <td class="px-4 py-2.5">
+                    <div class="font-medium text-slate-900">Projectile Motion (2D Motion)</div>
+                    <div class="text-xs text-slate-500 font-hi">प्रक्षेप्य गति (द्विविमीय गति)</div>
+                  </td>
+                  <td class="px-4 py-2.5 text-center font-bold">5 (Q21–Q25)</td>
+                  <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-800">PYQ Based</span></td>
+                </tr>
+              </tbody>
+              <tfoot class="bg-slate-50 font-bold text-slate-900">
+                <tr>
+                  <td colspan="2" class="px-4 py-2.5">Total Single Test / कुल एकीकृत परीक्षा</td>
+                  <td class="px-4 py-2.5 text-center text-blue-800">25 Questions</td>
+                  <td class="px-4 py-2.5 text-center text-blue-800">25 Marks • 30 Min</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Candidate Details & Start Button -->
+        <div class="mt-6 pt-5 border-t border-blue-100 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div>
+            <label for="candidateNameInput" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Candidate Name / विद्यार्थी का नाम
+            </label>
+            <input
+              id="candidateNameInput"
+              type="text"
+              placeholder="e.g., Rahul Singh / राहुल सिंह"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+            />
+          </div>
+          <div>
+            <label for="candidateRollInput" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Roll No. / बैच या रोल नंबर (Optional)
+            </label>
+            <input
+              id="candidateRollInput"
+              type="text"
+              placeholder="e.g., TDA-X-01"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+            />
+          </div>
+          <div>
+            <button
+              id="startTestBtn"
+              type="button"
+              class="w-full bg-gradient-to-r from-blue-700 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white font-bold py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer"
+            >
+              <span>Start Test / परीक्षा शुरू करें</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Instructions -->
+        <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+          <div class="font-bold text-slate-900">Important Instructions / महत्वपूर्ण निर्देश:</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Each correct answer awards <strong>+1 mark</strong>; each wrong answer deducts <strong>0.25 mark</strong>; unattempted questions carry <strong>0 marks</strong>. <span class="font-hi text-slate-600">(सही उत्तर: +1 अंक, गलत उत्तर: −0.25 अंक, अनुत्तरित: 0 अंक।)</span></li>
+            <li>The test auto-submits when the <strong>30:00</strong> timer reaches zero. Use keyboard keys <code>A–D</code> or <code>1–4</code> to pick options and <code>← / →</code> to navigate.</li>
+            <li>After submission, you get a complete topic-wise analysis, bilingual step-by-step solutions, and a <strong>Download Result PDF</strong> option.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center text-xs text-slate-500 py-4 border-t border-blue-100 bg-white">
+      Trishakti Defence Academy, Bhim (Rajasthan) • Dedicated to Indian Air Force Agniveer Vayu (Group X) Excellence — Jai Hind!
+    </footer>
+  </div>
+
+  <!-- ===================== VIEW 2: LIVE CBT EXAM SCREEN ===================== -->
+  <div id="examView" class="hidden flex-1 flex flex-col min-h-screen">
+    <!-- Sticky Exam Header -->
+    <header class="sticky top-0 z-30 bg-[#0f2557] text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-sm shrink-0 border border-blue-400">
+            TDA
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold truncate">Trishakti Defence Academy • Group X CBT</div>
+            <div id="examStudentMeta" class="text-[11px] text-blue-200 truncate">Candidate: Cadet • 25 Qs</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Language Switcher -->
+          <div class="hidden sm:flex bg-blue-950/70 rounded-lg p-0.5 border border-blue-700 text-xs font-semibold" role="group" aria-label="Language mode">
+            <button type="button" data-lang="both" class="lang-btn px-2.5 py-1 rounded-md bg-blue-600 text-white cursor-pointer">EN+हिं</button>
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer">EN</button>
+            <button type="button" data-lang="hi" class="lang-btn px-2.5 py-1 rounded-md text-blue-200 hover:text-white cursor-pointer font-hi">हिं</button>
+          </div>
+
+          <!-- Live Countdown Timer -->
+          <div id="timerBox" class="flex items-center gap-1.5 bg-blue-800 border border-blue-500 px-3 py-1.5 rounded-lg font-mono font-bold text-sm sm:text-base">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="timerDisplay">30:00</span>
+          </div>
+
+          <!-- Mobile Palette Button -->
+          <button
+            id="mobilePaletteToggle"
+            type="button"
+            class="lg:hidden bg-blue-700 hover:bg-blue-600 border border-blue-500 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
+          >
+            Q-Grid
+          </button>
+
+          <!-- Submit Button -->
+          <button
+            id="topSubmitBtn"
+            type="button"
+            class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm shadow cursor-pointer"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Language Bar + Progress Strip -->
+      <div class="bg-blue-950/60 border-t border-blue-800/70">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2 text-blue-100">
+            <span id="progressText" class="font-semibold">Answered: 0 / 25</span>
+          </div>
+          <div class="flex sm:hidden bg-blue-950 rounded-md p-0.5 border border-blue-800 text-[11px] font-semibold">
+            <button type="button" data-lang="both" class="lang-btn px-2 py-0.5 rounded bg-blue-600 text-white cursor-pointer">EN+हिं</button>
+            <button type="button" data-lang="en" class="lang-btn px-2 py-0.5 rounded text-blue-200 cursor-pointer">EN</button>
+            <button type="button" data-lang="hi" class="lang-btn px-2 py-0.5 rounded text-blue-200 cursor-pointer font-hi">हिं</button>
+          </div>
+          <div class="hidden sm:block flex-1 max-w-xs bg-blue-900 rounded-full h-2 overflow-hidden">
+            <div id="progressBar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Exam Workspace -->
+    <div class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Question Panel -->
+      <main class="lg:col-span-8 xl:col-span-9 flex flex-col">
+        <div class="bg-white rounded-2xl shadow-sm border border-blue-100 flex-1 flex flex-col overflow-hidden">
+          <!-- Question Meta Header -->
+          <div class="px-4 sm:px-6 py-3.5 bg-blue-50/80 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qNumberBadge" class="bg-blue-800 text-white font-extrabold text-xs sm:text-sm px-3 py-1 rounded-lg">
+                Q.01 / 25
+              </span>
+              <span id="qModuleBadge" class="bg-white text-blue-800 border border-blue-200 font-semibold text-xs px-2.5 py-1 rounded-lg">
+                Module 01
+              </span>
+              <span id="qPyqBadge" class="bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-xs px-2.5 py-1 rounded-lg">
+                PYQ
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span id="qTypeBadge" class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">Numerical</span>
+              <span class="text-emerald-700">+1</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-rose-600">−0.25</span>
+            </div>
+          </div>
+
+          <!-- Question Stem & Options -->
+          <div class="p-4 sm:p-6 flex-1 space-y-5">
+            <div id="questionStem" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <div id="optionsContainer" class="grid grid-cols-1 gap-3 pt-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <button
+                id="prevBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                ← Previous / पिछला
+              </button>
+              <button
+                id="clearBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs sm:text-sm cursor-pointer"
+              >
+                Clear / हटाएँ
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="markReviewBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-800 font-semibold text-xs sm:text-sm cursor-pointer"
+              >
+                Mark Review / समीक्षा
+              </button>
+              <button
+                id="nextBtn"
+                type="button"
+                class="px-4 sm:px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-sm cursor-pointer"
+              >
+                Save &amp; Next / अगला →
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Desktop Question Palette Sidebar -->
+      <aside class="hidden lg:flex lg:col-span-4 xl:col-span-3 flex-col gap-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-4 sticky top-28 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <h3 class="font-bold text-slate-900 text-sm">Question Palette / प्रश्न पैलेट</h3>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">25 Qs</span>
+          </div>
+
+          <!-- Palette Grid -->
+          <div id="desktopPaletteGrid" class="grid grid-cols-5 gap-2">
+            <!-- 25 buttons rendered by JS -->
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px] font-medium text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shrink-0"></span>
+              <span>Answered (<span id="statAnswered">0</span>)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block shrink-0"></span>
+              <span>Not Answered (<span id="statNotAnswered">0</span>)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-purple-600 inline-block shrink-0"></span>
+              <span>Marked (<span id="statMarked">0</span>)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300 inline-block shrink-0"></span>
+              <span>Not Visited (<span id="statNotVisited">25</span>)</span>
+            </div>
+          </div>
+
+          <!-- Quick Section Jump -->
+          <div class="pt-2 border-t border-slate-100">
+            <div class="text-[11px] font-bold text-slate-500 uppercase mb-2">Jump to Section / खंड पर जाएँ</div>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <button type="button" data-jump="0" class="jump-sec-btn px-2 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold text-left cursor-pointer">Mod 01 (Q1–5)</button>
+              <button type="button" data-jump="5" class="jump-sec-btn px-2 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold text-left cursor-pointer">Mod 02 (Q6–13)</button>
+              <button type="button" data-jump="13" class="jump-sec-btn px-2 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold text-left cursor-pointer">Mod 03 (Q14–20)</button>
+              <button type="button" data-jump="20" class="jump-sec-btn px-2 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-semibold text-left cursor-pointer">Projectile (Q21–25)</button>
+            </div>
+          </div>
+
+          <button
+            id="sidebarSubmitBtn"
+            type="button"
+            class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer"
+          >
+            Final Submit Test / परीक्षा जमा करें
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mobile Palette Drawer -->
+    <div id="mobilePaletteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <h3 class="font-bold text-slate-900 text-sm">Question Palette / प्रश्न पैलेट</h3>
+          <button id="closeMobilePalette" type="button" class="text-slate-500 hover:text-slate-800 font-bold text-lg px-2 cursor-pointer">✕</button>
+        </div>
+        <div id="mobilePaletteGrid" class="grid grid-cols-5 gap-2"></div>
+        <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Not Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-600 inline-block"></span> Marked</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 inline-block"></span> Not Visited</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SUBMIT CONFIRMATION MODAL ===================== -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4 border border-blue-100">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Submit Test? / परीक्षा जमा करें?</h3>
+          <p class="text-xs text-slate-500">Review your attempt summary before final submission.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+          <div id="modalAnsweredCount" class="text-xl font-extrabold text-emerald-700">0</div>
+          <div class="text-[11px] font-semibold text-emerald-800">Answered</div>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5">
+          <div id="modalUnattemptedCount" class="text-xl font-extrabold text-rose-600">25</div>
+          <div class="text-[11px] font-semibold text-rose-800">Unattempted</div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 rounded-xl p-2.5">
+          <div id="modalMarkedCount" class="text-xl font-extrabold text-purple-700">0</div>
+          <div class="text-[11px] font-semibold text-purple-800">Marked</div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-600 bg-blue-50/70 rounded-lg p-3">
+        Remaining Time / शेष समय: <strong id="modalTimeLeft" class="text-blue-900 font-mono">30:00</strong>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancelSubmitBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 cursor-pointer">
+          Resume / वापस जाएँ
+        </button>
+        <button id="confirmSubmitBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer">
+          Confirm Submit / जमा करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== VIEW 3: RESULT & SOLUTIONS SCREEN ===================== -->
+  <div id="resultView" class="hidden flex-1 flex flex-col">
+    <!-- Top Result Banner -->
+    <header class="bg-gradient-to-r from-[#0f2557] via-[#1e3a8a] to-[#1d4ed8] text-white shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-200">TRISHAKTI DEFENCE ACADEMY • BHIM (RAJASTHAN)</div>
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-0.5">CBT Performance Report &amp; Answer Key</h1>
+          <p id="resultStudentHeader" class="text-sm text-blue-100 font-hi mt-0.5">Candidate: Cadet • Work, Energy &amp; Power (Mod 1–3) + Projectile Motion</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button
+            id="downloadPdfBtn"
+            type="button"
+            class="bg-white text-blue-900 hover:bg-blue-50 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Download Result PDF</span>
+          </button>
+          <button
+            id="retakeBtn"
+            type="button"
+            class="bg-blue-600 hover:bg-blue-500 border border-blue-400 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+          >
+            Retake Test / पुनः परीक्षा दें
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+      <!-- Auto-submit notice if timed out -->
+      <div id="timeUpBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-4 py-3 text-sm font-semibold">
+        Time Over (30:00 completed)! Your responses were automatically submitted. / समय समाप्त होने पर आपके उत्तर स्वतः जमा कर दिए गए।
+      </div>
+
+      <!-- Score Overview Cards -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white rounded-2xl border border-blue-200 p-4 text-center shadow-xs">
+          <div class="text-xs font-bold text-slate-500 uppercase">Final Score</div>
+          <div id="resScore" class="text-2xl sm:text-3xl font-extrabold text-blue-800 mt-1">0.00</div>
+          <div class="text-[11px] text-slate-500">out of 25</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200 p-4 text-center shadow-xs">
+          <div class="text-xs font-bold text-slate-500 uppercase">Correct / सही</div>
+          <div id="resCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</div>
+          <div class="text-[11px] text-emerald-700 font-medium">+1.00 each</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-rose-200 p-4 text-center shadow-xs">
+          <div class="text-xs font-bold text-slate-500 uppercase">Wrong / गलत</div>
+          <div id="resWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</div>
+          <div class="text-[11px] text-rose-700 font-medium">−0.25 each</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center shadow-xs">
+          <div class="text-xs font-bold text-slate-500 uppercase">Skipped / छोड़े</div>
+          <div id="resSkipped" class="text-2xl sm:text-3xl font-extrabold text-slate-600 mt-1">0</div>
+          <div class="text-[11px] text-slate-500">0 marks</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-indigo-200 p-4 text-center shadow-xs">
+          <div class="text-xs font-bold text-slate-500 uppercase">Accuracy / सटीकता</div>
+          <div id="resAccuracy" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0%</div>
+          <div id="resGradeBadge" class="text-[11px] font-bold text-indigo-700 mt-0.5">—</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-blue-200 p-4 text-center shadow-xs">
+          <div class="text-xs font-bold text-slate-500 uppercase">Time Taken</div>
+          <div id="resTimeTaken" class="text-2xl sm:text-3xl font-extrabold text-blue-900 font-mono mt-1">00:00</div>
+          <div class="text-[11px] text-slate-500">of 30:00</div>
+        </div>
+      </section>
+
+      <!-- Topic-Wise Chart + Analysis Table -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 print-break-inside-avoid">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-blue-100 shadow-xs p-5">
+          <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">
+            Topic-Wise Performance / विषयवार प्रदर्शन
+          </h2>
+          <div class="relative h-64">
+            <canvas id="topicChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-blue-100 shadow-xs p-5 flex flex-col justify-between gap-4">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">
+              Module &amp; Chapter Breakdown / मॉड्यूल-वार विश्लेषण
+            </h2>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-blue-900 text-white text-xs">
+                  <tr>
+                    <th class="px-3 py-2">Topic / विषय</th>
+                    <th class="px-3 py-2 text-center">Total</th>
+                    <th class="px-3 py-2 text-center">Correct</th>
+                    <th class="px-3 py-2 text-center">Wrong</th>
+                    <th class="px-3 py-2 text-center">Score</th>
+                    <th class="px-3 py-2 text-center">Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody id="topicTableBody" class="divide-y divide-slate-200">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="improvementBox" class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs sm:text-sm text-blue-950">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Question-by-Question Bilingual Answer Key & Solutions -->
+      <section class="bg-white rounded-2xl border border-blue-100 shadow-xs p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Detailed Bilingual Solutions / विस्तृत द्विभाषी उत्तर-कुंजी एवं हल
+            </h2>
+            <p class="text-xs text-slate-500">All 25 PYQ-based questions with your response and complete EN + हिंदी explanation.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print" id="reviewFilterGroup">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white cursor-pointer">All (25)</button>
+            <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Correct</button>
+            <button type="button" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Wrong</button>
+            <button type="button" data-filter="skipped" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Skipped</button>
+          </div>
+        </div>
+
+        <div id="solutionsList" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center text-xs text-slate-500 py-4 border-t border-blue-100 bg-white">
+      TRISHAKTI DEFENCE ACADEMY • त्रिशक्ति डिफेंस एकेडमी, भीम (राजस्थान) • +91 9799662820
+    </footer>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    const QUESTIONS = [
+      // ==================== MODULE 01: SCALAR (DOT) PRODUCT & MATH BASE (5 Qs) ====================
+      {
+        id: 1,
+        sectionId: 'mod1',
+        sectionLabel: 'Module 01: Scalar (Dot) Product',
+        sectionLabelHi: 'मॉड्यूल 01: अदिश गुणनफल',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 22 Mar 2025',
+        qType: 'Numerical',
+        qEn: 'Calculate the work done by a force F⃗ = 2î + 3ĵ + k̂ on a particle when the particle is displaced by S⃗ = î + 2ĵ − 4k̂:',
+        qHi: 'यदि बल F⃗ = 2î + 3ĵ + k̂ किसी कण को S⃗ = î + 2ĵ − 4k̂ से विस्थापित करता है, तो किया गया कार्य ज्ञात कीजिए:',
+        options: [
+          { en: '4 units', hi: '4 मात्रक' },
+          { en: '6 units', hi: '6 मात्रक' },
+          { en: '8 units', hi: '8 मात्रक' },
+          { en: '7 units', hi: '7 मात्रक' }
+        ],
+        ans: 0,
+        solEn: 'W = F⃗ · S⃗ = (2)(1) + (3)(2) + (1)(−4) = 2 + 6 − 4 = 4 units.',
+        solHi: 'W = F⃗ · S⃗ = (2)(1) + (3)(2) + (1)(−4) = 2 + 6 − 4 = 4 मात्रक।'
+      },
+      {
+        id: 2,
+        sectionId: 'mod1',
+        sectionLabel: 'Module 01: Scalar (Dot) Product',
+        sectionLabelHi: 'मॉड्यूल 01: अदिश गुणनफल',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 18 Mar 2024',
+        qType: 'Numerical',
+        qEn: 'Work done when a force F⃗ = 2î − 3ĵ + 5k̂ N acting on a particle takes it from point r⃗₁ = î + 2ĵ − 3k̂ m to point r⃗₂ = 3î + 5ĵ + k̂ m is:',
+        qHi: 'जब बल F⃗ = 2î − 3ĵ + 5k̂ N किसी कण को बिंदु r⃗₁ = î + 2ĵ − 3k̂ m से बिंदु r⃗₂ = 3î + 5ĵ + k̂ m तक ले जाता है, तो किया गया कार्य है:',
+        options: [
+          { en: '7 J', hi: '7 J' },
+          { en: '15 J', hi: '15 J' },
+          { en: '25 J', hi: '25 J' },
+          { en: '38 J', hi: '38 J' }
+        ],
+        ans: 1,
+        solEn: 'Displacement s⃗ = r⃗₂ − r⃗₁ = (3−1)î + (5−2)ĵ + (1−(−3))k̂ = 2î + 3ĵ + 4k̂ m. Work W = F⃗ · s⃗ = (2)(2) + (−3)(3) + (5)(4) = 4 − 9 + 20 = 15 J.',
+        solHi: 'विस्थापन s⃗ = r⃗₂ − r⃗₁ = 2î + 3ĵ + 4k̂ m। कार्य W = F⃗ · s⃗ = (2)(2) + (−3)(3) + (5)(4) = 4 − 9 + 20 = 15 J।'
+      },
+      {
+        id: 3,
+        sectionId: 'mod1',
+        sectionLabel: 'Module 01: Scalar (Dot) Product',
+        sectionLabelHi: 'मॉड्यूल 01: अदिश गुणनफल',
+        pyqTag: 'PYQ Pattern • Module 01 Orthogonality',
+        qType: 'Numerical',
+        qEn: 'For what value of λ are the vectors A⃗ = 3î + λĵ + k̂ and B⃗ = 2î − ĵ + 4k̂ perpendicular to each other?',
+        qHi: 'λ के किस मान के लिए सदिश A⃗ = 3î + λĵ + k̂ तथा B⃗ = 2î − ĵ + 4k̂ परस्पर लंबवत होंगे?',
+        options: [
+          { en: '10', hi: '10' },
+          { en: '6', hi: '6' },
+          { en: '−10', hi: '−10' },
+          { en: '2', hi: '2' }
+        ],
+        ans: 0,
+        solEn: 'For perpendicular vectors, A⃗ · B⃗ = 0 ⇒ (3)(2) + (λ)(−1) + (1)(4) = 0 ⇒ 6 − λ + 4 = 0 ⇒ λ = 10.',
+        solHi: 'लंबवत सदिशों के लिए A⃗ · B⃗ = 0 ⇒ 6 − λ + 4 = 0 ⇒ λ = 10।'
+      },
+      {
+        id: 4,
+        sectionId: 'mod1',
+        sectionLabel: 'Module 01: Scalar (Dot) Product',
+        sectionLabelHi: 'मॉड्यूल 01: अदिश गुणनफल',
+        pyqTag: 'PYQ Pattern • Module 01 Dot Product',
+        qType: 'Numerical',
+        qEn: 'If |A⃗| = 4, |B⃗| = 5 and the angle between them is 60°, then A⃗ · B⃗ equals:',
+        qHi: 'यदि |A⃗| = 4, |B⃗| = 5 तथा उनके बीच का कोण 60° हो, तो A⃗ · B⃗ का मान है:',
+        options: [
+          { en: '20', hi: '20' },
+          { en: '10', hi: '10' },
+          { en: '10√3', hi: '10√3' },
+          { en: '0', hi: '0' }
+        ],
+        ans: 1,
+        solEn: 'A⃗ · B⃗ = AB cos 60° = 4 × 5 × (1/2) = 10.',
+        solHi: 'A⃗ · B⃗ = 4 × 5 × cos 60° = 20 × 0.5 = 10।'
+      },
+      {
+        id: 5,
+        sectionId: 'mod1',
+        sectionLabel: 'Module 01: Scalar (Dot) Product',
+        sectionLabelHi: 'मॉड्यूल 01: अदिश गुणनफल',
+        pyqTag: 'PYQ Pattern • Module 01 Integration Base',
+        qType: 'Numerical',
+        qEn: 'Evaluate the definite integral ∫₁² (3x² + 2) dx:',
+        qHi: 'निश्चित समाकलन ∫₁² (3x² + 2) dx का मान ज्ञात कीजिए:',
+        options: [
+          { en: '7', hi: '7' },
+          { en: '9', hi: '9' },
+          { en: '11', hi: '11' },
+          { en: '12', hi: '12' }
+        ],
+        ans: 1,
+        solEn: '∫₁² (3x² + 2) dx = [x³ + 2x]₁² = (2³ + 4) − (1³ + 2) = 12 − 3 = 9.',
+        solHi: '[x³ + 2x]₁² = (8 + 4) − (1 + 2) = 12 − 3 = 9।'
+      },
+
+      // ==================== MODULE 02: WORK — CONSTANT, VARIABLE FORCE & CHAIN (8 Qs) ====================
+      {
+        id: 6,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 18 Jan 2023',
+        qType: 'Theoretical',
+        qEn: 'A constant force acting on a moving particle does not do work on it. It can be necessarily inferred that:',
+        qHi: 'एक गतिमान कण पर कार्यरत नियत बल उस पर कोई कार्य नहीं करता है। इससे अनिवार्यतः क्या निष्कर्ष निकाला जा सकता है?',
+        options: [
+          { en: 'The change in its velocity (speed) is zero', hi: 'इसके वेग (चाल) में परिवर्तन शून्य है' },
+          { en: 'The change in its acceleration is zero', hi: 'इसके त्वरण में परिवर्तन शून्य है' },
+          { en: 'The change in its linear momentum is zero', hi: 'इसके रेखीय संवेग में परिवर्तन शून्य है' },
+          { en: 'None of these', hi: 'इनमें से कोई नहीं' }
+        ],
+        ans: 0,
+        solEn: 'By Work–Energy Theorem, W = ΔK = ½m(v₂² − v₁²). Since W = 0, ΔK = 0 ⇒ |v₂| = |v₁| (speed remains constant, so change in speed is zero).',
+        solHi: 'कार्य-ऊर्जा प्रमेय से, W = ΔK = ½m(v₂² − v₁²)। चूँकि W = 0 है, इसलिए गतिज ऊर्जा में परिवर्तन शून्य है अर्थात चाल नियत रहती है (परिवर्तन शून्य)।'
+      },
+      {
+        id: 7,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 16 Nov 2024',
+        qType: 'Numerical',
+        qEn: 'A uniform chain of length L and mass M is lying on a smooth table and one-third of its length is hanging vertically down over the edge of the table. Work required to pull the hanging part on the table will be:',
+        qHi: 'लंबाई L तथा द्रव्यमान M की एक एकसमान चेन चिकनी मेज पर रखी है और इसकी लंबाई का एक-तिहाई (1/3) भाग मेज के किनारे से नीचे लटक रहा है। लटकते भाग को मेज पर खींचने के लिए आवश्यक कार्य होगा:',
+        options: [
+          { en: 'MgL / 6', hi: 'MgL / 6' },
+          { en: 'MgL / 9', hi: 'MgL / 9' },
+          { en: 'MgL / 12', hi: 'MgL / 12' },
+          { en: 'MgL / 18', hi: 'MgL / 18' }
+        ],
+        ans: 3,
+        solEn: 'For 1/n-th part hanging, W = MgL / (2n²). Here n = 3 ⇒ W = MgL / (2 × 3²) = MgL / 18.',
+        solHi: 'शॉर्टकट सूत्र: जब 1/n भाग लटक रहा हो, तो W = MgL / (2n²)। यहाँ n = 3 रखने पर: W = MgL / (2 × 9) = MgL / 18।'
+      },
+      {
+        id: 8,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 27 Sept 2025',
+        qType: 'Numerical',
+        qEn: 'A force F = 3ax² − 3 is acting on a body in the direction of motion along X-axis. Find the work done while the body displaces from x = 0 to x = 2:',
+        qHi: 'एक बल F = 3ax² − 3 किसी पिंड पर X-अक्ष के अनुदिश कार्य कर रहा है। पिंड को x = 0 से x = 2 तक विस्थापित करने में किया गया कार्य ज्ञात कीजिए:',
+        options: [
+          { en: '3a − 3', hi: '3a − 3' },
+          { en: '8a', hi: '8a' },
+          { en: '8a − 6', hi: '8a − 6' },
+          { en: '3a − 8', hi: '3a − 8' }
+        ],
+        ans: 2,
+        solEn: 'Since force is variable, W = ∫₀² (3ax² − 3) dx = [ax³ − 3x]₀² = (a·2³ − 3·2) − 0 = 8a − 6.',
+        solHi: 'परिवर्ती बल के लिए W = ∫₀² (3ax² − 3) dx = [ax³ − 3x]₀² = (a × 8 − 3 × 2) − 0 = 8a − 6।'
+      },
+      {
+        id: 9,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 27 Sept 2025',
+        qType: 'Theoretical',
+        qEn: 'When the force retards the motion of a body, the work done by the force during retardation is:',
+        qHi: 'जब कोई बल किसी पिंड की गति का मंदन (विरोध) करता है, तो मंदन के दौरान उस बल द्वारा किया गया कार्य होता है:',
+        options: [
+          { en: 'Zero', hi: 'शून्य' },
+          { en: 'Negative', hi: 'ऋणात्मक' },
+          { en: 'Positive', hi: 'धनात्मक' },
+          { en: 'Positive or negative depending on magnitude', hi: 'परिमाण पर निर्भर' }
+        ],
+        ans: 1,
+        solEn: 'A retarding force always acts opposite to the direction of displacement (θ = 180°). Since W = Fs cos 180° = −Fs, work done is always negative.',
+        solHi: 'मंदन बल सदैव विस्थापन की विपरीत दिशा में (θ = 180°) लगता है। चूँकि cos 180° = −1, अतः कार्य W = −Fs (ऋणात्मक) होता है।'
+      },
+      {
+        id: 10,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ • Agniveer Vayu (Group XY) • 30 Mar 2026',
+        qType: 'Theoretical',
+        qEn: 'A person lifts a box vertically upward at constant speed through a height h. What is the work done by the gravitational force during this process?',
+        qHi: 'एक व्यक्ति किसी बक्से को नियत चाल से ऊर्ध्वाधर ऊपर की ओर h ऊँचाई तक उठाता है। इस प्रक्रिया के दौरान गुरुत्वाकर्षण बल द्वारा किया गया कार्य क्या होगा?',
+        options: [
+          { en: 'Cannot be determined without mass', hi: 'द्रव्यमान के बिना ज्ञात नहीं किया जा सकता' },
+          { en: 'Zero', hi: 'शून्य' },
+          { en: 'Positive and equal to mgh', hi: 'धनात्मक और mgh के बराबर' },
+          { en: 'Negative and equal to −mgh', hi: 'ऋणात्मक और −mgh के बराबर' }
+        ],
+        ans: 3,
+        solEn: 'Gravitational force acts downward (mg) while displacement is vertically upward (h), so θ = 180°. Thus W_gravity = mgh cos 180° = −mgh.',
+        solHi: 'गुरुत्वाकर्षण बल नीचे (mg) लगता है और विस्थापन ऊपर (h) है, अतः θ = 180°। इसलिए गुरुत्व बल द्वारा कार्य = −mgh।'
+      },
+      {
+        id: 11,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ Pattern • Module 02 F–x Graph',
+        qType: 'Theoretical',
+        qEn: 'The area enclosed between the Force–Displacement (F–x) curve and the displacement axis represents:',
+        qHi: 'बल–विस्थापन (F–x) ग्राफ और विस्थापन अक्ष के बीच घिरा क्षेत्रफल किसे दर्शाता है?',
+        options: [
+          { en: 'Impulse', hi: 'आवेग' },
+          { en: 'Power', hi: 'शक्ति' },
+          { en: 'Work done', hi: 'किया गया कार्य' },
+          { en: 'Acceleration', hi: 'त्वरण' }
+        ],
+        ans: 2,
+        solEn: 'Area under Force–Displacement (F–x) graph = ∫ F dx = Work done (whereas area under F–t graph = Impulse).',
+        solHi: 'बल–विस्थापन (F–x) ग्राफ के नीचे का क्षेत्रफल = किया गया कार्य (जबकि F–t ग्राफ का क्षेत्रफल = आवेग होता है)।'
+      },
+      {
+        id: 12,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ Pattern • Module 02 F–x Area',
+        qType: 'Numerical',
+        qEn: 'Force F acting on a body varies linearly with x from 0 N at x = 0 to 20 N at x = 5 m, then remains constant at 20 N from x = 5 m to x = 10 m. Total work done is:',
+        qHi: 'किसी पिंड पर बल x = 0 पर 0 N से रैखिक बढ़कर x = 5 m पर 20 N होता है, फिर x = 5 m से 10 m तक 20 N नियत रहता है। कुल कार्य है:',
+        options: [
+          { en: '100 J', hi: '100 J' },
+          { en: '150 J', hi: '150 J' },
+          { en: '200 J', hi: '200 J' },
+          { en: '250 J', hi: '250 J' }
+        ],
+        ans: 1,
+        solEn: 'W = Area of triangle (0 to 5 m) + Area of rectangle (5 to 10 m) = ½(5)(20) + (5)(20) = 50 + 100 = 150 J.',
+        solHi: 'कुल कार्य = त्रिभुज का क्षेत्रफल (0 से 5 m) + आयत का क्षेत्रफल (5 से 10 m) = ½(5)(20) + (5)(20) = 50 + 100 = 150 J।'
+      },
+      {
+        id: 13,
+        sectionId: 'mod2',
+        sectionLabel: 'Module 02: Work & Variable Force',
+        sectionLabelHi: 'मॉड्यूल 02: कार्य एवं परिवर्ती बल',
+        pyqTag: 'PYQ Pattern • Module 02 Inclined Plane',
+        qType: 'Numerical',
+        qEn: 'A 10 kg block is pulled slowly up a smooth inclined plane of length 5 m inclined at 30° to the horizontal. Work done against gravity (g = 10 m/s²) is:',
+        qHi: '10 kg के गुटके को 30° कोण वाले 5 m लंबे चिकने नत तल पर धीरे-धीरे ऊपर खींचा जाता है। गुरुत्व के विरुद्ध किया गया कार्य (g = 10 m/s²) है:',
+        options: [
+          { en: '500 J', hi: '500 J' },
+          { en: '250 J', hi: '250 J' },
+          { en: '250√3 J', hi: '250√3 J' },
+          { en: '100 J', hi: '100 J' }
+        ],
+        ans: 1,
+        solEn: 'Vertical height h = s sin 30° = 5 × 0.5 = 2.5 m. Work against gravity W = mgh = 10 × 10 × 2.5 = 250 J.',
+        solHi: 'ऊर्ध्वाधर ऊँचाई h = 5 sin 30° = 2.5 m। गुरुत्व के विरुद्ध कार्य W = mgh = 10 × 10 × 2.5 = 250 J।'
+      },
+
+      // ==================== MODULE 03: KINETIC ENERGY & MOMENTUM RELATION (7 Qs) ====================
+      {
+        id: 14,
+        sectionId: 'mod3',
+        sectionLabel: 'Module 03: KE & Momentum Relation',
+        sectionLabelHi: 'मॉड्यूल 03: गतिज ऊर्जा एवं संवेग',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 25 Sept 2025',
+        qType: 'Numerical',
+        qEn: 'An athlete with a mass 60 kg in the Olympic Games covers a distance of 100 m in 10 s. His kinetic energy can be estimated to be in the range of:',
+        qHi: 'ओलंपिक खेलों में 60 kg द्रव्यमान का एक एथलीट 10 s में 100 m की दूरी तय करता है। उसकी गतिज ऊर्जा किस परास (रेंज) में अनुमानित की जा सकती है?',
+        options: [
+          { en: '200 J – 500 J', hi: '200 J – 500 J' },
+          { en: '200000 J – 500000 J', hi: '200000 J – 500000 J' },
+          { en: '20000 J – 50000 J', hi: '20000 J – 50000 J' },
+          { en: '2000 J – 5000 J', hi: '2000 J – 5000 J' }
+        ],
+        ans: 3,
+        solEn: 'Average speed v = 100 / 10 = 10 m/s. Kinetic Energy K = ½mv² = ½ × 60 × 10² = 3000 J, which lies cleanly in 2000 J – 5000 J.',
+        solHi: 'औसत चाल v = 100 / 10 = 10 m/s। गतिज ऊर्जा K = ½mv² = ½ × 60 × 10² = 3000 J, जो 2000 J – 5000 J की रेंज में आता है।'
+      },
+      {
+        id: 15,
+        sectionId: 'mod3',
+        sectionLabel: 'Module 03: KE & Momentum Relation',
+        sectionLabelHi: 'मॉड्यूल 03: गतिज ऊर्जा एवं संवेग',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 26 Sept 2025',
+        qType: 'Numerical',
+        qEn: 'If the kinetic energy of a body becomes four times of its initial value, then the new momentum:',
+        qHi: 'यदि किसी पिंड की गतिज ऊर्जा अपने प्रारंभिक मान की चार गुनी हो जाए, तो उसका नया संवेग होगा:',
+        options: [
+          { en: 'Will be three times of the initial value', hi: 'प्रारंभिक मान का तीन गुना' },
+          { en: 'Will be four times of the initial value', hi: 'प्रारंभिक मान का चार गुना' },
+          { en: 'Will be two times of the initial value', hi: 'प्रारंभिक मान का दोगुना' },
+          { en: 'Will remain unchanged', hi: 'अपरिवर्तित रहेगा' }
+        ],
+        ans: 2,
+        solEn: 'Since p = √(2mK) ⇒ p ∝ √K. When K′ = 4K, new momentum p′ = √4 · p = 2p (becomes 2 times).',
+        solHi: 'चूँकि p = √(2mK) ⇒ p ∝ √K। जब K′ = 4K हो, तो नया संवेग p′ = √4 · p = 2p (दोगुना हो जाएगा)।'
+      },
+      {
+        id: 16,
+        sectionId: 'mod3',
+        sectionLabel: 'Module 03: KE & Momentum Relation',
+        sectionLabelHi: 'मॉड्यूल 03: गतिज ऊर्जा एवं संवेग',
+        pyqTag: 'PYQ • Airforce Group X • 15 Jul 2021 (Shift 1)',
+        qType: 'Theoretical',
+        qEn: 'If two bodies of different masses have the same kinetic energy, then:',
+        qHi: 'यदि भिन्न द्रव्यमानों के दो पिंडों की गतिज ऊर्जा समान है, तो:',
+        options: [
+          { en: 'The body with more mass will have more momentum', hi: 'अधिक द्रव्यमान वाले पिंड का संवेग अधिक होगा' },
+          { en: 'The body with less mass will have more momentum', hi: 'कम द्रव्यमान वाले पिंड का संवेग अधिक होगा' },
+          { en: 'Both bodies will have the same momentum', hi: 'दोनों का संवेग समान होगा' },
+          { en: 'Nothing can be said', hi: 'कुछ कहा नहीं जा सकता' }
+        ],
+        ans: 0,
+        solEn: 'Since p = √(2mK) and K is constant, p ∝ √m. Hence the heavier body (more mass) has greater linear momentum.',
+        solHi: 'चूँकि p = √(2mK) और K समान है, इसलिए p ∝ √m। अतः अधिक द्रव्यमान वाले पिंड का संवेग अधिक होगा।'
+      },
+      {
+        id: 17,
+        sectionId: 'mod3',
+        sectionLabel: 'Module 03: KE & Momentum Relation',
+        sectionLabelHi: 'मॉड्यूल 03: गतिज ऊर्जा एवं संवेग',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 18 Mar 2024',
+        qType: 'Theoretical',
+        qEn: 'Which of the following pairs of physical quantities has the same dimensions?',
+        qHi: 'निम्नलिखित में से भौतिक राशियों के किस युग्म की विमाएँ समान हैं?',
+        options: [
+          { en: 'Work and power', hi: 'कार्य और शक्ति' },          { en: 'Momentum and energy', hi: 'संवेग और ऊर्जा' },
+          { en: 'Force and power', hi: 'बल और शक्ति' },
+          { en: 'Work and energy', hi: 'कार्य और ऊर्जा' }
+        ],
+        ans: 3,
+        solEn: 'Both Work and Energy share the exact same SI unit (Joule) and dimensional formula [M¹ L² T⁻²].',
+        solHi: 'कार्य और ऊर्जा दोनों का मात्रक (जूल) तथा विमीय सूत्र [M¹ L² T⁻²] बिल्कुल समान होता है।'
+      },
+      {
+        id: 18,
+        sectionId: 'mod3',
+        sectionLabel: 'Module 03: KE & Momentum Relation',
+        sectionLabelHi: 'मॉड्यूल 03: गतिज ऊर्जा एवं संवेग',
+        pyqTag: 'PYQ • Agniveer Vayu (Group X) • 27 Sept 2025',
+        qType: 'Theoretical',
+        qEn: 'The dimensions of energy are:',
+        qHi: 'ऊर्जा की विमाएँ (Dimensions) हैं:',
+        options: [
+          { en: '[M¹ L⁻¹ T⁻¹]', hi: '[M¹ L⁻¹ T⁻¹]' },
+          { en: '[M² L² T²]', hi: '[M² L² T²]' },
+          { en: '[M¹ L⁻² T⁻¹]', hi: '[M¹ L⁻² T⁻¹]' },
+          { en: '[M¹ L² T⁻²]', hi: '[M¹ L² T⁻²]' }
+        ],
+        ans: 3,
+        solEn: 'Energy = Work = Force × Displacement = [M L T⁻²] × [L] = [M¹ L² T⁻²].',
+        solHi: 'ऊर्जा = बल × विस्थापन = [M L T⁻²] × [L] = [M¹ L² T⁻²]।'
+      },
+      {
+        id: 19,
+        sectionId: 'mod3',
+        sectionLabel: 'Module 03: KE & Momentum Relation',
+        sectionLabelHi: 'मॉड्यूल 03: गतिज ऊर्जा एवं संवेग',
+        pyqTag: 'PYQ Pattern • Module 03 % Change Shortcut',
+        qType: 'Numerical',
+        qEn: 'If the linear momentum of a body is increased by 50%, its kinetic energy will increase by:',
+        qHi: 'यदि किसी पिंड के रेखीय संवेग में 50% की वृद्धि की जाए, तो उसकी गतिज ऊर्जा में कितने प्रतिशत वृद्धि होगी?',
+        options: [
+          { en: '50%', hi: '50%' },
+          { en: '100%', hi: '100%' },
+          { en: '125%', hi: '125%' },
+          { en: '150%', hi: '150%' }
+        ],
+        ans: 2,
+        solEn: 'Using exact shortcut: %ΔK = 2x + x²/100 = 2(50) + (50²)/100 = 100 + 25 = 125%.',
+        solHi: 'सटीक शॉर्टकट सूत्र: %ΔK = 2x + x²/100 = 2(50) + 2500/100 = 100 + 25 = 125%।'
+      },
+      {
+        id: 20,
+        sectionId: 'mod3',
+        sectionLabel: 'Module 03: KE & Momentum Relation',
+        sectionLabelHi: 'मॉड्यूल 03: गतिज ऊर्जा एवं संवेग',
+        pyqTag: 'PYQ Pattern • Module 03 Equal Momentum',
+        qType: 'Numerical',
+        qEn: 'Two bodies of masses 1 kg and 4 kg have equal linear momentum. The ratio of their kinetic energies K₁ : K₂ is:',
+        qHi: '1 kg और 4 kg द्रव्यमान के दो पिंडों का रेखीय संवेग समान है। उनकी गतिज ऊर्जाओं का अनुपात K₁ : K₂ है:',
+        options: [
+          { en: '1 : 4', hi: '1 : 4' },
+          { en: '4 : 1', hi: '4 : 1' },
+          { en: '1 : 2', hi: '1 : 2' },
+          { en: '2 : 1', hi: '2 : 1' }
+        ],
+        ans: 1,
+        solEn: 'For equal momentum, K = p²/(2m) ⇒ K ∝ 1/m ⇒ K₁ / K₂ = m₂ / m₁ = 4 / 1 = 4 : 1.',
+        solHi: 'समान संवेग पर K ∝ 1/m ⇒ K₁ : K₂ = m₂ : m₁ = 4 : 1।'
+      },
+
+      // ==================== KINEMATICS: PROJECTILE MOTION (5 VERIFIED PYQ-BASED Qs) ====================
+      {
+        id: 21,
+        sectionId: 'proj',
+        sectionLabel: 'Kinematics: Projectile Motion',
+        sectionLabelHi: 'गतिकी: प्रक्षेप्य गति',
+        pyqTag: 'PYQ • Airforce Group X • 12 Jul 2021 (Shift 3)',
+        qType: 'Theoretical',
+        qEn: 'For projectile motion, the correct relation between maximum height H and horizontal range R is (where θ is the angle of projection):',
+        qHi: 'प्रक्षेप्य गति में अधिकतम ऊँचाई H और क्षैतिज परास R के बीच सही संबंध है (जहाँ θ प्रक्षेपण कोण है):',
+        options: [
+          { en: 'H = 4R cot θ', hi: 'H = 4R cot θ' },
+          { en: 'R = 4H cot θ', hi: 'R = 4H cot θ' },
+          { en: 'R = (H/4) cot θ', hi: 'R = (H/4) cot θ' },
+          { en: 'R = 2H cot θ', hi: 'R = 2H cot θ' }
+        ],
+        ans: 1,
+        solEn: 'H = (u² sin²θ)/(2g) and R = (u² sin 2θ)/g = (2u² sinθ cosθ)/g. Dividing R by H: R/H = 4 cosθ / sinθ = 4 cotθ ⇒ R = 4H cotθ.',
+        solHi: 'H = (u² sin²θ)/(2g) तथा R = (2u² sinθ cosθ)/g। दोनों का अनुपात लेने पर R/H = 4 cotθ ⇒ R = 4H cotθ।'
+      },
+      {
+        id: 22,
+        sectionId: 'proj',
+        sectionLabel: 'Kinematics: Projectile Motion',
+        sectionLabelHi: 'गतिकी: प्रक्षेप्य गति',
+        pyqTag: 'PYQ • Airforce Group X • Projectile Motion',
+        qType: 'Numerical',
+        qEn: 'If the initial velocity of a projectile becomes half and the angle of projection remains the same, the maximum height of the projectile will become:',
+        qHi: 'यदि किसी प्रक्षेप्य का प्रारंभिक वेग आधा कर दिया जाए और प्रक्षेपण कोण समान रहे, तो प्रक्षेप्य की अधिकतम ऊँचाई हो जाएगी:',
+        options: [
+          { en: 'Double of initial maximum height', hi: 'प्रारंभिक अधिकतम ऊँचाई की दोगुनी' },
+          { en: 'Half of initial maximum height', hi: 'प्रारंभिक अधिकतम ऊँचाई की आधी' },
+          { en: 'Triple of initial maximum height', hi: 'प्रारंभिक अधिकतम ऊँचाई की तीन गुनी' },
+          { en: 'Quarter (1/4) of initial maximum height', hi: 'प्रारंभिक अधिकतम ऊँचाई की एक-चौथाई (1/4)' }
+        ],
+        ans: 3,
+        solEn: 'Maximum height H = (u² sin²θ)/(2g) ⇒ H ∝ u² (for constant θ). When u′ = u/2, H′ = (1/2)² H = H/4 (quarter).',
+        solHi: 'अधिकतम ऊँचाई H = (u² sin²θ)/(2g) ⇒ H ∝ u²। जब वेग आधा (u/2) होता है, तो H′ = (1/2)² H = H/4 (एक-चौथाई) हो जाती है।'
+      },
+      {
+        id: 23,
+        sectionId: 'proj',
+        sectionLabel: 'Kinematics: Projectile Motion',
+        sectionLabelHi: 'गतिकी: प्रक्षेप्य गति',
+        pyqTag: 'PYQ • Airforce Group X • Complementary Angles',
+        qType: 'Numerical',
+        qEn: 'Two balls are projected with the same initial speed, one at an angle of 30° and the other at angle θ with the horizontal. What should be the value of θ so that both balls have the same horizontal range?',
+        qHi: 'दो गेंदों को समान प्रारंभिक चाल से फेंका जाता है, एक को क्षैतिज से 30° के कोण पर और दूसरी को θ कोण पर। θ का मान क्या होना चाहिए ताकि दोनों गेंदों की क्षैतिज परास समान हो?',
+        options: [
+          { en: '0°', hi: '0°' },
+          { en: '30°', hi: '30°' },
+          { en: '60°', hi: '60°' },
+          { en: '45°', hi: '45°' }
+        ],
+        ans: 2,
+        solEn: 'Horizontal range R = (u² sin 2θ)/g is identical for complementary angles θ and (90° − θ). For 30°, the other angle is 90° − 30° = 60°.',
+        solHi: 'समान प्रारंभिक चाल पर पूरक कोणों θ तथा (90° − θ) के लिए क्षैतिज परास समान होती है। अतः θ = 90° − 30° = 60°।'
+      },
+      {
+        id: 24,
+        sectionId: 'proj',
+        sectionLabel: 'Kinematics: Projectile Motion',
+        sectionLabelHi: 'गतिकी: प्रक्षेप्य गति',
+        pyqTag: 'PYQ • Airforce Group X • KE at Highest Point',
+        qType: 'Numerical',
+        qEn: 'A projectile having an initial kinetic energy of 60 J is projected at an angle of 45° with the horizontal. What is the kinetic energy of the projectile at the highest point of its trajectory?',
+        qHi: '60 J प्रारंभिक गतिज ऊर्जा वाले एक प्रक्षेप्य को क्षैतिज से 45° के कोण पर प्रक्षेपित किया जाता है। इसके पथ के उच्चतम बिंदु पर गतिज ऊर्जा क्या होगी?',
+        options: [
+          { en: '60 J', hi: '60 J' },
+          { en: '30 J', hi: '30 J' },
+          { en: '15 J', hi: '15 J' },
+          { en: '0 J', hi: '0 J' }
+        ],
+        ans: 1,
+        solEn: 'At the highest point, vertical velocity is zero and horizontal velocity is u cos θ. Hence K_top = K cos²θ = 60 × cos²(45°) = 60 × (1/2) = 30 J.',
+        solHi: 'उच्चतम बिंदु पर केवल क्षैतिज वेग u cos θ शेष रहता है। अतः K_top = K cos²θ = 60 × cos²45° = 60 × (1/2) = 30 J।'
+      },
+      {
+        id: 25,
+        sectionId: 'proj',
+        sectionLabel: 'Kinematics: Projectile Motion',
+        sectionLabelHi: 'गतिकी: प्रक्षेप्य गति',
+        pyqTag: 'PYQ • Airforce Group X / Defence • R = H',
+        qType: 'Numerical',
+        qEn: 'If the horizontal range of a projectile is equal to its maximum height (R = H), then its angle of projection θ with the horizontal is:',
+        qHi: 'यदि किसी प्रक्षेप्य की क्षैतिज परास उसकी अधिकतम ऊँचाई के बराबर हो (R = H), तो क्षैतिज से उसका प्रक्षेपण कोण θ होगा:',
+        options: [
+          { en: '45°', hi: '45°' },
+          { en: 'tan⁻¹(2)', hi: 'tan⁻¹(2)' },
+          { en: 'tan⁻¹(4)', hi: 'tan⁻¹(4)' },
+          { en: '60°', hi: '60°' }
+        ],
+        ans: 2,
+        solEn: 'Using R = 4H cot θ ⇒ H = 4H / tan θ ⇒ tan θ = 4 ⇒ θ = tan⁻¹(4) (≈ 76°).',
+        solHi: 'सूत्र R = 4H cot θ में R = H रखने पर: 1 = 4 / tan θ ⇒ tan θ = 4 ⇒ θ = tan⁻¹(4)।'
+      }
+    ];
+
+    const SECTIONS = [
+      { id: 'mod1', short: 'Module 01', name: 'Mod 01: Dot Product & Math', nameHi: 'अदिश गुणनफल' },
+      { id: 'mod2', short: 'Module 02', name: 'Mod 02: Work & Chain', nameHi: 'कार्य एवं परिवर्ती बल' },
+      { id: 'mod3', short: 'Module 03', name: 'Mod 03: KE & Momentum', nameHi: 'गतिज ऊर्जा व संवेग' },
+      { id: 'proj', short: 'Projectile', name: 'Kinematics: Projectile', nameHi: 'प्रक्षेप्य गति' }
+    ];
+
+    const TOTAL_TIME_SEC = 30 * 60; // 30 minutes = 1800 seconds
+    const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+    const state = {
+      view: 'start',
+      studentName: 'Cadet',
+      studentRoll: '',
+      langMode: 'both',
+      currentIndex: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      marked: new Set(),
+      visited: new Set([0]),
+      timeLeft: TOTAL_TIME_SEC,
+      timerId: null,
+      timedOut: false,
+      reviewFilter: 'all',
+      chartInstance: null
+    };
+
+    // DOM refs
+    const startView = document.getElementById('startView');
+    const examView = document.getElementById('examView');
+    const resultView = document.getElementById('resultView');
+
+    const candidateNameInput = document.getElementById('candidateNameInput');
+    const candidateRollInput = document.getElementById('candidateRollInput');
+    const startTestBtn = document.getElementById('startTestBtn');
+
+    const examStudentMeta = document.getElementById('examStudentMeta');
+    const timerBox = document.getElementById('timerBox');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+
+    const qNumberBadge = document.getElementById('qNumberBadge');
+    const qModuleBadge = document.getElementById('qModuleBadge');
+    const qPyqBadge = document.getElementById('qPyqBadge');
+    const qTypeBadge = document.getElementById('qTypeBadge');
+    const questionStem = document.getElementById('questionStem');
+    const optionsContainer = document.getElementById('optionsContainer');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const markReviewBtn = document.getElementById('markReviewBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const desktopPaletteGrid = document.getElementById('desktopPaletteGrid');
+    const mobilePaletteGrid = document.getElementById('mobilePaletteGrid');
+    const mobilePaletteToggle = document.getElementById('mobilePaletteToggle');
+    const mobilePaletteModal = document.getElementById('mobilePaletteModal');
+    const closeMobilePalette = document.getElementById('closeMobilePalette');
+
+    const topSubmitBtn = document.getElementById('topSubmitBtn');
+    const sidebarSubmitBtn = document.getElementById('sidebarSubmitBtn');
+    const submitModal = document.getElementById('submitModal');
+    const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+    const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+
+    function formatTime(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(safe / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      startView.classList.toggle('hidden', viewName !== 'start');
+      examView.classList.toggle('hidden', viewName !== 'exam');
+      resultView.classList.toggle('hidden', viewName !== 'result');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        state.timeLeft -= 1;
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          state.timedOut = true;
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(state.timeLeft);
+      timerBox.classList.remove('bg-blue-800', 'border-blue-500', 'bg-amber-600', 'border-amber-400', 'bg-rose-600', 'border-rose-400', 'animate-pulse');
+      if (state.timeLeft <= 120) {
+        timerBox.classList.add('bg-rose-600', 'border-rose-400', 'animate-pulse');
+      } else if (state.timeLeft <= 300) {
+        timerBox.classList.add('bg-amber-600', 'border-amber-400');
+      } else {
+        timerBox.classList.add('bg-blue-800', 'border-blue-500');
+      }
+    }
+
+    function getQuestionStatus(idx) {
+      const answered = state.answers[idx] !== null;
+      const marked = state.marked.has(idx);
+      const visited = state.visited.has(idx);
+      if (marked && answered) return 'marked-answered';
+      if (marked) return 'marked';
+      if (answered) return 'answered';
+      if (visited) return 'not-answered';
+      return 'not-visited';
+    }
+
+    function renderPalette() {
+      let answeredCount = 0;
+      let notAnsweredCount = 0;
+      let markedCount = 0;
+      let notVisitedCount = 0;
+
+      const htmlParts = QUESTIONS.map((q, idx) => {
+        const st = getQuestionStatus(idx);
+        let cls = 'bg-slate-100 text-slate-700 border-slate-300';
+        if (st === 'answered') {
+          answeredCount++;
+          cls = 'bg-emerald-500 text-white border-emerald-600';
+        } else if (st === 'not-answered') {
+          notAnsweredCount++;
+          cls = 'bg-rose-500 text-white border-rose-600';
+        } else if (st === 'marked') {
+          markedCount++;
+          cls = 'bg-purple-600 text-white border-purple-700';
+        } else if (st === 'marked-answered') {
+          markedCount++;
+          answeredCount++;
+          cls = 'bg-purple-600 text-white border-emerald-400 ring-2 ring-emerald-400';
+        } else {
+          notVisitedCount++;
+        }
+
+        const currCls = idx === state.currentIndex ? 'current-q' : '';
+        return `<button type="button" data-qidx="${idx}" class="palette-btn ${cls} ${currCls} h-9 rounded-lg border font-bold text-xs flex items-center justify-center cursor-pointer">${idx + 1}</button>`;
+      });
+
+      const markup = htmlParts.join('');
+      desktopPaletteGrid.innerHTML = markup;
+      mobilePaletteGrid.innerHTML = markup;
+
+      document.getElementById('statAnswered').textContent = answeredCount;
+      document.getElementById('statNotAnswered').textContent = notAnsweredCount;
+      document.getElementById('statMarked').textContent = markedCount;
+      document.getElementById('statNotVisited').textContent = notVisitedCount;
+
+      const totalAnswered = state.answers.filter(a => a !== null).length;
+      progressText.textContent = `Answered: ${totalAnswered} / ${QUESTIONS.length}`;
+      progressBar.style.width = `${Math.round((totalAnswered / QUESTIONS.length) * 100)}%`;
+    }
+
+    function renderQuestion() {
+      const idx = state.currentIndex;
+      const q = QUESTIONS[idx];
+      state.visited.add(idx);
+
+      qNumberBadge.textContent = `Q.${String(idx + 1).padStart(2, '0')} / ${QUESTIONS.length}`;
+      qModuleBadge.textContent = state.langMode === 'hi' ? q.sectionLabelHi : q.sectionLabel;
+      qPyqBadge.textContent = q.pyqTag;
+      qTypeBadge.textContent = q.qType;
+
+      let stemHtml = '';
+      if (state.langMode === 'both' || state.langMode === 'en') {
+        stemHtml += `<p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${escapeHtml(q.qEn)}</p>`;
+      }
+      if (state.langMode === 'both' || state.langMode === 'hi') {
+        stemHtml += `<p class="text-sm sm:text-base font-medium text-slate-700 font-hi leading-relaxed ${state.langMode === 'both' ? 'pt-1 border-t border-slate-100' : ''}">${escapeHtml(q.qHi)}</p>`;
+      }
+      questionStem.innerHTML = stemHtml;
+
+      const selectedOpt = state.answers[idx];
+      optionsContainer.innerHTML = q.options.map((opt, oIdx) => {
+        const isSel = selectedOpt === oIdx;
+        const showHi = opt.hi && opt.hi !== opt.en;
+        let optText = '';
+        if (state.langMode === 'en') {
+          optText = `<span class="font-semibold text-slate-900">${escapeHtml(opt.en)}</span>`;
+        } else if (state.langMode === 'hi') {
+          optText = `<span class="font-semibold text-slate-900 font-hi">${escapeHtml(opt.hi)}</span>`;
+        } else {
+          optText = showHi
+            ? `<div class="font-semibold text-slate-900">${escapeHtml(opt.en)}</div><div class="text-xs sm:text-sm text-slate-600 font-hi mt-0.5">${escapeHtml(opt.hi)}</div>`
+            : `<span class="font-semibold text-slate-900">${escapeHtml(opt.en)}</span>`;
+        }
+
+        return `
+          <button
+            type="button"
+            data-opt="${oIdx}"
+            class="option-card ${isSel ? 'selected' : ''} w-full text-left rounded-xl border-2 border-slate-200 bg-white px-4 py-3.5 flex items-center gap-3.5 cursor-pointer"
+          >
+            <span class="w-8 h-8 rounded-lg ${isSel ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-800 border border-blue-200'} font-extrabold text-sm flex items-center justify-center shrink-0">
+              ${OPTION_LABELS[oIdx]}
+            </span>
+            <div class="text-sm sm:text-base leading-snug">${optText}</div>
+          </button>
+        `;
+      }).join('');
+
+      prevBtn.disabled = idx === 0;
+      nextBtn.textContent = idx === QUESTIONS.length - 1
+        ? 'Save & Review Submit ✓'
+        : 'Save & Next / अगला →';
+
+      const isMarked = state.marked.has(idx);
+      markReviewBtn.textContent = isMarked ? 'Unmark Review ★' : 'Mark Review / समीक्षा';
+      markReviewBtn.classList.toggle('bg-purple-600', isMarked);
+      markReviewBtn.classList.toggle('text-white', isMarked);
+      markReviewBtn.classList.toggle('bg-purple-50', !isMarked);
+      markReviewBtn.classList.toggle('text-purple-800', !isMarked);
+
+      renderPalette();
+    }
+
+    function openSubmitModal() {
+      const answered = state.answers.filter(a => a !== null).length;
+      const unattempted = QUESTIONS.length - answered;
+      const marked = state.marked.size;
+      document.getElementById('modalAnsweredCount').textContent = answered;
+      document.getElementById('modalUnattemptedCount').textContent = unattempted;
+      document.getElementById('modalMarkedCount').textContent = marked;
+      document.getElementById('modalTimeLeft').textContent = formatTime(state.timeLeft);
+      submitModal.classList.remove('hidden');
+    }
+
+    function submitTest() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      submitModal.classList.add('hidden');
+      mobilePaletteModal.classList.add('hidden');
+      renderResults();
+      switchView('result');
+    }
+
+    function renderResults() {
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      const secStats = {};
+      SECTIONS.forEach(s => {
+        secStats[s.id] = { ...s, total: 0, correct: 0, wrong: 0, skipped: 0, score: 0 };
+      });
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = state.answers[idx];
+        const st = secStats[q.sectionId];
+        st.total++;
+        if (userAns === null) {
+          skipped++;
+          st.skipped++;
+        } else if (userAns === q.ans) {
+          correct++;
+          st.correct++;
+          st.score += 1;
+        } else {
+          wrong++;
+          st.wrong++;
+          st.score -= 0.25;
+        }
+      });
+
+      const finalScore = correct * 1 - wrong * 0.25;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const timeTaken = TOTAL_TIME_SEC - state.timeLeft;
+
+      // Save attempt summary safely
+      try {
+        localStorage.setItem('tda_wep_proj_last_score', JSON.stringify({
+          name: state.studentName,
+          score: finalScore,
+          accuracy,
+          date: new Date().toISOString()
+        }));
+      } catch (e) { /* ignore sandbox storage restrictions */ }
+
+      const rollPart = state.studentRoll ? ` (${state.studentRoll})` : '';
+      document.getElementById('resultStudentHeader').textContent =
+        `Candidate: ${state.studentName}${rollPart} • Work, Energy & Power (Mod 1–3) + Projectile Motion (25 Qs)`;
+
+      document.getElementById('timeUpBanner').classList.toggle('hidden', !state.timedOut);
+
+      document.getElementById('resScore').textContent = finalScore.toFixed(2);
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resSkipped').textContent = skipped;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resTimeTaken').textContent = formatTime(timeTaken);
+
+      let gradeText = 'Needs Practice';
+      if (finalScore >= 20) gradeText = 'Selection Ready ★';
+      else if (finalScore >= 15) gradeText = 'Strong Performance';
+      else if (finalScore >= 10) gradeText = 'Good — Push Higher';
+      document.getElementById('resGradeBadge').textContent = gradeText;
+
+      // Topic Table
+      const tbody = document.getElementById('topicTableBody');
+      const weakAreas = [];
+      tbody.innerHTML = SECTIONS.map(s => {
+        const st = secStats[s.id];
+        const att = st.correct + st.wrong;
+        const acc = att > 0 ? Math.round((st.correct / att) * 100) : 0;
+        const pctOfTotal = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        if (pctOfTotal < 60) weakAreas.push(`${s.name} (${st.correct}/${st.total})`);
+        return `
+          <tr class="hover:bg-blue-50/40">
+            <td class="px-3 py-2.5">
+              <div class="font-semibold text-slate-900">${escapeHtml(s.name)}</div>
+              <div class="text-[11px] text-slate-500 font-hi">${escapeHtml(s.nameHi)}</div>
+            </td>
+            <td class="px-3 py-2.5 text-center font-semibold">${st.total}</td>
+            <td class="px-3 py-2.5 text-center font-bold text-emerald-700">${st.correct}</td>
+            <td class="px-3 py-2.5 text-center font-bold text-rose-600">${st.wrong}</td>
+            <td class="px-3 py-2.5 text-center font-bold text-blue-800">${st.score.toFixed(2)}</td>
+            <td class="px-3 py-2.5 text-center font-semibold">${acc}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Improvement Box
+      const impBox = document.getElementById('improvementBox');
+      if (weakAreas.length === 0) {
+        impBox.innerHTML = `<strong>Excellent Mastery / उत्कृष्ट प्रदर्शन:</strong> You scored 60%+ across every module and Projectile Motion. Keep revising formulas and speed drills to target 22+ in Agniveer Vayu Group X!`;
+      } else {
+        impBox.innerHTML = `<strong>Areas of Improvement / सुधार के क्षेत्र:</strong> Focus your next revision on <strong>${escapeHtml(weakAreas.join(', '))}</strong>. Review the step-by-step bilingual solutions below to eliminate negative marking.`;
+      }
+
+      // Render Topic Chart
+      renderTopicChart(secStats);
+
+      // Update filter button counts
+      const filterBtns = document.querySelectorAll('#reviewFilterGroup .filter-btn');
+      filterBtns.forEach(btn => {
+        const f = btn.dataset.filter;
+        if (f === 'all') btn.textContent = `All (${QUESTIONS.length})`;
+        if (f === 'correct') btn.textContent = `Correct (${correct})`;
+        if (f === 'wrong') btn.textContent = `Wrong (${wrong})`;
+        if (f === 'skipped') btn.textContent = `Skipped (${skipped})`;
+      });
+
+      state.reviewFilter = 'all';
+      updateFilterBtnStyles();
+      renderSolutionsList();
+    }
+
+    function renderTopicChart(secStats) {
+      const ctx = document.getElementById('topicChart').getContext('2d');
+      if (state.chartInstance) {
+        state.chartInstance.destroy();
+      }
+      const labels = SECTIONS.map(s => s.short);
+      const correctData = SECTIONS.map(s => secStats[s.id].correct);
+      const wrongData = SECTIONS.map(s => secStats[s.id].wrong);
+      const skippedData = SECTIONS.map(s => secStats[s.id].skipped);
+
+      state.chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Correct', data: correctData, backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'Wrong', data: wrongData, backgroundColor: '#f43f5e', borderRadius: 6 },
+            { label: 'Skipped', data: skippedData, backgroundColor: '#cbd5e1', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 2 } }
+          }
+        }
+      });
+    }
+
+    function updateFilterBtnStyles() {
+      document.querySelectorAll('#reviewFilterGroup .filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.reviewFilter;
+        btn.classList.toggle('bg-blue-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-slate-100', !active);
+        btn.classList.toggle('text-slate-700', !active);
+      });
+    }
+
+    function renderSolutionsList() {
+      const container = document.getElementById('solutionsList');
+      const filtered = QUESTIONS.map((q, idx) => ({ q, idx })).filter(({ q, idx }) => {
+        const ua = state.answers[idx];
+        if (state.reviewFilter === 'correct') return ua === q.ans;
+        if (state.reviewFilter === 'wrong') return ua !== null && ua !== q.ans;
+        if (state.reviewFilter === 'skipped') return ua === null;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">No questions match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ q, idx }) => {
+        const ua = state.answers[idx];
+        let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Unattempted (0)</span>`;
+        let borderCls = 'border-slate-200';
+        if (ua === q.ans) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Correct (+1.00)</span>`;
+          borderCls = 'border-emerald-200';
+        } else if (ua !== null) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Wrong (−0.25)</span>`;
+          borderCls = 'border-rose-200';
+        }
+
+        const correctOpt = q.options[q.ans];
+        const correctText = correctOpt.hi !== correctOpt.en ? `${correctOpt.en} / ${correctOpt.hi}` : correctOpt.en;
+        let userText = 'Not Attempted / अनुत्तरित';
+        if (ua !== null) {
+          const uo = q.options[ua];
+          userText = `(${OPTION_LABELS[ua]}) ${uo.hi !== uo.en ? `${uo.en} / ${uo.hi}` : uo.en}`;
+        }
+
+        return `
+          <article class="rounded-xl border ${borderCls} p-4 space-y-3 print-break-inside-avoid bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-xs bg-blue-900 text-white px-2.5 py-0.5 rounded-md">Q.${String(idx + 1).padStart(2, '0')}</span>
+                <span class="text-xs font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded">${escapeHtml(q.sectionLabel)}</span>
+                <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded">${escapeHtml(q.pyqTag)}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="space-y-1">
+              <p class="text-sm font-bold text-slate-900">${escapeHtml(q.qEn)}</p>
+              <p class="text-xs sm:text-sm text-slate-700 font-hi">${escapeHtml(q.qHi)}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                <span class="font-bold text-slate-600">Your Answer / आपका उत्तर:</span>
+                <div class="font-semibold mt-0.5 ${ua === q.ans ? 'text-emerald-700' : (ua !== null ? 'text-rose-700' : 'text-slate-500')}">${escapeHtml(userText)}</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                <span class="font-bold text-emerald-800">Correct Answer / सही उत्तर:</span>
+                <div class="font-bold text-emerald-900 mt-0.5">(${OPTION_LABELS[q.ans]}) ${escapeHtml(correctText)}</div>
+              </div>
+            </div>
+
+            <div class="bg-blue-50/70 border border-blue-100 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm space-y-1">
+              <div><strong class="text-blue-900">Solution (EN):</strong> <span class="text-slate-800">${escapeHtml(q.solEn)}</span></div>
+              <div class="font-hi"><strong class="text-blue-900">हल (HI):</strong> <span class="text-slate-800">${escapeHtml(q.solHi)}</span></div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetAndStartTest() {
+      const nameVal = candidateNameInput.value.trim();
+      const rollVal = candidateRollInput.value.trim();
+      state.studentName = nameVal || 'Cadet';
+      state.studentRoll = rollVal;
+      state.currentIndex = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.marked = new Set();
+      state.visited = new Set([0]);
+      state.timeLeft = TOTAL_TIME_SEC;
+      state.timedOut = false;
+
+      examStudentMeta.textContent = `Candidate: ${state.studentName}${state.studentRoll ? ' (' + state.studentRoll + ')' : ''} • 25 Qs`;
+      switchView('exam');
+      renderQuestion();
+      startTimer();
+    }
+
+    // ===================== EVENT LISTENERS =====================
+    startTestBtn.addEventListener('click', resetAndStartTest);
+
+    optionsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-opt]');
+      if (!btn) return;
+      const optIdx = Number(btn.dataset.opt);
+      state.answers[state.currentIndex] = optIdx;
+      renderQuestion();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      state.answers[state.currentIndex] = null;
+      renderQuestion();
+    });
+
+    markReviewBtn.addEventListener('click', () => {
+      const idx = state.currentIndex;
+      if (state.marked.has(idx)) {
+        state.marked.delete(idx);
+      } else {
+        state.marked.add(idx);
+      }
+      renderQuestion();
+    });
+
+    function handlePaletteClick(e) {
+      const btn = e.target.closest('button[data-qidx]');
+      if (!btn) return;
+      state.currentIndex = Number(btn.dataset.qidx);
+      mobilePaletteModal.classList.add('hidden');
+      renderQuestion();
+    }
+    desktopPaletteGrid.addEventListener('click', handlePaletteClick);
+    mobilePaletteGrid.addEventListener('click', handlePaletteClick);
+
+    document.querySelectorAll('.jump-sec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.currentIndex = Number(btn.dataset.jump);
+        renderQuestion();
+      });
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.langMode = btn.dataset.lang;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          const active = b.dataset.lang === state.langMode;
+          b.classList.toggle('bg-blue-600', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-blue-200', !active);
+        });
+        if (state.view === 'exam') renderQuestion();
+      });
+    });
+
+    mobilePaletteToggle.addEventListener('click', () => {
+      mobilePaletteModal.classList.remove('hidden');
+    });
+    closeMobilePalette.addEventListener('click', () => {
+      mobilePaletteModal.classList.add('hidden');
+    });
+    mobilePaletteModal.addEventListener('click', (e) => {
+      if (e.target === mobilePaletteModal) mobilePaletteModal.classList.add('hidden');
+    });
+
+    topSubmitBtn.addEventListener('click', openSubmitModal);
+    sidebarSubmitBtn.addEventListener('click', openSubmitModal);
+    cancelSubmitBtn.addEventListener('click', () => submitModal.classList.add('hidden'));
+    confirmSubmitBtn.addEventListener('click', submitTest);
+
+    document.getElementById('reviewFilterGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      state.reviewFilter = btn.dataset.filter;
+      updateFilterBtnStyles();
+      renderSolutionsList();
+    });
+
+    downloadPdfBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      switchView('start');
+    });
+
+    // Keyboard shortcuts during exam
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'exam' || !submitModal.classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          renderQuestion();
+        }
+      } else if (key === 'arrowleft') {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuestion();
+        }
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        state.answers[state.currentIndex] = Number(key) - 1;
+        renderQuestion();
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        state.answers[state.currentIndex] = ['a', 'b', 'c', 'd'].indexOf(key);
+        renderQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
