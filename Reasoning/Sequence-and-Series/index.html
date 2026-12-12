@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trishakti Defence Academy — Reasoning Chapter 1 (Series) Online CBT Test</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --accent: #2563eb;
+      --bg: #f0f5ff;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.22);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .header-timers {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: #dc2626;
+      border-color: #fecaca;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover { background: #1d4ed8; }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+    .btn-purple {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1.5px solid #c4b5fd;
+    }
+    .btn-purple:hover { background: #ddd6fe; }
+    .btn-danger {
+      background: var(--red);
+      color: #ffffff;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .btn-green:hover { background: #15803d; }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      padding: 22px;
+    }
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-wrap {
+      max-width: 780px;
+      margin: 10px auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .start-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .start-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-chip {
+      background: var(--bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-chip .val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-chip .lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .rules-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+    .rules-box h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .rules-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .rules-box li { margin-bottom: 4px; }
+
+    /* CBT Exam Layout */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px;
+      align-items: start;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .diff-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .diff-Easy { background: var(--green-bg); color: #166534; }
+    .diff-Moderate { background: var(--amber-bg); color: #92400e; }
+    .diff-Hard { background: var(--red-bg); color: #991b1b; }
+
+    .type-banner {
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .q-pace-bar-wrap {
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .q-pace-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 100%;
+      transition: width 0.35s linear, background-color 0.25s ease;
+    }
+    .q-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: #f8fbff;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+    .opt-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #f8fafc;
+      color: var(--muted);
+    }
+    .option-btn.selected .opt-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1.5px solid #e2e8f0;
+    }
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Palette Sidebar */
+    .palette-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .pal-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pal-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .pal-btn.answered {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+    .pal-btn.marked {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+    .pal-btn.visited-empty {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .leg-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .result-hero h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+    }
+    .result-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #dbeafe;
+    }
+    .score-big {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      padding: 12px 22px;
+      text-align: center;
+    }
+    .score-big .num {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .score-big .cap {
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .kpi-card .k-val {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .kpi-card .k-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .topic-bars {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .t-row {
+      display: grid;
+      grid-template-columns: 260px 1fr 76px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .t-bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .t-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .review-item.correct { border-left: 5px solid var(--green); }
+    .review-item.wrong   { border-left: 5px solid var(--red); }
+    .review-item.skipped { border-left: 5px solid var(--amber); }
+    .rev-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .rev-q {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .rev-ans-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+    .rev-sol {
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-box h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 18px;
+    }
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .modal-stat {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .modal-stat strong {
+      display: block;
+      font-size: 18px;
+      color: var(--primary);
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 120;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .exam-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .t-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .palette-grid { grid-template-columns: repeat(7, 1fr); }
+      .q-text { font-size: 16px; }
+    }
+
+    /* Clean Print / PDF Output Styling */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .topbar, .no-print, .modal-backdrop, .toast, .filter-tabs, .action-bar { display: none !important; }
+      .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .result-hero {
+        background: #1e3a8a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .review-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .print-only-header { display: block !important; }
+    }
+    .print-only-header {
+      display: none;
+      text-align: center;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 6v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Trishakti Defence Academy &mdash; Reasoning CBT</div>
+          <div class="brand-sub">त्रिशक्ति डिफेंस एकेडमी &bull; Chapter 1: Series (श्रृंखला) Online Test</div>
+        </div>
+      </div>
+
+      <div id="examHeaderRight" class="header-timers hidden">
+        <div id="studentTag" class="timer-pill">Student</div>
+        <div id="qTimerPill" class="timer-pill" title="Per-Question 1 Minute Timer">
+          <span>Q-Time:</span> <span id="qTimerDisplay">01:00</span>
+        </div>
+        <div id="totalTimerPill" class="timer-pill" title="Total Exam Timer">
+          <span>Total:</span> <span id="totalTimerDisplay">35:00</span>
+        </div>
+        <button id="topSubmitBtn" type="button" class="btn btn-danger btn-sm">Submit / सबमिट</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SCREEN 1: START SCREEN -->
+    <section id="startScreen" class="start-wrap">
+      <div class="card">
+        <span class="hero-badge">Air Force Y Group &amp; Army Agniveer &bull; Reasoning Chapter 1</span>
+        <h1 class="start-title">Number, Alphabet &amp; Alphanumeric Series Test</h1>
+        <p class="start-sub">अध्याय 1: संख्या, अक्षर एवं अक्षरांकीय श्रृंखला &mdash; 35 Questions | 1 Minute Per Question (35 Minutes Total)</p>
+
+        <div class="stats-strip">
+          <div class="stat-chip">
+            <div class="val">35</div>
+            <div class="lbl">कुल प्रश्न / Questions</div>
+          </div>
+          <div class="stat-chip">
+            <div class="val">35 Min</div>
+            <div class="lbl">1 Min / Question</div>
+          </div>
+          <div class="stat-chip">
+            <div class="val">5 Types</div>
+            <div class="lbl">Easy &rarr; Hard</div>
+          </div>
+          <div class="stat-chip">
+            <div class="val">PDF</div>
+            <div class="lbl">Result + Solutions</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentName">Student Name / विद्यार्थी का नाम *</label>
+            <input id="studentName" type="text" placeholder="e.g. Rahul Singh / राहुल सिंह" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="studentBatch">Roll No. / Batch (रोल नंबर / बैच)</label>
+            <input id="studentBatch" type="text" placeholder="e.g. Airforce Y / Army GD Batch" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="markingScheme">Marking Scheme / अंक योजना</label>
+            <select id="markingScheme">
+              <option value="airforce">Air Force Y Group (+1 Correct, -0.25 Wrong)</option>
+              <option value="army">Army Agniveer GD (+2 Correct, -0.50 Wrong)</option>
+              <option value="practice">Practice Mode (+1 Correct, No Negative)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timerMode">Timer Mode / टाइमर मोड (1 Min / Q)</label>
+            <select id="timerMode">
+              <option value="total">Standard CBT (35:00 Total + 1 Min Pace Indicator)</option>
+              <option value="strict">Strict 1 Min / Question (Auto-Next at 00:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <h3>Instructions / महत्वपूर्ण निर्देश</h3>
+          <ul>
+            <li>इस टेस्ट में <strong>Chapter 1 (Series)</strong> के कुल <strong>35 प्रश्न</strong> हैं, हर प्रश्न के लिए <strong>1 मिनट</strong> (कुल 35 मिनट) निर्धारित है।</li>
+            <li>आप <strong>Standard CBT</strong> में किसी भी प्रश्न पर जा सकते हैं, या <strong>Strict 1 Min/Q</strong> मोड में प्रत्येक प्रश्न पर 60 सेकंड का ऑटो-नेक्स्ट टाइमर चला सकते हैं।</li>
+            <li>टेस्ट सबमिट करने के बाद आपको पूरा <strong>Scorecard, Topic-wise Analysis, Step-by-Step Solutions</strong> और <strong>Download PDF</strong> का विकल्प मिलेगा।</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button id="startTestBtn" type="button" class="btn btn-primary" style="padding:12px 28px; font-size:15px;">
+            Start Test / टेस्ट शुरू करें &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LIVE CBT EXAM SCREEN -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-grid">
+        <!-- Left: Active Question -->
+        <div class="card">
+          <div class="q-header">
+            <div class="q-meta-left">
+              <span id="qBadge" class="q-badge">Q 1 / 35</span>
+              <span id="qDiffBadge" class="diff-pill diff-Easy">Easy</span>
+              <span id="qMarksInfo" style="font-size:12.5px; color:var(--muted); font-weight:600;">+1 / -0.25</span>
+            </div>
+            <span id="qStatusText" style="font-size:12.5px; font-weight:700; color:var(--muted);">Not Answered</span>
+          </div>
+
+          <div id="qTypeBanner" class="type-banner">Type 1: Number Series</div>
+
+          <div class="q-pace-bar-wrap" title="1-Minute Per-Question Pace Bar">
+            <div id="qPaceBar" class="q-pace-bar"></div>
+          </div>
+
+          <div id="qText" class="q-text"></div>
+
+          <div id="optionsContainer" class="options-list"></div>
+
+          <div class="nav-actions">
+            <div class="nav-group">
+              <button id="prevBtn" type="button" class="btn btn-outline btn-sm">&larr; Previous / पिछला</button>
+              <button id="clearBtn" type="button" class="btn btn-outline btn-sm">Clear / हटाएं</button>
+              <button id="markBtn" type="button" class="btn btn-purple btn-sm">Mark Review / चिह्नित</button>
+            </div>
+            <div class="nav-group">
+              <button id="nextBtn" type="button" class="btn btn-primary">Save &amp; Next / अगला &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Question Palette -->
+        <aside class="card">
+          <div class="palette-title">
+            <span>Question Palette (1&ndash;35)</span>
+            <span id="answeredCountTag" style="font-size:12px; color:var(--green);">0/35</span>
+          </div>
+          <div id="paletteGrid" class="palette-grid"></div>
+
+          <div class="legend-grid">
+            <div class="leg-item"><span class="leg-dot" style="background:var(--green);"></span> Answered (<span id="legAns">0</span>)</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#fca5a5;"></span> Not Answered (<span id="legUnans">0</span>)</div>
+            <div class="leg-item"><span class="leg-dot" style="background:var(--purple);"></span> Marked (<span id="legMark">0</span>)</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#e2e8f0; border:1px solid #94a3b8;"></span> Not Visited (<span id="legUnvis">35</span>)</div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button id="sideSubmitBtn" type="button" class="btn btn-danger" style="width:100%;">
+              Submit Test / टेस्ट सबमिट करें
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT & PDF REPORT SCREEN -->
+    <section id="resultScreen" class="hidden">
+      <div class="print-only-header">
+        <h2 style="margin:0; color:#1e3a8a;">Trishakti Defence Academy &mdash; Official CBT Scorecard</h2>
+        <div style="font-size:12px; color:#475569;">Reasoning Chapter 1: Number, Alphabet &amp; Alphanumeric Series (35 Questions | 1 Min/Q)</div>
+      </div>
+
+      <div class="result-hero">
+        <div>
+          <h2 id="resTitle">Test Completed! / टेस्ट पूर्ण हुआ!</h2>
+          <p id="resMeta">Candidate: Student | Date: --</p>
+        </div>
+        <div class="score-big">
+          <div id="resScoreVal" class="num">0 / 35</div>
+          <div id="resScorePct" class="cap">Score: 0%</div>
+        </div>
+      </div>
+
+      <div class="action-bar no-print">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="downloadPdfBtn" type="button" class="btn btn-green">
+            &#128196; Download Result &amp; Solutions PDF / पीडीएफ जनरेट करें
+          </button>
+          <button id="retakeBtn" type="button" class="btn btn-outline">
+            &#8635; Retake Test / फिर से टेस्ट दें
+          </button>
+        </div>
+        <span style="font-size:12.5px; color:var(--muted);">Tip: Print dialog mein "Save as PDF" select karein.</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div id="kpiCorrect" class="k-val" style="color:var(--green);">0</div>
+          <div class="k-lbl">सही / Correct</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiWrong" class="k-val" style="color:var(--red);">0</div>
+          <div class="k-lbl">गलत / Wrong</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiSkipped" class="k-val" style="color:var(--amber);">0</div>
+          <div class="k-lbl">छोड़े / Skipped</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiAccuracy" class="k-val" style="color:var(--primary);">0%</div>
+          <div class="k-lbl">सटीकता / Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiTime" class="k-val" style="color:var(--accent);">00:00</div>
+          <div class="k-lbl">लिया गया समय / Time</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h3 style="margin:0 0 12px; color:var(--primary); font-size:16px;">Topic-Wise Performance / विषयवार प्रदर्शन</h3>
+        <div id="topicBars" class="topic-bars"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0; color:var(--primary); font-size:16px;">Question-by-Question Review &amp; Solutions (प्रश्नवार हल)</h3>
+          <div id="filterTabs" class="filter-tabs no-print">
+            <button type="button" class="tab-btn active" data-filter="all">All (35)</button>
+            <button type="button" class="tab-btn" data-filter="correct">Correct</button>
+            <button type="button" class="tab-btn" data-filter="wrong">Wrong</button>
+            <button type="button" class="tab-btn" data-filter="skipped">Skipped</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-Page Submit Confirmation Modal -->
+  <div id="submitModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>Submit Test? / क्या आप टेस्ट सबमिट करना चाहते हैं?</h3>
+      <p style="margin:0; font-size:13.5px; color:var(--muted);">सबमिट करने के बाद आप उत्तर नहीं बदल पाएंगे और तुरंत रिजल्ट व PDF विकल्प खुलेगा।</p>
+      <div class="modal-stats">
+        <div class="modal-stat"><strong id="modAns">0</strong>Answered</div>
+        <div class="modal-stat"><strong id="modUnans">0</strong>Unanswered</div>
+        <div class="modal-stat"><strong id="modMark">0</strong>Marked</div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelSubmitBtn" type="button" class="btn btn-outline">Cancel / वापस जाएं</button>
+        <button id="confirmSubmitBtn" type="button" class="btn btn-danger">Confirm Submit / सबमिट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const QUESTIONS = [
+      // Type 1: Number Series — Addition & Difference Patterns (Q1-Q7)
+      { id: 1, type: "Type 1: Addition & Difference (जोड़/अंतर)", diff: "Easy", q: "Find the next number (अगली संख्या ज्ञात करें): 5, 9, 13, 17, 21, ?", opts: ["23", "24", "25", "26"], ans: 2, sol: "हर पद में +4 जुड़ रहा है: 21 + 4 = 25।" },
+      { id: 2, type: "Type 1: Addition & Difference (जोड़/अंतर)", diff: "Easy", q: "Find the next number (अगली संख्या ज्ञात करें): 7, 10, 15, 22, 31, ?", opts: ["40", "42", "44", "41"], ans: 1, sol: "अंतर (Difference) +3, +5, +7, +9, +11 है: 31 + 11 = 42।" },
+      { id: 3, type: "Type 1: Addition & Difference (जोड़/अंतर)", diff: "Easy", q: "Find the next number (अगली संख्या ज्ञात करें): 100, 92, 84, 76, 68, ?", opts: ["58", "62", "60", "64"], ans: 2, sol: "हर पद में −8 हो रहा है: 68 − 8 = 60।" },      { id: 4, type: "Type 1: Addition & Difference (जोड़/अंतर)", diff: "Moderate", q: "Find the next number (अगली संख्या ज्ञात करें): 3, 6, 12, 21, 33, ?", opts: ["45", "48", "46", "51"], ans: 1, sol: "अंतर +3, +6, +9, +12, +15 (3 का पहाड़ा) है: 33 + 15 = 48।" },
+      { id: 5, type: "Type 1: Addition & Difference (जोड़/अंतर)", diff: "Moderate", q: "Find the next number (अगली संख्या ज्ञात करें): 4, 7, 13, 25, 49, ?", opts: ["95", "97", "99", "96"], ans: 1, sol: "अंतर हर बार दुगुना (double) हो रहा है: +3, +6, +12, +24, +48 → 49 + 48 = 97।" },
+      { id: 6, type: "Type 1: Addition & Difference (जोड़/अंतर)", diff: "Moderate", q: "Find the next number (अगली संख्या ज्ञात करें): 11, 13, 17, 19, 23, ?", opts: ["25", "27", "29", "31"], ans: 2, sol: "ये लगातार अभाज्य संख्याएँ (Prime Numbers) हैं। 23 के बाद अगली अभाज्य संख्या 29 है।" },
+      { id: 7, type: "Type 1: Addition & Difference (जोड़/अंतर)", diff: "Hard", q: "Find the next number (अगली संख्या ज्ञात करें): 2, 5, 11, 20, 32, ?", opts: ["45", "46", "47", "48"], ans: 2, sol: "डबल डिफरेंस (+3): अंतर +3, +6, +9, +12, +15 → 32 + 15 = 47।" },
+
+      // Type 2: Multiplication, Division, Squares & Cubes (Q8-Q14)
+      { id: 8, type: "Type 2: Multiply, Squares & Cubes (गुणा/वर्ग/घन)", diff: "Easy", q: "Find the next number (अगली संख्या ज्ञात करें): 3, 6, 12, 24, 48, ?", opts: ["84", "90", "96", "100"], ans: 2, sol: "हर संख्या को ×2 किया गया है: 48 × 2 = 96।" },
+      { id: 9, type: "Type 2: Multiply, Squares & Cubes (गुणा/वर्ग/घन)", diff: "Easy", q: "Find the next number (अगली संख्या ज्ञात करें): 4, 9, 16, 25, 36, ?", opts: ["45", "48", "49", "64"], ans: 2, sol: "ये लगातार वर्ग (Squares) हैं: 2², 3², 4², 5², 6², अगला 7² = 49।" },
+      { id: 10, type: "Type 2: Multiply, Squares & Cubes (गुणा/वर्ग/घन)", diff: "Moderate", q: "Find the next number (अगली संख्या ज्ञात करें): 2, 5, 10, 17, 26, ?", opts: ["35", "36", "37", "38"], ans: 2, sol: "पैटर्न n² + 1 है: 1²+1=2, 2²+1=5, ..., 6²+1 = 36+1 = 37।" },
+      { id: 11, type: "Type 2: Multiply, Squares & Cubes (गुणा/वर्ग/घन)", diff: "Moderate", q: "Find the next number (अगली संख्या ज्ञात करें): 1, 8, 27, 64, 125, ?", opts: ["196", "216", "225", "256"], ans: 1, sol: "ये लगातार घन (Cubes) हैं: 1³, 2³, 3³, 4³, 5³, अगला 6³ = 216।" },
+      { id: 12, type: "Type 2: Multiply, Squares & Cubes (गुणा/वर्ग/घन)", diff: "Moderate", q: "Find the next number (अगली संख्या ज्ञात करें): 240, 120, 60, 30, ?", opts: ["10", "12", "15", "20"], ans: 2, sol: "हर पद को ÷2 किया गया है: 30 ÷ 2 = 15।" },
+      { id: 13, type: "Type 2: Multiply, Squares & Cubes (गुणा/वर्ग/घन)", diff: "Hard", q: "Find the next number (अगली संख्या ज्ञात करें): 2, 5, 11, 23, 47, ?", opts: ["93", "94", "95", "96"], ans: 2, sol: "नियम (×2 + 1) है: 2×2+1=5, 5×2+1=11, ..., 47×2+1 = 95।" },
+      { id: 14, type: "Type 2: Multiply, Squares & Cubes (गुणा/वर्ग/घन)", diff: "Hard", q: "Find the next number (अगली संख्या ज्ञात करें): 0, 7, 26, 63, 124, ?", opts: ["214", "215", "216", "217"], ans: 1, sol: "पैटर्न n³ − 1 है: 1³−1=0, 2³−1=7, ..., 6³−1 = 216−1 = 215।" },
+
+      // Type 3: Wrong Number Series (Q15-Q19)
+      { id: 15, type: "Type 3: Wrong Number Series (गलत संख्या पहचानना)", diff: "Easy", q: "Find the wrong number (गलत संख्या चुनें): 4, 8, 12, 17, 20, 24", opts: ["12", "17", "20", "24"], ans: 1, sol: "हर पद में +4 होना चाहिए (4, 8, 12, 16, 20, 24)। यहाँ 17 गलत है (16 होना चाहिए)।" },
+      { id: 16, type: "Type 3: Wrong Number Series (गलत संख्या पहचानना)", diff: "Easy", q: "Find the wrong number (गलत संख्या चुनें): 3, 9, 27, 81, 240, 729", opts: ["27", "81", "240", "729"], ans: 2, sol: "हर संख्या को ×3 किया गया है: 81 × 3 = 243 होना चाहिए। इसलिए 240 गलत है।" },
+      { id: 17, type: "Type 3: Wrong Number Series (गलत संख्या पहचानना)", diff: "Moderate", q: "Find the wrong number (गलत संख्या चुनें): 2, 6, 12, 20, 31, 42", opts: ["12", "20", "31", "42"], ans: 2, sol: "अंतर +4, +6, +8, +10, +12 होना चाहिए: 20 + 10 = 30। इसलिए 31 गलत है।" },
+      { id: 18, type: "Type 3: Wrong Number Series (गलत संख्या पहचानना)", diff: "Moderate", q: "Find the wrong number (गलत संख्या चुनें): 1, 4, 9, 16, 24, 36", opts: ["9", "16", "24", "36"], ans: 2, sol: "ये 1² से 6² तक के वर्ग हैं। 5² = 25 होना चाहिए, इसलिए 24 गलत है।" },
+      { id: 19, type: "Type 3: Wrong Number Series (गलत संख्या पहचानना)", diff: "Hard", q: "Find the wrong number (गलत संख्या चुनें): 5, 11, 23, 47, 96, 191", opts: ["23", "47", "96", "191"], ans: 2, sol: "नियम (×2 + 1) है: 47×2 + 1 = 95 (और 95×2 + 1 = 191)। इसलिए 96 गलत है।" },
+
+      // Type 4: Alphabet & Letter-Cluster Series (Q20-Q27)
+      { id: 20, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Easy", q: "Complete the series (श्रृंखला पूरी करें): A, C, E, G, I, ?", opts: ["J", "K", "L", "M"], ans: 1, sol: "हर अक्षर में +2 हो रहा है: I(9) + 2 = 11 → K।" },
+      { id: 21, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Easy", q: "Complete the series (श्रृंखला पूरी करें): B, E, H, K, N, ?", opts: ["P", "Q", "R", "S"], ans: 1, sol: "हर अक्षर में +3 हो रहा है: N(14) + 3 = 17 → Q।" },
+      { id: 22, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Easy", q: "Complete the series (श्रृंखला पूरी करें): Z, X, V, T, R, ?", opts: ["O", "P", "Q", "N"], ans: 1, sol: "हर अक्षर में −2 हो रहा है: R(18) − 2 = 16 → P।" },
+      { id: 23, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Moderate", q: "Complete the series (श्रृंखला पूरी करें): A, B, D, G, K, ?", opts: ["O", "P", "Q", "N"], ans: 1, sol: "अंतर +1, +2, +3, +4, +5 बढ़ रहा है: K(11) + 5 = 16 → P।" },
+      { id: 24, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Moderate", q: "Complete the series (श्रृंखला पूरी करें): AZ, BY, CX, DW, ?", opts: ["EU", "EV", "FV", "EW"], ans: 1, sol: "ये विपरीत अक्षर जोड़े (Opposite Pairs, योग = 27) हैं। D के बाद E, और E का विपरीत V → EV।" },
+      { id: 25, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Moderate", q: "Complete the series (श्रृंखला पूरी करें): AB, DE, GH, JK, ?", opts: ["LM", "MN", "NO", "KL"], ans: 1, sol: "हर जोड़े में +3 शिफ्ट है (1 अक्षर छोड़कर: C, F, I, L)। L छोड़कर अगला जोड़ा MN होगा।" },
+      { id: 26, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Hard", q: "Complete the series (श्रृंखला पूरी करें): BDF, HJL, NPR, ?", opts: ["TVX", "TWY", "SUW", "UVW"], ans: 0, sol: "हर अक्षर में +6 जुड़ रहा है: N(14)+6=T(20), P(16)+6=V(22), R(18)+6=X(24) → TVX।" },
+      { id: 27, type: "Type 4: Alphabet Series (अक्षर श्रृंखला)", diff: "Hard", q: "Complete the series (श्रृंखला पूरी करें): ZY, XW, VU, TS, ?", opts: ["QR", "RQ", "QP", "SR"], ans: 1, sol: "उल्टे क्रम (Reverse Order) में 2-2 अक्षर चल रहे हैं: TS के बाद RQ आएगा।" },
+
+      // Type 5: Alphanumeric & Repeated Letter Series (Q28-Q35)
+      { id: 28, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Easy", q: "Complete the series (श्रृंखला पूरी करें): A1, B2, C3, D4, ?", opts: ["E4", "E5", "F5", "F6"], ans: 1, sol: "अक्षर +1 और संख्या +1 (अपना वर्णमाला स्थान) बढ़ रहा है: अगला पद E5 है।" },
+      { id: 29, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Easy", q: "Complete the series (श्रृंखला पूरी करें): C3, F6, I9, L12, ?", opts: ["N14", "O15", "P16", "M13"], ans: 1, sol: "अक्षर और संख्या दोनों में +3 हो रहा है: L(12)+3 = O(15) → O15।" },
+      { id: 30, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Moderate", q: "Complete the series (श्रृंखला पूरी करें): A2, C4, E6, G8, ?", opts: ["H10", "I9", "I10", "J10"], ans: 2, sol: "अक्षरों में +2 (A, C, E, G, I) और संख्याओं में +2 (2, 4, 6, 8, 10) → I10।" },
+      { id: 31, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Moderate", q: "Complete the series (श्रृंखला पूरी करें): B4, D16, F36, H64, ?", opts: ["J81", "J100", "I81", "K100"], ans: 1, sol: "अक्षर +2 (B=2, D=4, F=6, H=8, J=10) और संख्या उस अक्षर के स्थान का वर्ग है: 10² = 100 → J100।" },
+      { id: 32, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Hard", q: "Complete the series (श्रृंखला पूरी करें): 2Z5, 7Y7, 14X9, 23W11, ?", opts: ["32V13", "34V13", "34U13", "35V12"], ans: 1, sol: "पहली संख्या: +5,+7,+9,+11 → 23+11=34; अक्षर: −1 → V; अंतिम संख्या: +2 → 13। उत्तर: 34V13।" },
+      { id: 33, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Moderate", q: "Fill in the blanks (रिक्त स्थान भरें): ab_ab_ab_ab_", opts: ["cccc", "abab", "bbbb", "aaaa"], ans: 0, sol: "12 अक्षरों को 3-3 के समूह में बाँटें: abc | abc | abc | abc। रिक्त स्थानों में c, c, c, c आएगा।" },
+      { id: 34, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Moderate", q: "Fill in the blanks (रिक्त स्थान भरें): a_ba_ba_ba_b", opts: ["bbbb", "abab", "aaaa", "baba"], ans: 2, sol: "12 अक्षरों को 3-3 के समूह में बाँटें: aab | aab | aab | aab। रिक्त स्थानों में a, a, a, a आएगा।" },
+      { id: 35, type: "Type 5: Alphanumeric & Repeated (अक्षरांकीय/पुनरावृत्ति)", diff: "Hard", q: "Fill in the blanks (रिक्त स्थान भरें): a_cd_bc_ab_d", opts: ["abcd", "badc", "bacd", "bcad"], ans: 1, sol: "12 अक्षरों को 4-4 के समूह में बाँटें: abcd | abcd | abcd। रिक्त स्थानों में b, a, d, c (badc) आएगा।" }
+    ];
+
+    const OPT_LABELS = ["A", "B", "C", "D"];
+    const TOTAL_SECONDS = QUESTIONS.length * 60; // 35 questions * 60s = 2100s (35:00)
+
+    const state = {
+      studentName: "",
+      studentBatch: "",
+      marking: "airforce",
+      timerMode: "total",
+      currentIndex: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      marked: new Array(QUESTIONS.length).fill(false),
+      visited: new Array(QUESTIONS.length).fill(false),
+      totalRemaining: TOTAL_SECONDS,
+      qRemaining: 60,
+      timerId: null,
+      submitted: false,
+      reviewFilter: "all",
+      startTimestamp: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function getMarkingRules() {
+      if (state.marking === "army") return { pos: 2, neg: 0.5, label: "Army Agniveer GD (+2 / -0.50)" };
+      if (state.marking === "practice") return { pos: 1, neg: 0, label: "Practice Mode (+1 / 0)" };
+      return { pos: 1, neg: 0.25, label: "Air Force Y Group (+1 / -0.25)" };
+    }
+
+    function startTest() {
+      const nameVal = $("studentName").value.trim();
+      if (!nameVal) {
+        showToast("कृपया विद्यार्थी का नाम दर्ज करें (Please enter student name)");
+        $("studentName").focus();
+        return;
+      }
+      state.studentName = nameVal;
+      state.studentBatch = $("studentBatch").value.trim() || "Trishakti Batch";
+      state.marking = $("markingScheme").value;
+      state.timerMode = $("timerMode").value;
+      state.currentIndex = 0;
+      state.answers.fill(null);
+      state.marked.fill(false);
+      state.visited.fill(false);
+      state.visited[0] = true;
+      state.totalRemaining = TOTAL_SECONDS;
+      state.qRemaining = 60;
+      state.submitted = false;
+      state.reviewFilter = "all";
+      state.startTimestamp = Date.now();
+
+      $("studentTag").textContent = state.studentName;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("examHeaderRight").classList.remove("hidden");
+
+      renderQuestion();
+      renderPalette();
+      startTimerLoop();
+    }
+
+    function startTimerLoop() {
+      if (state.timerId) clearInterval(state.timerId);
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        if (state.submitted) return;
+        state.totalRemaining -= 1;
+        state.qRemaining -= 1;
+
+        if (state.totalRemaining <= 0) {
+          state.totalRemaining = 0;
+          updateTimerUI();
+          showToast("समय समाप्त! टेस्ट ऑटो-सबमिट हो रहा है...");
+          finishTest();
+          return;
+        }
+
+        if (state.qRemaining <= 0) {
+          if (state.timerMode === "strict") {
+            if (state.currentIndex < QUESTIONS.length - 1) {
+              showToast("1 मिनट पूरा! अगले प्रश्न पर जा रहे हैं...");
+              goToQuestion(state.currentIndex + 1);
+            } else {
+              showToast("अंतिम प्रश्न का समय समाप्त! सबमिट हो रहा है...");
+              finishTest();
+              return;
+            }
+          } else {
+            state.qRemaining = 0;
+          }
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      $("totalTimerDisplay").textContent = formatTime(state.totalRemaining);
+      $("qTimerDisplay").textContent = formatTime(state.qRemaining);
+
+      $("totalTimerPill").classList.toggle("warning", state.totalRemaining <= 300);
+      $("qTimerPill").classList.toggle("warning", state.qRemaining <= 10);
+
+      const pct = Math.max(0, Math.min(100, (state.qRemaining / 60) * 100));
+      const bar = $("qPaceBar");
+      bar.style.width = `${pct}%`;
+      bar.style.backgroundColor = state.qRemaining <= 10 ? "#dc2626" : (state.qRemaining <= 25 ? "#d97706" : "#2563eb");
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIndex = idx;
+      state.visited[idx] = true;
+      state.qRemaining = 60;
+      renderQuestion();
+      renderPalette();
+      updateTimerUI();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const rules = getMarkingRules();
+      const chosen = state.answers[state.currentIndex];
+      const isMarked = state.marked[state.currentIndex];
+
+      $("qBadge").textContent = `Q ${q.id} / ${QUESTIONS.length}`;
+      const diffEl = $("qDiffBadge");
+      diffEl.textContent = q.diff;
+      diffEl.className = `diff-pill diff-${q.diff}`;
+      $("qMarksInfo").textContent = `+${rules.pos} / -${rules.neg}`;
+      $("qStatusText").textContent = chosen !== null
+        ? (isMarked ? "Answered & Marked" : "Answered / उत्तर दिया गया")
+        : (isMarked ? "Marked for Review" : "Not Answered / अनुत्तरित");
+      $("qStatusText").style.color = chosen !== null ? "#16a34a" : (isMarked ? "#7c3aed" : "#64748b");
+
+      $("qTypeBanner").textContent = q.type;
+      $("qText").textContent = q.q;
+
+      const wrap = $("optionsContainer");
+      wrap.innerHTML = "";
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (chosen === i ? " selected" : "");
+        btn.innerHTML = `<span class="opt-circle">${OPT_LABELS[i]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          state.answers[state.currentIndex] = i;
+          renderQuestion();
+          renderPalette();
+        });
+        wrap.appendChild(btn);
+      });
+
+      $("prevBtn").disabled = state.currentIndex === 0 || state.timerMode === "strict";
+      $("markBtn").textContent = isMarked ? "Unmark Review / चिह्न हटाएं" : "Mark Review / चिह्नित";
+      $("nextBtn").textContent = state.currentIndex === QUESTIONS.length - 1
+        ? "Finish & Review / सबमिट करें"
+        : "Save & Next / अगला →";
+    }
+
+    function renderPalette() {
+      const grid = $("paletteGrid");
+      grid.innerHTML = "";
+      let ansCount = 0, unansCount = 0, markCount = 0, unvisCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const hasAns = state.answers[idx] !== null;
+        const isMark = state.marked[idx];
+        const isVis = state.visited[idx];
+
+        let cls = "pal-btn";
+        if (idx === state.currentIndex) cls += " current";
+        if (isMark) {
+          cls += " marked";
+          markCount++;
+        } else if (hasAns) {
+          cls += " answered";
+          ansCount++;
+        } else if (isVis) {
+          cls += " visited-empty";
+          unansCount++;
+        } else {
+          unvisCount++;
+        }
+
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = cls;
+        b.textContent = q.id;
+        if (state.timerMode === "strict" && idx !== state.currentIndex) {
+          b.disabled = true;
+          b.title = "Strict 1-Min Mode: Sequential Navigation";
+        } else {
+          b.addEventListener("click", () => goToQuestion(idx));
+        }
+        grid.appendChild(b);
+      });
+
+      const totalAnswered = state.answers.filter((a) => a !== null).length;
+      $("answeredCountTag").textContent = `${totalAnswered}/${QUESTIONS.length}`;
+      $("legAns").textContent = ansCount;
+      $("legUnans").textContent = unansCount;
+      $("legMark").textContent = markCount;
+      $("legUnvis").textContent = unvisCount;
+    }
+
+    function openSubmitModal() {
+      const answered = state.answers.filter((a) => a !== null).length;
+      const marked = state.marked.filter(Boolean).length;
+      $("modAns").textContent = answered;
+      $("modUnans").textContent = QUESTIONS.length - answered;
+      $("modMark").textContent = marked;
+      $("submitModal").classList.remove("hidden");
+    }
+
+    function finishTest() {
+      if (state.submitted) return;
+      state.submitted = true;
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      $("submitModal").classList.add("hidden");
+      $("examScreen").classList.add("hidden");
+      $("examHeaderRight").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+
+      const rules = getMarkingRules();
+      const maxMarks = QUESTIONS.length * rules.pos;
+      let correct = 0, wrong = 0, skipped = 0;
+
+      const topicStats = {};
+      QUESTIONS.forEach((q, idx) => {
+        if (!topicStats[q.type]) topicStats[q.type] = { total: 0, correct: 0 };
+        topicStats[q.type].total += 1;
+        const a = state.answers[idx];
+        if (a === null) {
+          skipped += 1;
+        } else if (a === q.ans) {
+          correct += 1;
+          topicStats[q.type].correct += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+
+      const rawScore = (correct * rules.pos) - (wrong * rules.neg);
+      const scoreDisplay = Number.isInteger(rawScore) ? rawScore : rawScore.toFixed(2);
+      const pct = maxMarks > 0 ? Math.max(0, (rawScore / maxMarks) * 100).toFixed(1) : "0.0";
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+      const elapsedSec = TOTAL_SECONDS - state.totalRemaining;
+      const dateStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      $("resTitle").textContent = `${state.studentName} — Reasoning Chapter 1 Result`;
+      $("resMeta").textContent = `Batch: ${state.studentBatch} | Scheme: ${rules.label} | Date: ${dateStr}`;
+      $("resScoreVal").textContent = `${scoreDisplay} / ${maxMarks}`;
+      $("resScorePct").textContent = `Percentage: ${pct}%`;
+
+      $("kpiCorrect").textContent = correct;
+      $("kpiWrong").textContent = wrong;
+      $("kpiSkipped").textContent = skipped;
+      $("kpiAccuracy").textContent = `${accuracy}%`;
+      $("kpiTime").textContent = formatTime(elapsedSec);
+
+      // Render Topic-wise Bars
+      const barsWrap = $("topicBars");
+      barsWrap.innerHTML = "";
+      Object.entries(topicStats).forEach(([tName, st]) => {
+        const tPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const row = document.createElement("div");
+        row.className = "t-row";
+        row.innerHTML = `
+          <div style="font-weight:700; color:var(--text);">${tName}</div>
+          <div class="t-bar-track"><div class="t-bar-fill" style="width:${tPct}%;"></div></div>
+          <div style="text-align:right; font-weight:700; color:var(--primary);">${st.correct}/${st.total} (${tPct}%)</div>
+        `;
+        barsWrap.appendChild(row);
+      });
+
+      // Update Filter Tabs Counts
+      const tabs = $("filterTabs").querySelectorAll(".tab-btn");
+      tabs[0].textContent = `All (${QUESTIONS.length})`;
+      tabs[1].textContent = `Correct (${correct})`;
+      tabs[2].textContent = `Wrong (${wrong})`;
+      tabs[3].textContent = `Skipped (${skipped})`;
+
+      renderReviewList("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filter) {
+      state.reviewFilter = filter;
+      $("filterTabs").querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === filter);
+      });
+
+      const list = $("reviewList");
+      list.innerHTML = "";
+      let shown = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const a = state.answers[idx];
+        const status = a === null ? "skipped" : (a === q.ans ? "correct" : "wrong");
+        if (filter !== "all" && status !== filter) return;
+        shown++;
+
+        const statusLabel = status === "correct"
+          ? '<span style="color:#16a34a;font-weight:800;">&#10004; Correct / सही</span>'
+          : (status === "wrong"
+              ? '<span style="color:#dc2626;font-weight:800;">&#10008; Wrong / गलत</span>'
+              : '<span style="color:#d97706;font-weight:800;">&#8212; Skipped / छोड़ा</span>');
+
+        const yourAnsText = a === null ? "Not Attempted" : `(${OPT_LABELS[a]}) ${q.opts[a]}`;
+        const correctAnsText = `(${OPT_LABELS[q.ans]}) ${q.opts[q.ans]}`;
+
+        const item = document.createElement("div");
+        item.className = `review-item ${status}`;
+        item.innerHTML = `
+          <div class="rev-head">
+            <span><strong>Q${q.id}.</strong> <span style="color:var(--muted);">${q.type} &bull; ${q.diff}</span></span>
+            ${statusLabel}
+          </div>
+          <div class="rev-q">${q.q}</div>
+          <div class="rev-ans-row">
+            <span><strong>Your Answer:</strong> ${yourAnsText}</span>
+            <span style="color:#166534;"><strong>Correct Answer:</strong> ${correctAnsText}</span>
+          </div>
+          <div class="rev-sol"><strong>Solution / हल:</strong> ${q.sol}</div>
+        `;
+        list.appendChild(item);
+      });
+
+      if (shown === 0) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:16px;">इस श्रेणी में कोई प्रश्न नहीं है (No questions in this filter).</p>`;
+      }
+    }
+
+    function downloadResultPdf() {
+      // Ensure all 35 questions are visible when printing/saving PDF
+      if (state.reviewFilter !== "all") {
+        renderReviewList("all");
+      }
+      showToast("PDF/Print dialog khul raha hai — 'Save as PDF' chunein!");
+      setTimeout(() => window.print(), 250);
+    }
+
+    function retakeTest() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      state.submitted = false;
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.add("hidden");
+      $("examHeaderRight").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Wire all controls
+    $("startTestBtn").addEventListener("click", startTest);
+    $("prevBtn").addEventListener("click", () => goToQuestion(state.currentIndex - 1));
+    $("nextBtn").addEventListener("click", () => {
+      if (state.currentIndex === QUESTIONS.length - 1) {
+        openSubmitModal();
+      } else {
+        goToQuestion(state.currentIndex + 1);
+      }
+    });
+    $("clearBtn").addEventListener("click", () => {
+      state.answers[state.currentIndex] = null;
+      renderQuestion();
+      renderPalette();
+    });
+    $("markBtn").addEventListener("click", () => {
+      state.marked[state.currentIndex] = !state.marked[state.currentIndex];
+      renderQuestion();
+      renderPalette();
+    });
+    $("topSubmitBtn").addEventListener("click", openSubmitModal);
+    $("sideSubmitBtn").addEventListener("click", openSubmitModal);
+    $("cancelSubmitBtn").addEventListener("click", () => $("submitModal").classList.add("hidden"));
+    $("confirmSubmitBtn").addEventListener("click", finishTest);
+    $("downloadPdfBtn").addEventListener("click", downloadResultPdf);
+    $("retakeBtn").addEventListener("click", retakeTest);
+
+    $("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (btn && btn.dataset.filter) {
+        renderReviewList(btn.dataset.filter);
+      }
+    });
+  </script>
+</body>
+</html>
