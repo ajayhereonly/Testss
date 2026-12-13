@@ -53,7 +53,8 @@ const tabs=['dashboard','import','tests','results'];
 function showTab(name){tabs.forEach(t=>{const p=$(t+'Tab');if(p)p.classList.toggle('active',t===name);const b=document.querySelector('[data-tab="'+t+'"]');if(b){b.classList.toggle('active',t===name);b.classList.toggle('secondary',t!==name)}});if(name==='tests')loadTests();if(name==='results')loadResults()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $('newImportBtn').onclick=()=>showTab('import');$('refreshBtn').onclick=loadDashboard;
-function esc(s){return escapeHtml(s??'')}\n
+function esc(s){return escapeHtml(s??'')}
+
 function renderQuestionViewer(host,questions){
  let page=0,search='';
  const perPage=5;
