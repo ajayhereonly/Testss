@@ -6,6 +6,7 @@ import 'notification_history_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const supabaseUrl = 'https://fvocbaawmqmypctdvbla.supabase.co';
 const supabasePublishableKey = 'sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2';
@@ -564,6 +565,11 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   List<Map<String, dynamic>> onlineTests = [];
   String studentName = 'Student';
   int completedCount = 0;
+  double averageScore = 0;
+  double accuracyPercentage = 0;
+  String testSearchQuery = '';
+  bool showBookmarkedOnly = false;
+  final Set<String> bookmarkedTestIds = {};
 
   bool _openingPendingNotification = false;
 
@@ -571,6 +577,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   void initState() {
     super.initState();
     PushNotifications.pendingTestId.addListener(_onPendingTestAvailable);
+    loadSavedBookmarks();
     load();
     WidgetsBinding.instance.addPostFrameCallback((_) => _openPendingTestIfAny());
   }
@@ -582,6 +589,51 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   }
 
   void _onPendingTestAvailable() => _openPendingTestIfAny();
+
+  Future<void> loadSavedBookmarks() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getStringList('trishakti_bookmarked_tests') ?? const [];
+      if (!mounted) return;
+      setState(() => bookmarkedTestIds.addAll(saved));
+    } catch (e) {
+      debugPrint('Could not load saved test bookmarks: $e');
+    }
+  }
+
+  Future<void> toggleTestBookmark(String testId) async {
+    setState(() {
+      if (bookmarkedTestIds.contains(testId)) {
+        bookmarkedTestIds.remove(testId);
+      } else {
+        bookmarkedTestIds.add(testId);
+      }
+    });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(
+        'trishakti_bookmarked_tests',
+        bookmarkedTestIds.toList(),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Bookmark could not be saved: $e')),
+      );
+    }
+  }
+
+  List<Map<String, dynamic>> get visibleOnlineTests {
+    final query = testSearchQuery.trim().toLowerCase();
+    return onlineTests.where((test) {
+      final id = (test['id'] ?? '').toString();
+      if (showBookmarkedOnly && !bookmarkedTestIds.contains(id)) return false;
+      if (query.isEmpty) return true;
+      final title = (test['title'] ?? '').toString().toLowerCase();
+      final description = (test['description'] ?? '').toString().toLowerCase();
+      return title.contains(query) || description.contains(query);
+    }).toList();
+  }
 
   Future<void> _openPendingTestIfAny() async {
     if (_openingPendingNotification || !mounted) return;
@@ -636,9 +688,22 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
       final rows = await supabase.from('academy_tests').select()
         .eq('status', 'published').order('created_at', ascending: false);
       onlineTests = List<Map<String, dynamic>>.from(rows);
-      final completed = await supabase.from('test_attempts').select('id')
-        .eq('student_id', user.id).not('submitted_at', 'is', null);
+      final completed = await supabase.from('test_attempts')
+        .select('score,correct_count,wrong_count')
+        .eq('student_id', user.id)
+        .not('submitted_at', 'is', null);
       completedCount = completed.length;
+      final totalScore = completed.fold<double>(0, (sum, row) =>
+        sum + (double.tryParse((row['score'] ?? 0).toString()) ?? 0));
+      averageScore = completedCount == 0 ? 0 : totalScore / completedCount;
+      final correctTotal = completed.fold<int>(0, (sum, row) =>
+        sum + (int.tryParse((row['correct_count'] ?? 0).toString()) ?? 0));
+      final wrongTotal = completed.fold<int>(0, (sum, row) =>
+        sum + (int.tryParse((row['wrong_count'] ?? 0).toString()) ?? 0));
+      final markedTotal = correctTotal + wrongTotal;
+      accuracyPercentage = markedTotal == 0
+        ? 0
+        : (correctTotal * 100) / markedTotal;
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not refresh your dashboard: $e')));
@@ -737,6 +802,16 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
               Expanded(child: _DashboardMetric(
                 label: 'Tests completed', value: completedCount.toString())),
             ]),
+            const SizedBox(height: 10),
+            Row(children: [
+              Expanded(child: _DashboardMetric(
+                label: 'Average score',
+                value: averageScore.toStringAsFixed(1))),
+              const SizedBox(width: 12),
+              Expanded(child: _DashboardMetric(
+                label: 'Accuracy',
+                value: accuracyPercentage.toStringAsFixed(1) + '%')),
+            ]),
           ]),
         ),
         const SizedBox(height: 22),
@@ -750,9 +825,45 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
         const Text('Tests published by your teacher. Results are saved to your account.',
           style: TextStyle(color: Colors.black54)),
         const SizedBox(height: 12),
+        TextField(
+          onChanged: (value) => setState(() => testSearchQuery = value),
+          decoration: InputDecoration(
+            hintText: 'Search tests by title or description',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: testSearchQuery.isEmpty
+              ? null
+              : IconButton(
+                  tooltip: 'Clear search',
+                  onPressed: () => setState(() => testSearchQuery = ''),
+                  icon: const Icon(Icons.close),
+                ),
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(color: Color(0xFFE5E7EF))),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(color: Color(0xFFE5E7EF))),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilterChip(
+            selected: showBookmarkedOnly,
+            avatar: Icon(
+              showBookmarkedOnly ? Icons.bookmark : Icons.bookmark_border,
+              size: 18),
+            label: const Text('Bookmarked only'),
+            onSelected: (selected) =>
+              setState(() => showBookmarkedOnly = selected),
+          ),
+        ),
+        const SizedBox(height: 4),
         if (loading) const Center(child: Padding(
           padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
-        for (final test in onlineTests) Card(
+        for (final test in visibleOnlineTests) Card(
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -768,12 +879,31 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
             subtitle: Padding(padding: const EdgeInsets.only(top: 5),
               child: Text('${test['duration_minutes'] ?? 30} min · +${test['marks_per_question'] ?? 1} / −${test['negative_marks'] ?? 0.333} marks\\n${test['description'] ?? ''}')),
             isThreeLine: true,
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                tooltip: bookmarkedTestIds.contains(test['id'].toString())
+                  ? 'Remove bookmark'
+                  : 'Bookmark test',
+                onPressed: () => toggleTestBookmark(test['id'].toString()),
+                icon: Icon(
+                  bookmarkedTestIds.contains(test['id'].toString())
+                    ? Icons.bookmark
+                    : Icons.bookmark_border,
+                  color: const Color(0xFF5146A8)),
+              ),
+              const Icon(Icons.chevron_right_rounded),
+            ]),
             onTap: () => openTest(test),
           )),
-        if (!loading && onlineTests.isEmpty)
-          const Padding(padding: EdgeInsets.all(18),
-            child: Text('No online tests are published yet.')),
+        if (!loading && visibleOnlineTests.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(18),
+            child: Text(onlineTests.isEmpty
+              ? 'No online tests are published yet.'
+              : (showBookmarkedOnly
+                ? 'No bookmarked tests match this view.'
+                : 'No tests match your search.')),
+          ),
         const SizedBox(height: 22),
         const Text('Offline practice', style: TextStyle(
           fontSize: 19, fontWeight: FontWeight.w900)),
