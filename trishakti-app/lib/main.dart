@@ -575,7 +575,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
   String? attemptId, error;
   Map<String, dynamic>? result;
   Timer? timer;
-  int secondsLeft = 1800;
+  int secondsLeft = 1800, currentIndex = 0;
 
   @override
   void initState() { super.initState(); startTest(); }
@@ -590,8 +590,11 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
       }).select('id').single();
       attemptId = attempt['id'].toString();
       final rows = await supabase.from('test_questions').select()
-        .eq('test_id', widget.test['id']).order('question_number');
+        .eq('test_id', widget.test['id']).order('question_number', ascending: true);
       questions = List<Map<String, dynamic>>.from(rows);
+      questions.sort((a, b) =>
+        (int.tryParse(a['question_number'].toString()) ?? 0)
+          .compareTo(int.tryParse(b['question_number'].toString()) ?? 0));
       if (questions.isEmpty) throw Exception('No questions are available in this test.');
       timer = Timer.periodic(const Duration(seconds: 1), (t) {
         if (!mounted || result != null) { t.cancel(); return; }
@@ -615,49 +618,204 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
     if (mounted) setState(() => submitting = false);
   }
 
+  String get formattedTime =>
+    (secondsLeft ~/ 60).toString().padLeft(2, '0') + ':' +
+    (secondsLeft % 60).toString().padLeft(2, '0');
+
+  Widget optionTile(Map<String, dynamic> question, int index, String label) {
+    final id = question['id'].toString();
+    final selected = answers[id] == index.toString();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: selected ? const Color(0xFFEDE9FE) : Colors.white,
+        borderRadius: BorderRadius.circular(15),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(15),
+          onTap: submitting ? null : () => setState(() => answers[id] = index.toString()),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(
+                color: selected ? const Color(0xFF6D5CE8) : const Color(0xFFE4E7EF),
+                width: selected ? 1.7 : 1),
+            ),
+            child: Row(children: [
+              Container(
+                width: 34, height: 34, alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: selected ? const Color(0xFF6D5CE8) : const Color(0xFFF1F3F8),
+                  borderRadius: BorderRadius.circular(10)),
+                child: Text(String.fromCharCode(65 + index), style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: selected ? Colors.white : const Color(0xFF475467))),
+              ),
+              const SizedBox(width: 13),
+              Expanded(child: Text(label, style: TextStyle(
+                fontSize: 15, height: 1.35,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: const Color(0xFF20243A)))),
+              if (selected) const Icon(Icons.check_circle_rounded, color: Color(0xFF6D5CE8)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(widget.test['title'] ?? 'Test')),
-    body: loading ? const Center(child: CircularProgressIndicator()) :
-      error != null ? Center(child: Padding(padding: const EdgeInsets.all(24),
-        child: Text(error!, textAlign: TextAlign.center))) :
-      result != null ? Center(child: Card(margin: const EdgeInsets.all(24),
-        child: Padding(padding: const EdgeInsets.all(24), child: Column(
-          mainAxisSize: MainAxisSize.min, children: [
-            const Text('Test Submitted', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 16),
-            Text('Score: ' + result!['score'].toString(), style: const TextStyle(fontSize: 20)),
-            Text('Correct: ' + result!['correct'].toString() + '  Wrong: ' +
-              result!['wrong'].toString() + '  Unanswered: ' + result!['unanswered'].toString()),
-            const SizedBox(height: 18),
-            FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
-          ],
-        )))) :
-      Column(children: [
-        Container(width: double.infinity, color: Colors.black, padding: const EdgeInsets.all(12),
-          child: Text('Time left: ' + (secondsLeft ~/ 60).toString().padLeft(2, '0') + ':' +
-            (secondsLeft % 60).toString().padLeft(2, '0'), textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700))),
-        Expanded(child: ListView(padding: const EdgeInsets.all(14), children: [
-          for (final q in questions) Card(child: Padding(padding: const EdgeInsets.all(14),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Q' + q['question_number'].toString() + '. ' + q['prompt'],
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+  Widget build(BuildContext context) {
+    final total = questions.length;
+    final answered = answers.length;
+    final q = total > 0 ? questions[currentIndex] : null;
+    final rawOptions = q?['options'];
+    final options = rawOptions is List ? rawOptions : <dynamic>[];
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F6FB),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF5F6FB),
+        title: Text(widget.test['title'] ?? 'Test', maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+        actions: [
+          Container(
+            margin: const EdgeInsets.only(right: 14, top: 10, bottom: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: const Color(0xFF202A5A), borderRadius: BorderRadius.circular(20)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.timer_outlined, color: Colors.white, size: 17),
+              const SizedBox(width: 6),
+              Text(formattedTime, style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.w800)),
+            ]),
+          ),
+        ],
+      ),
+      body: loading ? const Center(child: CircularProgressIndicator()) :
+        error != null ? Center(child: Padding(padding: const EdgeInsets.all(24),
+          child: Text(error!, textAlign: TextAlign.center))) :
+        result != null ? Center(child: Card(
+          margin: const EdgeInsets.all(24),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+          child: Padding(padding: const EdgeInsets.all(24), child: Column(
+            mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.verified_rounded, size: 54, color: Color(0xFF16A36A)),
+              const SizedBox(height: 14),
+              const Text('Test Submitted', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 14),
+              Text('Score: ' + result!['score'].toString(),
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
-              for (var i = 0; i < (q['options'] as List).length; i++)
-                RadioListTile<String>(contentPadding: EdgeInsets.zero, dense: true,
-                  value: i.toString(), groupValue: answers[q['id'].toString()],
-                  title: Text(String.fromCharCode(65 + i) + '. ' + (q['options'] as List)[i].toString()),
-                  onChanged: submitting ? null : (v) => setState(() => answers[q['id'].toString()] = v!)),
-            ]))),
-        ])),
-        SafeArea(child: Padding(padding: const EdgeInsets.all(12),
-          child: SizedBox(width: double.infinity, height: 48,
-            child: FilledButton(onPressed: submitting ? null : submitTest,
-              child: submitting ? const CircularProgressIndicator(color: Colors.white) :
-                const Text('SUBMIT TEST'))))),
-      ]),
-  );
+              Text('Correct: ' + result!['correct'].toString() + '  ·  Wrong: ' +
+                result!['wrong'].toString() + '  ·  Unanswered: ' + result!['unanswered'].toString(),
+                textAlign: TextAlign.center),
+              const SizedBox(height: 20),
+              FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
+            ],
+          )),
+        )) :
+        Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 4, 18, 14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('QUESTION ' + (currentIndex + 1).toString() + ' OF ' + total.toString(),
+                  style: const TextStyle(fontSize: 12, letterSpacing: 1.1,
+                    fontWeight: FontWeight.w800, color: Color(0xFF5D6480))),
+                Text(answered.toString() + ' answered',
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
+                    color: Color(0xFF6D5CE8))),
+              ]),
+              const SizedBox(height: 9),
+              ClipRRect(borderRadius: BorderRadius.circular(10),
+                child: LinearProgressIndicator(
+                  value: total == 0 ? 0 : (currentIndex + 1) / total,
+                  minHeight: 7, backgroundColor: const Color(0xFFE3E6F0),
+                  color: const Color(0xFF6D5CE8))),
+            ]),
+          ),
+          Expanded(child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Container(
+                padding: const EdgeInsets.fromLTRB(19, 20, 19, 22),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF252F68), Color(0xFF5146A8)],
+                    begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  borderRadius: BorderRadius.circular(21),
+                  boxShadow: const [BoxShadow(
+                    color: Color(0x22252F68), blurRadius: 18, offset: Offset(0, 8))]),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(20)),
+                    child: const Text('REASONING PRACTICE',
+                      style: TextStyle(color: Colors.white, fontSize: 10,
+                        letterSpacing: 1.2, fontWeight: FontWeight.w800))),
+                  const SizedBox(height: 17),
+                  Text('Q' + (q?['question_number'] ?? currentIndex + 1).toString(),
+                    style: const TextStyle(color: Color(0xFFD9D5FF),
+                      fontSize: 13, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 9),
+                  Text(q?['prompt']?.toString() ?? '',
+                    style: const TextStyle(color: Colors.white, fontSize: 19,
+                      height: 1.45, fontWeight: FontWeight.w700)),
+                ]),
+              ),
+              const SizedBox(height: 20),
+              const Padding(padding: EdgeInsets.only(left: 3, bottom: 11),
+                child: Text('SELECT ONE ANSWER', style: TextStyle(fontSize: 11,
+                  letterSpacing: 1, color: Color(0xFF737B91), fontWeight: FontWeight.w800))),
+              for (var i = 0; i < options.length; i++)
+                optionTile(q!, i, options[i].toString()),
+              const SizedBox(height: 8),
+              Row(children: [
+                const Icon(Icons.info_outline, size: 16, color: Color(0xFF858BA0)),
+                const SizedBox(width: 7),
+                Expanded(child: Text(
+                  'Correct +' + (widget.test['marks_per_question'] ?? 1).toString() +
+                  '  ·  Negative −' + (widget.test['negative_marks'] ?? 0.333).toString(),
+                  style: const TextStyle(fontSize: 12, color: Color(0xFF858BA0)))),
+              ]),
+            ]),
+          )),
+          SafeArea(top: false, child: Container(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+            decoration: const BoxDecoration(color: Colors.white,
+              border: Border(top: BorderSide(color: Color(0xFFE8EAF1)))),
+            child: Row(children: [
+              Expanded(child: OutlinedButton.icon(
+                onPressed: currentIndex == 0 ? null : () => setState(() => currentIndex--),
+                icon: const Icon(Icons.arrow_back_rounded), label: const Text('Previous'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 49),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))))),
+              const SizedBox(width: 10),
+              Expanded(child: FilledButton(
+                onPressed: submitting ? null : (currentIndex == total - 1
+                  ? submitTest : () => setState(() => currentIndex++)),
+                style: FilledButton.styleFrom(backgroundColor: const Color(0xFF5146A8),
+                  minimumSize: const Size(0, 49),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
+                child: submitting
+                  ? const SizedBox(width: 20, height: 20,
+                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                  : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(currentIndex == total - 1 ? 'Submit Test' : 'Next Question'),
+                      const SizedBox(width: 6),
+                      Icon(currentIndex == total - 1
+                        ? Icons.check_rounded : Icons.arrow_forward_rounded, size: 18),
+                    ]))),
+            ]),
+          )),
+        ]),
+    );
+  }
 }
 
 class _TestTile extends StatelessWidget {
