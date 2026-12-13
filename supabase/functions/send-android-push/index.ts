@@ -42,15 +42,13 @@ Deno.serve(async (req: Request) => {
       }, 503);
     }
 
-    const authHeader = req.headers.get("Authorization") ?? "";
-    const jwt = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-    if (!jwt) return json({ error: "Authentication required." }, 401);
-    const { data: userResult, error: userError } = await admin.auth.getUser(jwt);
-    const user = userResult?.user;
-    if (userError || !user) return json({ error: "Invalid session." }, 401);
-
-    const role = user.app_metadata?.role ?? user.app_metadata?.app_role;
-    if (role !== "teacher") return json({ error: "Teacher access is required." }, 403);
+    const providedInternalSecret = req.headers.get("x-internal-notify-secret") ?? "";
+    const { data: expectedInternalSecret, error: internalSecretError } =
+      await admin.rpc("get_android_push_trigger_secret");
+    if (internalSecretError) throw internalSecretError;
+    if (!providedInternalSecret || providedInternalSecret !== expectedInternalSecret) {
+      return json({ error: "Unauthorized notification trigger." }, 401);
+    }
 
     const body = await req.json().catch(() => ({}));
     const testId = String(body.test_id ?? "").trim();
