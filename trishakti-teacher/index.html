@@ -34,7 +34,7 @@
 <section id="dashboardTab" class="tabpane active"><div class="panel"><h2>Academy overview</h2><div class="statgrid"><div class="stat"><strong id="statTests">—</strong><span class="muted">Total tests</span></div><div class="stat"><strong id="statDrafts">—</strong><span class="muted">Draft tests</span></div><div class="stat"><strong id="statPublished">—</strong><span class="muted">Published tests</span></div><div class="stat"><strong id="statAttempts">—</strong><span class="muted">Student attempts</span></div></div><div class="actions" style="margin-top:14px"><button id="refreshBtn" class="secondary">Refresh data</button><button id="newImportBtn">Create test from PDF</button></div><div id="dashMsg" class="status hidden"></div></div></section>
 <section id="importTab" class="tabpane"><div id="importTabInner"><h2>Import test from PDF</h2><div class="grid"><input id="pdf" type="file" accept="application/pdf"><input id="title" value="Sequence &amp; Series – PDF Import" placeholder="Test title"><input id="duration" type="number" min="1" max="300" value="30" placeholder="Duration (minutes)"></div><p class="muted">The importer reads selectable PDF text. This document contains question and answer pages; the answer key is extracted from the following page. Four answer choices are generated for each numeric answer and must be checked by the teacher.</p><div class="actions"><button id="parseBtn">Extract questions</button><button id="saveBtn" disabled>Save as draft in Supabase</button></div><div id="parseMsg" class="status hidden"></div></div>
 <div id="review" class="panel hidden"><h2>Review extracted questions</h2><div class="muted" id="count"></div><div id="questions"></div><div class="actions"><button id="saveBottom" disabled>Save reviewed test as draft</button></div></div>
-</div></section><section id="testsTab" class="tabpane"><div class="panel"><h2>Manage Tests</h2><p class="muted">View every test and switch a test between Draft and Published. Published tests appear in the student app.</p><div id="testsList"><div class="empty">Loading tests…</div></div></div></section><section id="resultsTab" class="tabpane"><div class="panel"><h2>Student Results</h2><p class="muted">Submitted attempts with student identity, score and answer breakdown.</p><div id="resultsList"><div class="empty">Loading results…</div></div></div></section></div></section>
+</div></section><section id="testsTab" class="tabpane"><div class="panel"><h2>Manage Tests</h2><p class="muted">View every test and switch a test between Draft and Published. Published tests appear in the student app.</p><div id="testsList"><div class="empty">Loading tests…</div></div></div></section><section id="resultsTab" class="tabpane"><div class="panel"><h2>Student Results</h2><p class="muted">Submitted attempts with student identity, score and answer breakdown.</p><div class="actions"><button id="exportResultsBtn" class="secondary" disabled>Export CSV</button></div><div id="resultStats" class="status hidden"></div><div id="resultsList"><div class="empty">Loading results…</div></div></div></section></div></section>
 </main>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -55,24 +55,215 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.datas
 $('newImportBtn').onclick=()=>showTab('import');$('refreshBtn').onclick=loadDashboard;
 function esc(s){return escapeHtml(s??'')}
 
-function renderQuestionViewer(host,questions){
+function renderQuestionViewer(host,questions,testId,allowEdit,refresh){
  let page=0,search='';
  const perPage=5;
  const render=()=>{
   const filtered=questions.filter(q=>String(q.question_number).includes(search)||String(q.prompt||'').toLowerCase().includes(search.toLowerCase()));
   const pages=Math.max(1,Math.ceil(filtered.length/perPage));page=Math.min(page,pages-1);
-  const start=page*perPage,items=filtered.slice(start,start+perPage);
-  host.innerHTML='<div class="question-viewer"><div class="qv-toolbar"><input type="search" data-qsearch placeholder="Search by question number or text…" value="'+escapeAttr(search)+'"><span class="qv-meta">'+filtered.length+' of '+questions.length+' questions</span></div><div class="qv-list">'+(items.length?items.map(q=>{let opts=q.options;if(typeof opts==='string'){try{opts=JSON.parse(opts)}catch{opts=[]}}if(!Array.isArray(opts))opts=opts&&typeof opts==='object'?Object.values(opts):[];return '<article class="qv-card"><div class="qv-head"><span class="qv-num">Question '+Number(q.question_number)+'</span><span class="qv-meta">#'+Number(q.question_number)+'</span></div><div class="qv-prompt">'+escapeHtml(q.prompt||'')+'</div>'+(opts.length?'<div class="qv-options">'+opts.map((o,i)=>'<div class="qv-option"><b>'+String.fromCharCode(65+i)+'.</b> '+escapeHtml(typeof o==='object'?JSON.stringify(o):String(o))+'</div>').join('')+'</div>':'')+'</article>'}).join(''):'<div class="empty">No matching questions.</div>')+'</div><div class="qv-pagination"><button class="secondary" data-prev '+(page===0?'disabled':'')+'>Previous</button><span class="qv-meta">Page '+(page+1)+' / '+pages+'</span><button data-next '+(page>=pages-1?'disabled':'')+'>Next</button></div></div>';
+  const items=filtered.slice(page*perPage,page*perPage+perPage);
+  host.innerHTML='<div class="question-viewer"><div class="qv-toolbar"><input type="search" data-qsearch placeholder="Search by question number or text…" value="'+escapeAttr(search)+'"><span class="qv-meta">'+filtered.length+' of '+questions.length+' questions</span></div><div class="qv-list">'+(items.length?items.map(q=>{let opts=q.options;if(typeof opts==='string'){try{opts=JSON.parse(opts)}catch{opts=[]}}if(!Array.isArray(opts))opts=opts&&typeof opts==='object'?Object.values(opts):[];return '<article class="qv-card"><div class="qv-head"><span class="qv-num">Question '+Number(q.question_number)+'</span><span class="qv-meta">#'+Number(q.question_number)+'</span></div><div class="qv-prompt">'+escapeHtml(q.prompt||'')+'</div>'+(q.image_url?'<p class="qv-meta">Question image attached</p>':'')+(opts.length?'<div class="qv-options">'+opts.map((o,i)=>'<div class="qv-option"><b>'+String.fromCharCode(65+i)+'.</b> '+escapeHtml(typeof o==='object'?JSON.stringify(o):String(o))+'</div>').join('')+'</div>':'')+(allowEdit?'<div class="testactions"><button data-edit="'+escapeAttr(q.id)+'" class="secondary">Edit question</button><button data-delete="'+escapeAttr(q.id)+'" class="secondary">Delete question</button></div>':'')+'</article>'}).join(''):'<div class="empty">No matching questions.</div>')+'</div><div class="qv-pagination"><button class="secondary" data-prev '+(page===0?'disabled':'')+'>Previous</button><span class="qv-meta">Page '+(page+1)+' / '+pages+'</span><button data-next '+(page>=pages-1?'disabled':'')+'>Next</button></div></div>';
   host.querySelector('[data-qsearch]').oninput=e=>{search=e.target.value;page=0;render()};
   host.querySelector('[data-prev]').onclick=()=>{page--;render()};
   host.querySelector('[data-next]').onclick=()=>{page++;render()};
+  host.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>{
+    const question=questions.find(q=>q.id===button.dataset.edit);
+    if(question)openQuestionEditor(testId,question,refresh);
+  });
+  host.querySelectorAll('[data-delete]').forEach(button=>button.onclick=async()=>{
+    const question=questions.find(q=>q.id===button.dataset.delete);
+    if(!question)return;
+    if(!confirm('Delete question '+question.question_number+'? This is allowed only for draft tests without student attempts.'))return;
+    button.disabled=true;
+    try{
+      const {error}=await sb.rpc('delete_test_question',{p_question_id:question.id});
+      if(error)throw error;
+      alert('Question deleted. The remaining questions have been renumbered.');
+      await refresh();
+    }catch(e){alert('Could not delete question: '+(e.message||e));button.disabled=false}
+  });
  };
  render();
 }
 
+function normalizeOptions(value){
+ if(Array.isArray(value))return value.map(String);
+ if(typeof value==='string'){try{return normalizeOptions(JSON.parse(value))}catch{return []}}
+ return [];
+}
+
+function openQuestionEditor(testId,question,refresh){
+ (async()=>{
+  const [{count,error:attemptError},{data:key,error:keyError}]=await Promise.all([
+   sb.from('test_attempts').select('id',{count:'exact',head:true}).eq('test_id',testId),
+   sb.from('test_answer_keys').select('correct_option,explanation').eq('question_id',question.id).maybeSingle()
+  ]);
+  if(attemptError)throw attemptError;
+  if(keyError)throw keyError;
+  if((count||0)>0){alert('This test already has student attempts. Editing is locked to protect historical results. Duplicate the test to make a new version.');return}
+  const options=normalizeOptions(question.options);
+  while(options.length<4)options.push('');
+  const dlg=document.createElement('dialog');
+  dlg.style.cssText='width:min(680px,94vw);max-height:90vh;border:0;border-radius:16px;padding:0;box-shadow:0 20px 70px #10182844';
+  dlg.innerHTML='<form method="dialog" style="padding:20px;display:grid;gap:12px"><h2 style="margin:0">Edit question '+Number(question.question_number)+'</h2><label>Question text<textarea id="editPrompt" rows="3">'+escapeHtml(question.prompt||'')+'</textarea></label><div class="qgrid">'+options.map((value,i)=>'<label>Option '+String.fromCharCode(65+i)+'<input data-edit-opt="'+i+'" value="'+escapeAttr(value)+'"></label>').join('')+'</div><label>Question image URL (optional)<input id="editImage" value="'+escapeAttr(question.image_url||'')+'"></label><label>Correct answer<select id="editCorrect">'+options.map((value,i)=>'<option value="'+i+'" '+(i===Number(key?.correct_option??0)?'selected':'')+'>Option '+String.fromCharCode(65+i)+'</option>').join('')+'</select></label><label>Explanation<textarea id="editExplanation" rows="3">'+escapeHtml(key?.explanation||'')+'</textarea></label><div class="actions"><button type="button" id="saveQuestion">Save changes</button><button type="button" class="secondary" id="cancelQuestion">Cancel</button></div><div id="editQuestionMsg" class="status hidden"></div></form>';
+  document.body.appendChild(dlg);
+  dlg.querySelector('#cancelQuestion').onclick=()=>dlg.close();
+  dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+  dlg.querySelector('#saveQuestion').onclick=async()=>{
+   const button=dlg.querySelector('#saveQuestion');
+   const prompt=dlg.querySelector('#editPrompt').value.trim();
+   const values=[...dlg.querySelectorAll('[data-edit-opt]')].sort((a,b)=>Number(a.dataset.editOpt)-Number(b.dataset.editOpt)).map(x=>x.value.trim());
+   const correct=Number(dlg.querySelector('#editCorrect').value);
+   if(!prompt||values.some(v=>!v)||new Set(values).size!==4){message('editQuestionMsg','Enter a question and four different, non-empty options.');return}
+   button.disabled=true;button.textContent='Saving…';
+   try{
+    const {error}=await sb.rpc('update_test_question',{
+      p_question_id:question.id,
+      p_prompt:prompt,
+      p_options:values,
+      p_correct_option:correct,
+      p_explanation:dlg.querySelector('#editExplanation').value.trim(),
+      p_image_url:dlg.querySelector('#editImage').value.trim()||null
+    });
+    if(error)throw error;
+    dlg.close();
+    alert('Question and answer key updated.');
+    await refresh();
+   }catch(e){
+    message('editQuestionMsg','Save failed: '+(e.message||e));
+    button.disabled=false;button.textContent='Save changes';
+   }
+  };
+  dlg.showModal();
+ })().catch(e=>alert('Could not open question editor: '+(e.message||e)));
+}
+
 async function loadDashboard(){try{const [{data:tests,error:te},{data:attempts,error:ae}]=await Promise.all([sb.from('academy_tests').select('id,title,status,created_at').order('created_at',{ascending:false}),sb.from('test_attempts').select('id').not('submitted_at','is',null)]);if(te)throw te;if(ae)throw ae;$('statTests').textContent=tests.length;$('statDrafts').textContent=tests.filter(x=>x.status==='draft').length;$('statPublished').textContent=tests.filter(x=>x.status==='published').length;$('statAttempts').textContent=attempts.length;$('dashMsg').classList.add('hidden')}catch(e){message('dashMsg','Could not load dashboard: '+(e.message||e))}}
-async function loadTests(){const box=$('testsList');box.innerHTML='<div class="empty">Loading…</div>';const {data,error}=await sb.from('academy_tests').select('id,title,status,duration_minutes,created_at').order('created_at',{ascending:false});if(error){box.innerHTML='<div class="empty">Unable to load tests: '+esc(error.message)+'</div>';return}if(!data?.length){box.innerHTML='<div class="empty">No tests created yet.</div>';return}box.innerHTML='';data.forEach(t=>{const el=document.createElement('div');el.className='testrow';const status=String(t.status||'draft').toLowerCase();el.innerHTML='<h3>'+esc(t.title)+'</h3><span class="pill '+(status==='published'?'published':'draft')+'">'+esc(status.toUpperCase())+'</span><p class="muted">'+Number(t.duration_minutes||0)+' minutes · Created '+(t.created_at?new Date(t.created_at).toLocaleDateString():'—')+'</p><div class="testactions"><button data-action="toggle">'+(status==='published'?'Move to Draft':'Publish test')+'</button><button class="secondary" data-action="questions">View questions</button></div><div class="muted" data-detail></div>';el.querySelector('[data-action=toggle]').onclick=async()=>{const next=status==='published'?'draft':'published';if(!confirm((next==='published'?'Publish':'Move to draft')+' "'+t.title+'"?'))return;const {error}=await sb.from('academy_tests').update({status:next}).eq('id',t.id);if(error){alert('Update failed: '+error.message);return}loadTests();loadDashboard()};el.querySelector('[data-action=questions]').onclick=async()=>{const d=el.querySelector('[data-detail]');if(d.dataset.open==='yes'){d.innerHTML='';d.dataset.open='no';el.querySelector('[data-action=questions]').textContent='View questions';return}d.dataset.open='yes';d.innerHTML='<div class="question-viewer">Loading questions in order…</div>';el.querySelector('[data-action=questions]').textContent='Hide questions';const {data:q,error:e}=await sb.from('test_questions').select('question_number,prompt,options').eq('test_id',t.id).order('question_number',{ascending:true});if(e){d.innerHTML='<div class="question-viewer">Could not load questions: '+esc(e.message)+'</div>';return}if(!q?.length){d.innerHTML='<div class="question-viewer">No questions found for this test.</div>';return}renderQuestionViewer(d,q)};box.appendChild(el)})}
-async function loadResults(){const box=$('resultsList');box.innerHTML='<div class="empty">Loading…</div>';const [{data:a,error:ae},{data:t,error:te},{data:s,error:se}]=await Promise.all([sb.from('test_attempts').select('id,test_id,student_id,score,correct_count,wrong_count,unanswered_count,submitted_at').not('submitted_at','is',null).order('submitted_at',{ascending:false}).limit(200),sb.from('academy_tests').select('id,title'),sb.from('Students').select('user_id,full_name,email,mobile')]);if(ae||te||se){box.innerHTML='<div class="empty">Could not load reports: '+esc((ae||te||se).message)+'</div>';return}if(!a?.length){box.innerHTML='<div class="empty">No submitted student attempts yet.</div>';return}const tm=Object.fromEntries(t.map(x=>[x.id,x.title])),sm=Object.fromEntries(s.map(x=>[x.user_id,x]));box.innerHTML='';a.forEach(x=>{const st=sm[x.student_id]||{},el=document.createElement('div');el.className='resultrow';el.innerHTML='<b>'+esc(st.full_name||st.email||'Student')+'</b><div class="muted">'+esc(tm[x.test_id]||'Test')+' · '+(x.submitted_at?new Date(x.submitted_at).toLocaleString():'')+'</div><p><b>Score: '+Number(x.score||0).toFixed(2)+'</b> &nbsp; Correct: '+Number(x.correct_count||0)+' · Wrong: '+Number(x.wrong_count||0)+' · Unanswered: '+Number(x.unanswered_count||0)+'</p>';box.appendChild(el)})}
+async function loadTests(){
+ const box=$('testsList');box.innerHTML='<div class="empty">Loading…</div>';
+ const {data,error}=await sb.from('academy_tests').select('id,title,status,duration_minutes,created_at').order('created_at',{ascending:false});
+ if(error){box.innerHTML='<div class="empty">Unable to load tests: '+esc(error.message)+'</div>';return}
+ if(!data?.length){box.innerHTML='<div class="empty">No tests created yet.</div>';return}
+ box.innerHTML='';
+ data.forEach(t=>{
+  const el=document.createElement('div');el.className='testrow';
+  const status=String(t.status||'draft').toLowerCase();
+  const canEdit=status==='draft';
+  el.innerHTML='<h3>'+esc(t.title)+'</h3><span class="pill '+(status==='published'?'published':'draft')+'">'+esc(status.toUpperCase())+'</span><p class="muted">'+Number(t.duration_minutes||0)+' minutes · Created '+(t.created_at?new Date(t.created_at).toLocaleDateString():'—')+'</p><div class="testactions"><button data-action="toggle">'+(status==='published'?'Move to Draft':status==='archived'?'Restore as Draft':'Publish test')+'</button><button class="secondary" data-action="questions">'+(canEdit?'Edit questions':'View questions')+'</button><button class="secondary" data-action="duplicate">Duplicate</button><button class="secondary" data-action="archive" '+(status==='archived'?'disabled':'')+'>Archive</button></div><div class="muted" data-detail></div>';
+  el.querySelector('[data-action=toggle]').onclick=async()=>{
+   const next=status==='published'?'draft':'published';
+   if(!confirm((next==='published'?'Publish':status==='archived'?'Restore as draft':'Move to draft')+' "'+t.title+'"?'))return;
+   const {error}=await sb.from('academy_tests').update({status:next}).eq('id',t.id);
+   if(error){alert('Update failed: '+error.message);return}
+   await loadTests();await loadDashboard();
+  };
+  el.querySelector('[data-action=duplicate]').onclick=()=>duplicateTest(t);
+  el.querySelector('[data-action=archive]').onclick=async()=>{
+   if(status==='archived'||!confirm('Archive "'+t.title+'"? Student attempts and reports will be retained.'))return;
+   const {error}=await sb.from('academy_tests').update({status:'archived'}).eq('id',t.id);
+   if(error){alert('Archive failed: '+error.message);return}
+   await loadTests();await loadDashboard();
+  };
+  el.querySelector('[data-action=questions]').onclick=async()=>{
+   const d=el.querySelector('[data-detail]');
+   if(d.dataset.open==='yes'){d.innerHTML='';d.dataset.open='no';el.querySelector('[data-action=questions]').textContent=canEdit?'Edit questions':'View questions';return}
+   d.dataset.open='yes';d.innerHTML='<div class="question-viewer">Loading questions in order…</div>';el.querySelector('[data-action=questions]').textContent='Hide questions';
+   const {data:q,error:e}=await sb.from('test_questions').select('id,question_number,prompt,options,image_url').eq('test_id',t.id).order('question_number',{ascending:true});
+   if(e){d.innerHTML='<div class="question-viewer">Could not load questions: '+esc(e.message)+'</div>';return}
+   if(!q?.length){d.innerHTML='<div class="question-viewer">No questions found for this test.</div>';return}
+   renderQuestionViewer(d,q,t.id,canEdit,async()=>{await loadTests()});
+  };
+  box.appendChild(el);
+ });
+}
+
+async function duplicateTest(source){
+ if(!confirm('Create a draft copy of "'+source.title+'" including its questions and answer key?'))return;
+ try{
+  const {data:questions,error:qError}=await sb.from('test_questions').select('id,question_number,prompt,options,marks,image_url').eq('test_id',source.id).order('question_number',{ascending:true});
+  if(qError)throw qError;
+  const oldIds=(questions||[]).map(q=>q.id);
+  let answerKeys=[];
+  if(oldIds.length){
+   const {data,error}=await sb.from('test_answer_keys').select('question_id,correct_option,explanation').in('question_id',oldIds);
+   if(error)throw error;answerKeys=data||[];
+  }
+  const {data:userData,error:userError}=await sb.auth.getUser();
+  if(userError||!userData.user)throw userError||new Error('Teacher session expired');
+  const {data:copy,error:copyError}=await sb.from('academy_tests').insert({
+   created_by:userData.user.id,
+   title:(source.title+' (Copy)').slice(0,180),
+   description:source.description||'Copied test draft',
+   duration_minutes:source.duration_minutes||30,
+   marks_per_question:source.marks_per_question||1,
+   negative_marks:source.negative_marks??0.333,
+   status:'draft'
+  }).select('id').single();
+  if(copyError)throw copyError;
+  try{
+   let newQuestions=[];
+   if(questions?.length){
+    const {data,error}=await sb.from('test_questions').insert(questions.map(q=>({
+     test_id:copy.id,question_number:q.question_number,prompt:q.prompt,
+     options:q.options,marks:q.marks,image_url:q.image_url||null
+    }))).select('id,question_number');
+    if(error)throw error;newQuestions=data||[];
+    const newIdByNumber=new Map(newQuestions.map(q=>[Number(q.question_number),q.id]));
+    const oldQuestionById=new Map(questions.map(q=>[q.id,q]));
+    const questionNumberByOldId=new Map(questions.map(q=>[q.id,Number(q.question_number)]));
+    const newKeys=answerKeys.map(k=>({
+     question_id:newIdByNumber.get(questionNumberByOldId.get(k.question_id)),
+     correct_option:k.correct_option,explanation:k.explanation||''
+    })).filter(k=>k.question_id);
+    if(newKeys.length){const {error:keyError}=await sb.from('test_answer_keys').insert(newKeys);if(keyError)throw keyError}
+   }
+  }catch(e){
+   await sb.from('academy_tests').delete().eq('id',copy.id);
+   throw e;
+  }
+  alert('Draft copy created with '+(questions?.length||0)+' questions. Review it before publishing.');
+  await loadTests();await loadDashboard();
+ }catch(e){alert('Could not duplicate test: '+(e.message||e))}
+}
+let latestReportRows=[];
+async function loadResults(){
+ const box=$('resultsList');box.innerHTML='<div class="empty">Loading…</div>';
+ const [{data:a,error:ae},{data:t,error:te},{data:s,error:se}]=await Promise.all([
+  sb.from('test_attempts').select('id,test_id,student_id,score,correct_count,wrong_count,unanswered_count,submitted_at').not('submitted_at','is',null).order('submitted_at',{ascending:false}).limit(2000),
+  sb.from('academy_tests').select('id,title'),
+  sb.from('Students').select('user_id,full_name,email,mobile')
+ ]);
+ if(ae||te||se){box.innerHTML='<div class="empty">Could not load reports: '+esc((ae||te||se).message)+'</div>';return}
+ if(!a?.length){box.innerHTML='<div class="empty">No submitted student attempts yet.</div>';$('resultStats').classList.add('hidden');$('exportResultsBtn').disabled=true;latestReportRows=[];return}
+ const tm=Object.fromEntries(t.map(x=>[x.id,x.title])),sm=Object.fromEntries(s.map(x=>[x.user_id,x]));
+ latestReportRows=a.map(x=>({attempt:x,student:sm[x.student_id]||{},testTitle:tm[x.test_id]||'Test'}));
+ const avg=a.reduce((sum,x)=>sum+Number(x.score||0),0)/a.length;
+ const correct=a.reduce((sum,x)=>sum+Number(x.correct_count||0),0);
+ const wrong=a.reduce((sum,x)=>sum+Number(x.wrong_count||0),0);
+ const accuracy=correct+wrong?correct*100/(correct+wrong):0;
+ $('resultStats').textContent=a.length+' submissions · Average score '+avg.toFixed(2)+' · Overall accuracy '+accuracy.toFixed(1)+'%';
+ $('resultStats').classList.remove('hidden');$('exportResultsBtn').disabled=false;
+ box.innerHTML='';
+ latestReportRows.forEach(({attempt:x,student:st,testTitle})=>{
+  const el=document.createElement('div');el.className='resultrow';
+  el.innerHTML='<b>'+esc(st.full_name||st.email||'Student')+'</b><div class="muted">'+esc(testTitle)+' · '+(x.submitted_at?new Date(x.submitted_at).toLocaleString():'')+'</div><p><b>Score: '+Number(x.score||0).toFixed(2)+'</b> &nbsp; Correct: '+Number(x.correct_count||0)+' · Wrong: '+Number(x.wrong_count||0)+' · Unanswered: '+Number(x.unanswered_count||0)+'</p>';
+  box.appendChild(el);
+ });
+}
+function exportResultsCsv(){
+ if(!latestReportRows.length)return;
+ const rows=[['Student name','Email','Mobile','Test','Score','Correct','Wrong','Unanswered','Submitted at']];
+ latestReportRows.forEach(({attempt:a,student:s,testTitle})=>rows.push([
+  s.full_name||'',s.email||'',s.mobile||'',testTitle,a.score??0,
+  a.correct_count??0,a.wrong_count??0,a.unanswered_count??0,a.submitted_at||''
+ ]));
+ const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob);const link=document.createElement('a');
+ link.href=url;link.download='trishakti-student-results-'+new Date().toISOString().slice(0,10)+'.csv';
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+}
+$('exportResultsBtn').onclick=exportResultsCsv;
 let loginBusy=false;
 $('loginBtn').onclick=async()=>{if(loginBusy)return;const btn=$('loginBtn');loginBusy=true;btn.disabled=true;btn.textContent='Signing in…';$('loginMsg').classList.add('hidden');try{const email=$('email').value.trim(),password=$('password').value;if(!email||!password)throw new Error('Email और password दोनों भरें।');const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;const role=data.user?.app_metadata?.role||data.user?.app_metadata?.app_role;if(role!=='teacher'){await sb.auth.signOut();throw new Error('इस account में Teacher role नहीं है। Supabase में app_metadata.role = teacher होना चाहिए।')}sessionChanged(data.session);await loadDashboard()}catch(e){message('loginMsg',e.message||'Login failed. Please try again.')}finally{loginBusy=false;btn.disabled=false;btn.textContent='Sign in'}};
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});$('email').addEventListener('keydown',e=>{if(e.key==='Enter')$('password').focus()});
