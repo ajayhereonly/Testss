@@ -274,14 +274,7 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
       final next = test['status'] == 'published' ? 'draft' : 'published';
       await supabase.from('academy_tests').update({'status': next}).eq('id', test['id']);
       if (next == 'published') {
-        try {
-          final push = await supabase.functions.invoke('send-android-push',
-            body: {'test_id': test['id']});
-          final sent = push.data is Map ? (push.data['sent_count'] ?? 0) : 0;
-          message('Test published. Android notifications sent to $sent devices.');
-        } catch (pushError) {
-          message('Test published. Android push service needs setup: $pushError', error: true);
-        }
+        message('Test published. Android push delivery requires the Firebase server key to be configured.');
       } else {
         message('Test moved to draft.');
       }
