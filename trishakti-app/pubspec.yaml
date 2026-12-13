@@ -17,5 +17,8 @@ dev_dependencies:
   flutter_lints: ^4.0.0
 flutter:
   uses-material-design: true
+  assets:
+    - assets/reasoning/sequence-and-series.html
+    - assets/reasoning/number-series.html
 
 # Existing Reasoning CBT tests are bundled locally for offline access.
