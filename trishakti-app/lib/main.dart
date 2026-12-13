@@ -449,6 +449,7 @@ class _QuestionManagerPageState extends State<QuestionManagerPage> {
 
   Future<void> addQuestion() async {
     final prompt = TextEditingController();
+    final imageUrl = TextEditingController();
     final options = List.generate(4, (_) => TextEditingController());
     final explanation = TextEditingController();
     int correct = 0;
@@ -459,6 +460,8 @@ class _QuestionManagerPageState extends State<QuestionManagerPage> {
           mainAxisSize: MainAxisSize.min, children: [
             TextField(controller: prompt, maxLines: 3,
               decoration: const InputDecoration(labelText: 'Question')),
+            TextField(controller: imageUrl,
+              decoration: const InputDecoration(labelText: 'Optional question image URL (PNG/JPG)')),
             for (var i = 0; i < 4; i++) TextField(controller: options[i],
               decoration: InputDecoration(labelText: 'Option ' + String.fromCharCode(65 + i))),
             const SizedBox(height: 8),
@@ -485,6 +488,7 @@ class _QuestionManagerPageState extends State<QuestionManagerPage> {
       final row = await supabase.from('test_questions').insert({
         'test_id': widget.test['id'], 'question_number': number,
         'prompt': prompt.text.trim(), 'options': values, 'marks': 1,
+        'image_url': imageUrl.text.trim().isEmpty ? null : imageUrl.text.trim(),
       }).select('id').single();
       await supabase.from('test_answer_keys').insert({
         'question_id': row['id'], 'correct_option': correct,
@@ -1240,6 +1244,16 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                       height: 1.45, fontWeight: FontWeight.w700)),
                 ]),
               ),
+              if ((q?['image_url'] ?? '').toString().trim().isNotEmpty) ...[
+                const SizedBox(height: 14),
+                ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.network(
+                  q!['image_url'].toString(), fit: BoxFit.contain,
+                  loadingBuilder: (context, child, progress) => progress == null ? child
+                    : const SizedBox(height: 150, child: Center(child: CircularProgressIndicator())),
+                  errorBuilder: (context, error, stack) => const Padding(
+                    padding: EdgeInsets.all(12), child: Text('Question image could not be loaded.')),
+                )),
+              ],
               const SizedBox(height: 20),
               const Padding(padding: EdgeInsets.only(left: 3, bottom: 11),
                 child: Text('SELECT ONE ANSWER', style: TextStyle(fontSize: 11,
