@@ -196,46 +196,235 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 
-class TeacherDashboardPage extends StatelessWidget {
+class TeacherDashboardPage extends StatefulWidget {
   const TeacherDashboardPage({super.key});
+  @override
+  State<TeacherDashboardPage> createState() => _TeacherDashboardPageState();
+}
+
+class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
+  bool loading = true;
+  List<Map<String, dynamic>> tests = [];
 
   @override
-  Widget build(BuildContext context) {
-    final email = supabase.auth.currentUser?.email ?? '';
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('TEACHER PANEL'),
-        actions: [
-          IconButton(
-            tooltip: 'Sign out',
-            onPressed: () async => supabase.auth.signOut(),
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(22),
-        children: [
-          const Text('Trishakti Defence Academy',
-            style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          Text('Signed in as $email', style: const TextStyle(color: Colors.black54)),
-          const SizedBox(height: 24),
-          const Card(
-            child: Padding(
-              padding: EdgeInsets.all(18),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Teacher access enabled',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-                SizedBox(height: 8),
-                Text('Teacher authentication is active. Test creation, publishing, student reports and scheduling still need their database tables and teacher APIs to be connected.'),
-              ]),
-            ),
-          ),
-        ],
-      ),
-    );
+  void initState() { super.initState(); load(); }
+
+  void message(String value, {bool error = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(value), backgroundColor: error ? Colors.red.shade700 : Colors.black));
   }
+
+  Future<void> load() async {
+    setState(() => loading = true);
+    try {
+      final rows = await supabase.from('academy_tests').select().order('created_at', ascending: false);
+      tests = List<Map<String, dynamic>>.from(rows);
+    } catch (e) { message('Could not load tests: ' + e.toString(), error: true); }
+    if (mounted) setState(() => loading = false);
+  }
+
+  Future<void> createTest() async {
+    final title = TextEditingController();
+    final description = TextEditingController(text: 'Air Force reasoning practice test');
+    final duration = TextEditingController(text: '30');
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      title: const Text('Create Test'),
+      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextField(controller: title, decoration: const InputDecoration(labelText: 'Test title')),
+        TextField(controller: description, decoration: const InputDecoration(labelText: 'Description')),
+        TextField(controller: duration, keyboardType: TextInputType.number,
+          decoration: const InputDecoration(labelText: 'Duration in minutes')),
+      ])),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Create')),
+      ],
+    ));
+    if (ok != true || title.text.trim().isEmpty) return;
+    try {
+      await supabase.from('academy_tests').insert({
+        'created_by': supabase.auth.currentUser!.id,
+        'title': title.text.trim(), 'description': description.text.trim(),
+        'duration_minutes': (int.tryParse(duration.text) ?? 30).clamp(1, 300),
+        'marks_per_question': 1, 'negative_marks': 0.333, 'status': 'draft',
+      });
+      message('Test created.');
+      await load();
+    } catch (e) { message('Create failed: ' + e.toString(), error: true); }
+  }
+
+  Future<void> changePublishState(Map<String, dynamic> test) async {
+    try {
+      final questions = await supabase.from('test_questions').select('id').eq('test_id', test['id']);
+      if (questions.isEmpty) { message('Add at least one question before publishing.', error: true); return; }
+      final next = test['status'] == 'published' ? 'draft' : 'published';
+      await supabase.from('academy_tests').update({'status': next}).eq('id', test['id']);
+      message(next == 'published' ? 'Test published for students.' : 'Test moved to draft.');
+      await load();
+    } catch (e) { message('Status update failed: ' + e.toString(), error: true); }
+  }
+
+  Future<void> scheduleTest(Map<String, dynamic> test) async {
+    final date = await showDatePicker(context: context, firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(const Duration(days: 3650)), initialDate: DateTime.now());
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(context: context, initialTime: TimeOfDay.now());
+    if (time == null) return;
+    final scheduled = DateTime(date.year, date.month, date.day, time.hour, time.minute).toUtc();
+    try {
+      await supabase.from('academy_tests').update({'scheduled_at': scheduled.toIso8601String()}).eq('id', test['id']);
+      message('Test schedule saved.');
+      await load();
+    } catch (e) { message('Scheduling failed: ' + e.toString(), error: true); }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('TEACHER PANEL'), actions: [
+      IconButton(onPressed: load, icon: const Icon(Icons.refresh)),
+      IconButton(tooltip: 'Sign out', onPressed: () async => supabase.auth.signOut(), icon: const Icon(Icons.logout)),
+    ]),
+    floatingActionButton: FloatingActionButton.extended(
+      onPressed: createTest, icon: const Icon(Icons.add), label: const Text('Create Test')),
+    body: RefreshIndicator(onRefresh: load, child: ListView(padding: const EdgeInsets.all(18), children: [
+      const Text('Trishakti Defence Academy', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 6),
+      Text('Signed in as ' + (supabase.auth.currentUser?.email ?? ''),
+        style: const TextStyle(color: Colors.black54)),
+      const SizedBox(height: 20),
+      if (loading) const Center(child: Padding(padding: EdgeInsets.all(28), child: CircularProgressIndicator())),
+      if (!loading && tests.isEmpty) const Text('No tests yet. Create your first test.'),
+      for (final test in tests) Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        child: Padding(padding: const EdgeInsets.all(15), child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Expanded(child: Text(test['title'] ?? 'Untitled',
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+              Chip(label: Text((test['status'] ?? 'draft').toString().toUpperCase())),
+            ]),
+            Text((test['duration_minutes'] ?? 30).toString() + ' min · ' +
+              (test['marks_per_question'] ?? 1).toString() + ' mark/question · −' +
+              (test['negative_marks'] ?? 0.333).toString() + ' negative'),
+            if (test['scheduled_at'] != null)
+              Text('Scheduled: ' + DateTime.parse(test['scheduled_at']).toLocal().toString()),
+            const SizedBox(height: 10),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              OutlinedButton.icon(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(
+                  builder: (_) => QuestionManagerPage(test: test))).then((_) => load()),
+                icon: const Icon(Icons.quiz_outlined), label: const Text('Questions')),
+              OutlinedButton.icon(onPressed: () => scheduleTest(test),
+                icon: const Icon(Icons.schedule), label: const Text('Schedule')),
+              FilledButton(onPressed: () => changePublishState(test),
+                child: Text(test['status'] == 'published' ? 'Unpublish' : 'Publish')),
+            ]),
+          ],
+        )),
+      ),
+      const SizedBox(height: 80),
+    ])),
+  );
+}
+
+class QuestionManagerPage extends StatefulWidget {
+  const QuestionManagerPage({super.key, required this.test});
+  final Map<String, dynamic> test;
+  @override
+  State<QuestionManagerPage> createState() => _QuestionManagerPageState();
+}
+
+class _QuestionManagerPageState extends State<QuestionManagerPage> {
+  bool loading = true;
+  List<Map<String, dynamic>> questions = [];
+
+  @override
+  void initState() { super.initState(); load(); }
+
+  void message(String value, {bool error = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(value), backgroundColor: error ? Colors.red.shade700 : Colors.black));
+  }
+
+  Future<void> load() async {
+    setState(() => loading = true);
+    try {
+      final rows = await supabase.from('test_questions').select()
+        .eq('test_id', widget.test['id']).order('question_number');
+      questions = List<Map<String, dynamic>>.from(rows);
+    } catch (e) { message('Could not load questions: ' + e.toString(), error: true); }
+    if (mounted) setState(() => loading = false);
+  }
+
+  Future<void> addQuestion() async {
+    final prompt = TextEditingController();
+    final options = List.generate(4, (_) => TextEditingController());
+    final explanation = TextEditingController();
+    int correct = 0;
+    final ok = await showDialog<bool>(context: context, builder: (ctx) =>
+      StatefulBuilder(builder: (ctx, setDialog) => AlertDialog(
+        title: const Text('Add Question'),
+        content: SizedBox(width: 440, child: SingleChildScrollView(child: Column(
+          mainAxisSize: MainAxisSize.min, children: [
+            TextField(controller: prompt, maxLines: 3,
+              decoration: const InputDecoration(labelText: 'Question')),
+            for (var i = 0; i < 4; i++) TextField(controller: options[i],
+              decoration: InputDecoration(labelText: 'Option ' + String.fromCharCode(65 + i))),
+            const SizedBox(height: 8),
+            DropdownButton<int>(value: correct, isExpanded: true,
+              items: List.generate(4, (i) => DropdownMenuItem(value: i,
+                child: Text('Correct answer: Option ' + String.fromCharCode(65 + i)))),
+              onChanged: (v) => setDialog(() => correct = v ?? 0)),
+            TextField(controller: explanation, maxLines: 2,
+              decoration: const InputDecoration(labelText: 'Explanation / pattern')),
+          ],
+        ))),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
+        ],
+      )));
+    if (ok != true) return;
+    final values = options.map((c) => c.text.trim()).toList();
+    if (prompt.text.trim().isEmpty || values.any((v) => v.isEmpty) || values.toSet().length != 4) {
+      message('Enter a question and four different options.', error: true); return;
+    }
+    try {
+      final number = questions.length + 1;
+      final row = await supabase.from('test_questions').insert({
+        'test_id': widget.test['id'], 'question_number': number,
+        'prompt': prompt.text.trim(), 'options': values, 'marks': 1,
+      }).select('id').single();
+      await supabase.from('test_answer_keys').insert({
+        'question_id': row['id'], 'correct_option': correct,
+        'explanation': explanation.text.trim(),
+      });
+      message('Question saved.');
+      await load();
+    } catch (e) { message('Could not save question: ' + e.toString(), error: true); }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.test['title'] ?? 'Questions')),
+    floatingActionButton: FloatingActionButton.extended(
+      onPressed: addQuestion, icon: const Icon(Icons.add), label: const Text('Add Question')),
+    body: loading ? const Center(child: CircularProgressIndicator()) :
+      ListView(padding: const EdgeInsets.all(16), children: [
+        Text(questions.length.toString() + ' questions',
+          style: const TextStyle(fontWeight: FontWeight.w700)),
+        for (final q in questions) Card(child: Padding(padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Q' + q['question_number'].toString() + '. ' + q['prompt'],
+              style: const TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            for (var i = 0; i < (q['options'] as List).length; i++)
+              Text(String.fromCharCode(65 + i) + '. ' + (q['options'] as List)[i].toString()),
+          ]))),
+      ]),
+  );
 }
 
 class ReasoningTest {
