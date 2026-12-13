@@ -1,92 +1,208 @@
 import 'package:flutter/material.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
-void main() => runApp(const TrishaktiApp());
+void main() => runApp(const ReasoningApp());
 
-class TrishaktiApp extends StatelessWidget {
-  const TrishaktiApp({super.key});
+class ReasoningApp extends StatelessWidget {
+  const ReasoningApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    const purple = Color(0xFF5B3CC4);
     return MaterialApp(
+      title: 'Reasoning',
       debugShowCheckedModeBanner: false,
-      title: 'Trishakti Defence Academy',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: purple),
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF7F6FB),
-        cardTheme: CardThemeData(elevation: 0, color: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: Colors.white,
+        colorScheme: const ColorScheme.light(
+          primary: Colors.black,
+          onPrimary: Colors.white,
+          surface: Colors.white,
+          onSurface: Colors.black,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black,
+          elevation: 0,
+          centerTitle: false,
+        ),
       ),
-      home: const StudentHomePage(),
+      home: const ChapterLibraryPage(),
     );
   }
 }
 
-class StudentHomePage extends StatelessWidget {
-  const StudentHomePage({super.key});
+class ReasoningTest {
+  const ReasoningTest({
+    required this.title,
+    required this.subtitle,
+    required this.questions,
+    required this.duration,
+    required this.asset,
+  });
+  final String title;
+  final String subtitle;
+  final String questions;
+  final String duration;
+  final String asset;
+}
+
+const tests = <ReasoningTest>[
+  ReasoningTest(
+    title: 'Sequence and Series',
+    subtitle: 'Number, alphabet and alphanumeric series',
+    questions: '35 Questions',
+    duration: '35 Minutes',
+    asset: 'assets/reasoning/sequence-and-series.html',
+  ),
+  ReasoningTest(
+    title: 'Air Force Number Series',
+    subtitle: 'Number-series practice with explanations',
+    questions: '30 Questions',
+    duration: '30 Minutes',
+    asset: 'assets/reasoning/number-series.html',
+  ),
+];
+
+class ChapterLibraryPage extends StatelessWidget {
+  const ChapterLibraryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('TRISHAKTI', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.2)),
-          Text('DEFENCE ACADEMY', style: TextStyle(fontSize: 10, letterSpacing: 2)),
-        ]),
-        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.sync), tooltip: 'Sync tests')],
+        title: const Text('REASONING', style: TextStyle(
+          fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: 1.4,
+        )),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF392078), Color(0xFF7455D5)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('YOUR PREPARATION,\nONE PLACE.', style: TextStyle(color: Colors.white, fontSize: 23, height: 1.2, fontWeight: FontWeight.w900)),
-              SizedBox(height: 10),
-              Text('Chapter tests • Mock exams • Performance', style: TextStyle(color: Colors.white70)),
-            ]),
-          ),
+          const Text('Practice Tests', style: TextStyle(
+            fontSize: 25, fontWeight: FontWeight.w800,
+          )),
+          const SizedBox(height: 6),
+          const Text('Choose a chapter to start your test.',
+            style: TextStyle(color: Colors.black54, fontSize: 14)),
           const SizedBox(height: 22),
-          const Text('Test Library', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+          for (var i = 0; i < tests.length; i++) ...[
+            _TestTile(test: tests[i], index: i + 1),
+            const SizedBox(height: 12),
+          ],
+          const SizedBox(height: 14),
+          const Divider(color: Color(0xFFE5E5E5)),
           const SizedBox(height: 10),
-          const _EmptyLibraryCard(),
-          const SizedBox(height: 18),
-          const Text('How updates work', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 8),
-          const Text('New tests published by your teacher will appear here after sync. You will not need to reinstall this app for new chapters or tests.'),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: 0,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'My Tests'),
-          NavigationDestination(icon: Icon(Icons.bar_chart_outlined), label: 'Results'),
-          NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
+          const Text('New tests published by your teacher will appear here after app content is synced.',
+            style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.5)),
         ],
       ),
     );
   }
 }
 
-class _EmptyLibraryCard extends StatelessWidget {
-  const _EmptyLibraryCard();
+class _TestTile extends StatelessWidget {
+  const _TestTile({required this.test, required this.index});
+  final ReasoningTest test;
+  final int index;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
-      child: Column(children: [
-        Icon(Icons.library_books_outlined, size: 38, color: Theme.of(context).colorScheme.primary),
-        const SizedBox(height: 10),
-        const Text('No tests published yet', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-        const SizedBox(height: 5),
-        const Text('Your teacher’s published tests will appear here.', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
-      ]),
-    ),
-  );
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => TestWebPage(test: test),
+      )),
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        padding: const EdgeInsets.all(17),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: const Color(0xFFDADADA)),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 34,
+              child: Text(index.toString().padLeft(2, '0'),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(width: 10),
+            Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(test.title, style: const TextStyle(
+                  fontSize: 16, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Text(test.subtitle, style: const TextStyle(
+                  fontSize: 12, color: Colors.black54)),
+                const SizedBox(height: 8),
+                Text('${test.questions}  ·  ${test.duration}',
+                  style: const TextStyle(fontSize: 11, color: Colors.black87)),
+              ],
+            )),
+            const Icon(Icons.chevron_right, color: Colors.black),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class TestWebPage extends StatefulWidget {
+  const TestWebPage({super.key, required this.test});
+  final ReasoningTest test;
+
+  @override
+  State<TestWebPage> createState() => _TestWebPageState();
+}
+
+class _TestWebPageState extends State<TestWebPage> {
+  late final WebViewController controller;
+  bool loading = true;
+  String? loadError;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(NavigationDelegate(
+        onPageFinished: (_) {
+          if (mounted) setState(() => loading = false);
+        },
+        onWebResourceError: (error) {
+          if (error.isForMainFrame == true && mounted) {
+            setState(() {
+              loading = false;
+              loadError = error.description;
+            });
+          }
+        },
+      ))
+      ..loadFlutterAsset(widget.test.asset);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.test.title, style: const TextStyle(
+          fontSize: 16, fontWeight: FontWeight.w700)),
+      ),
+      body: Stack(
+        children: [
+          WebViewWidget(controller: controller),
+          if (loading) const Center(child: CircularProgressIndicator(
+            color: Colors.black, strokeWidth: 2)),
+          if (loadError != null)
+            Center(child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text('Test could not be loaded: $loadError',
+                textAlign: TextAlign.center),
+            )),
+        ],
+      ),
+    );
+  }
 }
