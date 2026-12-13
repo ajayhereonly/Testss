@@ -816,7 +816,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
     setState(() => loading = true);
     try {
       final rows = await supabase.from('test_attempts')
-        .select('id,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(title)')
+        .select('id,test_id,answers,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description)')
         .eq('student_id', supabase.auth.currentUser!.id)
         .order('started_at', ascending: false);
       attempts = List<Map<String, dynamic>>.from(rows);
@@ -847,16 +847,26 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
             ? 'Not submitted · Started: ${DateTime.parse(a['started_at']).toLocal()}'
             : 'Score: ${a['score']} · Correct: ${a['correct_count']} · Wrong: ${a['wrong_count']}\\nSubmitted: ${DateTime.parse(a['submitted_at']).toLocal()}'),
           isThreeLine: true,
-          trailing: a['submitted_at'] == null ? const Text('IN PROGRESS') :
-            const Icon(Icons.chevron_right),
+          trailing: a['submitted_at'] == null
+            ? const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF5146A8))
+            : const Icon(Icons.verified_rounded, color: Colors.green),
+          onTap: a['submitted_at'] == null && a['academy_tests'] is Map
+            ? () async {
+                final test = Map<String, dynamic>.from(a['academy_tests']);
+                await Navigator.push(context, MaterialPageRoute(
+                  builder: (_) => OnlineTestPage(test: test, existingAttempt: a)));
+                await load();
+              }
+            : null,
         )),
       ]),
   );
 }
 
 class OnlineTestPage extends StatefulWidget {
-  const OnlineTestPage({super.key, required this.test});
+  const OnlineTestPage({super.key, required this.test, this.existingAttempt});
   final Map<String, dynamic> test;
+  final Map<String, dynamic>? existingAttempt;
   @override
   State<OnlineTestPage> createState() => _OnlineTestPageState();
 }
@@ -878,11 +888,25 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
 
   Future<void> startTest() async {
     try {
-      secondsLeft = (int.tryParse(widget.test['duration_minutes'].toString()) ?? 30) * 60;
-      final attempt = await supabase.from('test_attempts').insert({
-        'test_id': widget.test['id'], 'student_id': supabase.auth.currentUser!.id,
-      }).select('id').single();
-      attemptId = attempt['id'].toString();
+      final durationSeconds =
+        (int.tryParse(widget.test['duration_minutes'].toString()) ?? 30) * 60;
+      if (widget.existingAttempt != null) {
+        final saved = widget.existingAttempt!;
+        attemptId = saved['id'].toString();
+        final rawAnswers = saved['answers'];
+        if (rawAnswers is Map) {
+          rawAnswers.forEach((key, value) => answers[key.toString()] = value.toString());
+        }
+        final startedAt = DateTime.parse(saved['started_at'].toString()).toLocal();
+        final elapsed = DateTime.now().difference(startedAt).inSeconds;
+        secondsLeft = elapsed >= durationSeconds ? 0 : durationSeconds - elapsed;
+      } else {
+        secondsLeft = durationSeconds;
+        final attempt = await supabase.from('test_attempts').insert({
+          'test_id': widget.test['id'], 'student_id': supabase.auth.currentUser!.id,
+        }).select('id').single();
+        attemptId = attempt['id'].toString();
+      }
       final rows = await supabase.from('test_questions').select()
         .eq('test_id', widget.test['id']).order('question_number', ascending: true);
       questions = List<Map<String, dynamic>>.from(rows);
@@ -890,11 +914,15 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
         (int.tryParse(a['question_number'].toString()) ?? 0)
           .compareTo(int.tryParse(b['question_number'].toString()) ?? 0));
       if (questions.isEmpty) throw Exception('No questions are available in this test.');
-      timer = Timer.periodic(const Duration(seconds: 1), (t) {
-        if (!mounted || result != null) { t.cancel(); return; }
-        if (secondsLeft <= 1) { t.cancel(); submitTest(); }
-        else { setState(() => secondsLeft--); }
-      });
+      if (secondsLeft <= 0) {
+        Future.microtask(submitTest);
+      } else {
+        timer = Timer.periodic(const Duration(seconds: 1), (t) {
+          if (!mounted || result != null) { t.cancel(); return; }
+          if (secondsLeft <= 1) { t.cancel(); submitTest(); }
+          else { setState(() => secondsLeft--); }
+        });
+      }
     } catch (e) { error = 'Could not start test: ' + e.toString(); }
     if (mounted) setState(() => loading = false);
   }
