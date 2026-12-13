@@ -1219,7 +1219,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                 onPressed: answers.containsKey(q?['id']?.toString())
                   ? () => clearAnswer(q!['id'].toString()) : null,
                 icon: const Icon(Icons.backspace_outlined),
-                label: const Text('Clear')),
+                label: const Text('Clear'))),
             ]),
           ),
           SafeArea(top: false, child: Container(
