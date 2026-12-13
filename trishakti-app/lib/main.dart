@@ -5,6 +5,7 @@ import 'push_notifications.dart';
 import 'notification_history_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 const supabaseUrl = 'https://fvocbaawmqmypctdvbla.supabase.co';
 const supabasePublishableKey = 'sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2';
@@ -1246,13 +1247,16 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
               ),
               if ((q?['image_url'] ?? '').toString().trim().isNotEmpty) ...[
                 const SizedBox(height: 14),
-                ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.network(
-                  q!['image_url'].toString(), fit: BoxFit.contain,
-                  loadingBuilder: (context, child, progress) => progress == null ? child
-                    : const SizedBox(height: 150, child: Center(child: CircularProgressIndicator())),
-                  errorBuilder: (context, error, stack) => const Padding(
-                    padding: EdgeInsets.all(12), child: Text('Question image could not be loaded.')),
-                )),
+                ClipRRect(borderRadius: BorderRadius.circular(16), child:
+                  q!['image_url'].toString().toLowerCase().contains('.svg')
+                    ? SvgPicture.network(q['image_url'].toString(), placeholderBuilder: (_) =>
+                        const SizedBox(height: 150, child: Center(child: CircularProgressIndicator())))
+                    : Image.network(q['image_url'].toString(), fit: BoxFit.contain,
+                        loadingBuilder: (context, child, progress) => progress == null ? child
+                          : const SizedBox(height: 150, child: Center(child: CircularProgressIndicator())),
+                        errorBuilder: (context, error, stack) => const Padding(
+                          padding: EdgeInsets.all(12), child: Text('Question image could not be loaded.')),
+                      )),
               ],
               const SizedBox(height: 20),
               const Padding(padding: EdgeInsets.only(left: 3, bottom: 11),
