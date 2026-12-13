@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -459,41 +460,158 @@ const tests = <ReasoningTest>[
   ),
 ];
 
-class ChapterLibraryPage extends StatelessWidget {
+class ChapterLibraryPage extends StatefulWidget {
   const ChapterLibraryPage({super.key});
+  @override
+  State<ChapterLibraryPage> createState() => _ChapterLibraryPageState();
+}
+
+class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
+  bool loading = true;
+  List<Map<String, dynamic>> onlineTests = [];
+  @override
+  void initState() { super.initState(); load(); }
+  Future<void> load() async {
+    try {
+      final rows = await supabase.from('academy_tests').select()
+        .eq('status', 'published').order('created_at', ascending: false);
+      onlineTests = List<Map<String, dynamic>>.from(rows);
+    } catch (_) {}
+    if (mounted) setState(() => loading = false);
+  }
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('REASONING', style: TextStyle(
+      fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
+      actions: [
+        IconButton(onPressed: load, icon: const Icon(Icons.refresh)),
+        IconButton(tooltip: 'Sign out', onPressed: () async => supabase.auth.signOut(),
+          icon: const Icon(Icons.logout)),
+      ]),
+    body: RefreshIndicator(onRefresh: load, child: ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28), children: [
+        const Text('Practice Tests', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 6),
+        const Text('Published tests from your teacher.', style: TextStyle(color: Colors.black54)),
+        const SizedBox(height: 18),
+        if (loading) const Center(child: CircularProgressIndicator()),
+        for (final test in onlineTests) Card(child: ListTile(
+          title: Text(test['title'] ?? 'Test', style: const TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: Text(test['duration_minutes'].toString() + ' Minutes · ' + (test['description'] ?? '')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.push(context, MaterialPageRoute(
+            builder: (_) => OnlineTestPage(test: test))),
+        )),
+        if (!loading && onlineTests.isEmpty) const Text('No online tests are published yet.'),
+        const SizedBox(height: 20),
+        const Divider(),
+        const Text('Offline practice tests', style: TextStyle(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 10),
+        for (var i = 0; i < tests.length; i++) ...[
+          _TestTile(test: tests[i], index: i + 1), const SizedBox(height: 12),
+        ],
+      ],
+    )),
+  );
+}
+
+class OnlineTestPage extends StatefulWidget {
+  const OnlineTestPage({super.key, required this.test});
+  final Map<String, dynamic> test;
+  @override
+  State<OnlineTestPage> createState() => _OnlineTestPageState();
+}
+
+class _OnlineTestPageState extends State<OnlineTestPage> {
+  bool loading = true, submitting = false;
+  List<Map<String, dynamic>> questions = [];
+  final Map<String, String> answers = {};
+  String? attemptId, error;
+  Map<String, dynamic>? result;
+  Timer? timer;
+  int secondsLeft = 1800;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('REASONING', style: TextStyle(
-          fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: 1.4,
-        )),
-        actions: [IconButton(tooltip: 'Sign out', onPressed: () async { await supabase.auth.signOut(); }, icon: const Icon(Icons.logout))],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-        children: [
-          const Text('Practice Tests', style: TextStyle(
-            fontSize: 25, fontWeight: FontWeight.w800,
-          )),
-          const SizedBox(height: 6),
-          const Text('Choose a chapter to start your test.',
-            style: TextStyle(color: Colors.black54, fontSize: 14)),
-          const SizedBox(height: 22),
-          for (var i = 0; i < tests.length; i++) ...[
-            _TestTile(test: tests[i], index: i + 1),
-            const SizedBox(height: 12),
-          ],
-          const SizedBox(height: 14),
-          const Divider(color: Color(0xFFE5E5E5)),
-          const SizedBox(height: 10),
-          const Text('New tests published by your teacher will appear here after app content is synced.',
-            style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.5)),
-        ],
-      ),
-    );
+  void initState() { super.initState(); startTest(); }
+  @override
+  void dispose() { timer?.cancel(); super.dispose(); }
+
+  Future<void> startTest() async {
+    try {
+      secondsLeft = (int.tryParse(widget.test['duration_minutes'].toString()) ?? 30) * 60;
+      final attempt = await supabase.from('test_attempts').insert({
+        'test_id': widget.test['id'], 'student_id': supabase.auth.currentUser!.id,
+      }).select('id').single();
+      attemptId = attempt['id'].toString();
+      final rows = await supabase.from('test_questions').select()
+        .eq('test_id', widget.test['id']).order('question_number');
+      questions = List<Map<String, dynamic>>.from(rows);
+      if (questions.isEmpty) throw Exception('No questions are available in this test.');
+      timer = Timer.periodic(const Duration(seconds: 1), (t) {
+        if (!mounted || result != null) { t.cancel(); return; }
+        if (secondsLeft <= 1) { t.cancel(); submitTest(); }
+        else { setState(() => secondsLeft--); }
+      });
+    } catch (e) { error = 'Could not start test: ' + e.toString(); }
+    if (mounted) setState(() => loading = false);
   }
+
+  Future<void> submitTest() async {
+    if (submitting || result != null || attemptId == null) return;
+    setState(() => submitting = true);
+    timer?.cancel();
+    try {
+      final response = await supabase.rpc('submit_test_attempt', params: {
+        'p_attempt_id': attemptId, 'p_answers': answers,
+      });
+      result = Map<String, dynamic>.from(response as Map);
+    } catch (e) { error = 'Submission failed: ' + e.toString(); }
+    if (mounted) setState(() => submitting = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.test['title'] ?? 'Test')),
+    body: loading ? const Center(child: CircularProgressIndicator()) :
+      error != null ? Center(child: Padding(padding: const EdgeInsets.all(24),
+        child: Text(error!, textAlign: TextAlign.center))) :
+      result != null ? Center(child: Card(margin: const EdgeInsets.all(24),
+        child: Padding(padding: const EdgeInsets.all(24), child: Column(
+          mainAxisSize: MainAxisSize.min, children: [
+            const Text('Test Submitted', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 16),
+            Text('Score: ' + result!['score'].toString(), style: const TextStyle(fontSize: 20)),
+            Text('Correct: ' + result!['correct'].toString() + '  Wrong: ' +
+              result!['wrong'].toString() + '  Unanswered: ' + result!['unanswered'].toString()),
+            const SizedBox(height: 18),
+            FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
+          ],
+        )))) :
+      Column(children: [
+        Container(width: double.infinity, color: Colors.black, padding: const EdgeInsets.all(12),
+          child: Text('Time left: ' + (secondsLeft ~/ 60).toString().padLeft(2, '0') + ':' +
+            (secondsLeft % 60).toString().padLeft(2, '0'), textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700))),
+        Expanded(child: ListView(padding: const EdgeInsets.all(14), children: [
+          for (final q in questions) Card(child: Padding(padding: const EdgeInsets.all(14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Q' + q['question_number'].toString() + '. ' + q['prompt'],
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              const SizedBox(height: 8),
+              for (var i = 0; i < (q['options'] as List).length; i++)
+                RadioListTile<String>(contentPadding: EdgeInsets.zero, dense: true,
+                  value: i.toString(), groupValue: answers[q['id'].toString()],
+                  title: Text(String.fromCharCode(65 + i) + '. ' + (q['options'] as List)[i].toString()),
+                  onChanged: submitting ? null : (v) => setState(() => answers[q['id'].toString()] = v!)),
+            ]))),
+        ])),
+        SafeArea(child: Padding(padding: const EdgeInsets.all(12),
+          child: SizedBox(width: double.infinity, height: 48,
+            child: FilledButton(onPressed: submitting ? null : submitTest,
+              child: submitting ? const CircularProgressIndicator(color: Colors.white) :
+                const Text('SUBMIT TEST'))))),
+      ]),
+  );
 }
 
 class _TestTile extends StatelessWidget {
