@@ -6,13 +6,22 @@ Supabase project: `fvocbaawmqmypctdvbla`
 
 ## Completion metrics
 
-- **24 / 49 features confirmed implemented** (49%).
-- **2 / 49 partially implemented** (Android push delivery and learning-progress analytics).
-- **23 / 49 features remain**.
+- **29 / 62 features confirmed implemented** (47%).
+- **2 / 62 partially implemented** (Android push delivery and learning-progress analytics).
+- **31 / 62 features remain**.
+- Completion percentage counts only fully implemented items; partial features are not counted as complete.
 - Core CBT improvements implemented in this audit: dashboard resume, persistent review flags, and submitted-answer review with explanations.
 - These counts are feature-level checklist metrics, not a claim that the app is production/Play Store ready.
 
 Status: `[x]` implemented, `[~]` partial/unverified, `[ ]` not yet implemented.
+
+## Priority legend
+
+- **P0 — Launch safety/core reliability:** password recovery, teacher account controls, question editing, signed release, automated test coverage, crash reporting, backup/restore, privacy controls and operational monitoring.
+- **P1 — Core academy capability:** test discovery, practice modes, teacher question-bank tools, courses/batches, study material, doubt support, live timetable, student/teacher performance analytics, exports and notification targeting.
+- **P2 — Expansion features:** favourites, video progress, assignments, attendance, fee records, leaderboard and parent summaries.
+
+Suggested sequence: finish P0 first, then P1, then P2. Do not treat the feature percentage as production-readiness certification.
 
 ## 1. Accounts and access
 
