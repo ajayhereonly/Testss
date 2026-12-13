@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-void main() => runApp(const ReasoningApp());
+const supabaseUrl = 'https://fvocbaawmqmypctdvbla.supabase.co';
+const supabasePublishableKey = 'sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2';
+final supabase = Supabase.instance.client;
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(url: supabaseUrl, publishableKey: supabasePublishableKey);
+  runApp(const ReasoningApp());
+}
 
 class ReasoningApp extends StatelessWidget {
   const ReasoningApp({super.key});
@@ -28,9 +37,136 @@ class ReasoningApp extends StatelessWidget {
           centerTitle: false,
         ),
       ),
-      home: const ChapterLibraryPage(),
+      home: const AuthGate(),
     );
   }
+}
+
+
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+  @override
+  Widget build(BuildContext context) => StreamBuilder<AuthState>(
+    stream: supabase.auth.onAuthStateChange,
+    builder: (context, snapshot) {
+      final session = snapshot.data?.session ?? supabase.auth.currentSession;
+      return session == null ? const LoginPage() : const ChapterLibraryPage();
+    },
+  );
+}
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final name = TextEditingController();
+  final mobile = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  bool register = false, busy = false, obscure = true;
+
+  @override
+  void dispose() {
+    name.dispose(); mobile.dispose(); email.dispose(); password.dispose();
+    super.dispose();
+  }
+
+  void message(String text, {bool error = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(text), backgroundColor: error ? Colors.red.shade700 : Colors.black,
+    ));
+  }
+
+  Future<void> saveProfile(String userId, String fullName, String mail, String phone) async {
+    final row = await supabase.from('Students').select('id')
+      .eq('user_id', userId).maybeSingle();
+    if (row == null) {
+      await supabase.from('Students').insert({
+        'user_id': userId, 'Full_name': fullName, 'Email': mail, 'Mobile': phone,
+      });
+    }
+  }
+
+  Future<void> submit() async {
+    final mail = email.text.trim();
+    if (mail.isEmpty || password.text.length < 6 ||
+        (register && (name.text.trim().isEmpty || mobile.text.trim().isEmpty))) {
+      message('Fill all required fields. Password must contain at least 6 characters.', error: true);
+      return;
+    }
+    setState(() => busy = true);
+    try {
+      if (register) {
+        final response = await supabase.auth.signUp(
+          email: mail, password: password.text,
+          data: {'full_name': name.text.trim(), 'mobile': mobile.text.trim()},
+        );
+        if (response.session != null && response.user != null) {
+          await saveProfile(response.user!.id, name.text.trim(), mail, mobile.text.trim());
+          message('Account created.');
+        } else {
+          message('Account created. Verify your email, then sign in.');
+        }
+      } else {
+        final response = await supabase.auth.signInWithPassword(email: mail, password: password.text);
+        final user = response.user;
+        if (user != null) {
+          final metadata = user.userMetadata ?? {};
+          await saveProfile(user.id, (metadata['full_name'] ?? '').toString(),
+            mail, (metadata['mobile'] ?? '').toString());
+        }
+      }
+    } on AuthException catch (e) {
+      message(e.message, error: true);
+    } on PostgrestException catch (e) {
+      message('Student profile error: ${e.message}', error: true);
+    } catch (e) {
+      message('Request failed: $e', error: true);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('TRISHAKTI DEFENCE ACADEMY')),
+    body: Center(child: SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Text('Student Account', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          Text(register ? 'Create your student account' : 'Sign in to access Reasoning tests',
+            style: const TextStyle(color: Colors.black54)),
+          const SizedBox(height: 24),
+          if (register) ...[
+            TextField(controller: name, decoration: const InputDecoration(labelText: 'Full name', border: OutlineInputBorder())),
+            const SizedBox(height: 14),
+            TextField(controller: mobile, keyboardType: TextInputType.phone,
+              decoration: const InputDecoration(labelText: 'Mobile number', border: OutlineInputBorder())),
+            const SizedBox(height: 14),
+          ],
+          TextField(controller: email, keyboardType: TextInputType.emailAddress,
+            decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder())),
+          const SizedBox(height: 14),
+          TextField(controller: password, obscureText: obscure,
+            decoration: InputDecoration(labelText: 'Password', border: const OutlineInputBorder(),
+              suffixIcon: IconButton(icon: Icon(obscure ? Icons.visibility : Icons.visibility_off),
+                onPressed: () => setState(() => obscure = !obscure)))),
+          const SizedBox(height: 20),
+          SizedBox(height: 50, child: FilledButton(onPressed: busy ? null : submit,
+            child: busy ? const CircularProgressIndicator(color: Colors.white)
+              : Text(register ? 'CREATE ACCOUNT' : 'SIGN IN'))),
+          TextButton(onPressed: busy ? null : () => setState(() => register = !register),
+            child: Text(register ? 'Already registered? Sign in' : 'New student? Create account')),
+        ]),
+      ),
+    )),
+  );
 }
 
 class ReasoningTest {
@@ -75,6 +211,7 @@ class ChapterLibraryPage extends StatelessWidget {
         title: const Text('REASONING', style: TextStyle(
           fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: 1.4,
         )),
+        actions: [IconButton(tooltip: 'Sign out', onPressed: () async { await supabase.auth.signOut(); }, icon: const Icon(Icons.logout))],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
