@@ -4,9 +4,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'push_notifications.dart';
 import 'notification_history_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'academy_hub_page.dart';
+import 'teacher_academy_page.dart';
 
 const supabaseUrl = 'https://fvocbaawmqmypctdvbla.supabase.co';
 const supabasePublishableKey = 'sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2';
@@ -59,6 +59,9 @@ class AuthGate extends StatelessWidget {
   Widget build(BuildContext context) => StreamBuilder<AuthState>(
     stream: supabase.auth.onAuthStateChange,
     builder: (context, snapshot) {
+      if (snapshot.data?.event == AuthChangeEvent.passwordRecovery) {
+        return const ResetPasswordPage();
+      }
       final session = snapshot.data?.session ?? supabase.auth.currentSession;
       if (session == null) return const LoginPage();
       final role = supabase.auth.currentUser?.appMetadata['role'] ??
@@ -67,6 +70,101 @@ class AuthGate extends StatelessWidget {
           ? const TeacherDashboardPage()
           : const ChapterLibraryPage();
     },
+  );
+}
+
+
+class ResetPasswordPage extends StatefulWidget {
+  const ResetPasswordPage({super.key});
+  @override
+  State<ResetPasswordPage> createState() => _ResetPasswordPageState();
+}
+
+class _ResetPasswordPageState extends State<ResetPasswordPage> {
+  final password = TextEditingController();
+  final confirm = TextEditingController();
+  bool busy = false, obscure = true;
+
+  @override
+  void dispose() {
+    password.dispose();
+    confirm.dispose();
+    super.dispose();
+  }
+
+  Future<void> savePassword() async {
+    if (password.text.length < 8 || password.text != confirm.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Use at least 8 characters and make both passwords match.')),
+      );
+      return;
+    }
+    setState(() => busy = true);
+    try {
+      await supabase.auth.updateUser(UserAttributes(password: password.text));
+      await supabase.auth.signOut();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Password updated. Sign in with your new password.')),
+        );
+      }
+    } on AuthException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message), backgroundColor: Colors.red.shade700),
+      );
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Password update failed: $e'), backgroundColor: Colors.red.shade700),
+      );
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Reset password')),
+    body: Center(child: SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Text('Create a new password',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          const Text('Use at least 8 characters.'),
+          const SizedBox(height: 22),
+          TextField(
+            controller: password,
+            obscureText: obscure,
+            decoration: InputDecoration(
+              labelText: 'New password',
+              border: const OutlineInputBorder(),
+              suffixIcon: IconButton(
+                onPressed: () => setState(() => obscure = !obscure),
+                icon: Icon(obscure ? Icons.visibility : Icons.visibility_off),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: confirm,
+            obscureText: obscure,
+            decoration: const InputDecoration(
+              labelText: 'Confirm new password',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: busy ? null : savePassword,
+            child: busy
+              ? const CircularProgressIndicator(color: Colors.white)
+              : const Text('UPDATE PASSWORD'),
+          ),
+        ]),
+      ),
+    )),
   );
 }
 
@@ -94,6 +192,28 @@ class _LoginPageState extends State<LoginPage> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(text), backgroundColor: error ? Colors.red.shade700 : Colors.black,
     ));
+  }
+
+  Future<void> sendPasswordReset() async {
+    final mail = email.text.trim();
+    if (mail.isEmpty) {
+      message('Enter your email address first.', error: true);
+      return;
+    }
+    setState(() => busy = true);
+    try {
+      await supabase.auth.resetPasswordForEmail(
+        mail,
+        redirectTo: 'com.trishakti.defenceacademy://login-callback',
+      );
+      message('Password reset email sent. Open its link on this device.');
+    } on AuthException catch (e) {
+      message(e.message, error: true);
+    } catch (e) {
+      message('Could not send reset email: $e', error: true);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   Future<void> saveProfile(String userId, String fullName, String mail, String phone) async {
@@ -193,6 +313,11 @@ class _LoginPageState extends State<LoginPage> {
           SizedBox(height: 50, child: FilledButton(onPressed: busy ? null : submit,
             child: busy ? const CircularProgressIndicator(color: Colors.white)
               : Text(register ? 'CREATE ACCOUNT' : 'SIGN IN'))),
+          if (!register && !teacherMode)
+            TextButton(
+              onPressed: busy ? null : sendPasswordReset,
+              child: const Text('Forgot password?'),
+            ),
           if (!teacherMode)
             TextButton(onPressed: busy ? null : () => setState(() => register = !register),
               child: Text(register ? 'Already registered? Sign in' : 'New student? Create account')),
@@ -243,6 +368,9 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
     final title = TextEditingController();
     final description = TextEditingController(text: 'Air Force reasoning practice test');
     final duration = TextEditingController(text: '30');
+    final subjectId = TextEditingController();
+    final chapterId = TextEditingController();
+    final difficulty = TextEditingController(text: 'medium');
     final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
       title: const Text('Create Test'),
       content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -250,6 +378,12 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
         TextField(controller: description, decoration: const InputDecoration(labelText: 'Description')),
         TextField(controller: duration, keyboardType: TextInputType.number,
           decoration: const InputDecoration(labelText: 'Duration in minutes')),
+        TextField(controller: subjectId,
+          decoration: const InputDecoration(labelText: 'Optional subject UUID (from Academy Manager)')),
+        TextField(controller: chapterId,
+          decoration: const InputDecoration(labelText: 'Optional chapter UUID (from Academy Manager)')),
+        TextField(controller: difficulty,
+          decoration: const InputDecoration(labelText: 'Difficulty: easy / medium / hard')),
       ])),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
@@ -257,11 +391,20 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
       ],
     ));
     if (ok != true || title.text.trim().isEmpty) return;
+    final level = difficulty.text.trim().toLowerCase();
+    if (!['easy', 'medium', 'hard'].contains(level)) {
+      message('Difficulty must be easy, medium or hard.', error: true);
+      return;
+    }
     try {
       await supabase.from('academy_tests').insert({
         'created_by': supabase.auth.currentUser!.id,
         'title': title.text.trim(), 'description': description.text.trim(),
         'duration_minutes': (int.tryParse(duration.text) ?? 30).clamp(1, 300),
+        'subject_id': subjectId.text.trim().isEmpty ? null : subjectId.text.trim(),
+        'chapter_id': chapterId.text.trim().isEmpty ? null : chapterId.text.trim(),
+        'difficulty': level,
+        'test_type': 'practice',
         'marks_per_question': 1, 'negative_marks': 0.333, 'status': 'draft',
       });
       message('Test created.');
@@ -302,6 +445,9 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('TEACHER PANEL'), actions: [
       IconButton(onPressed: load, icon: const Icon(Icons.refresh)),
+      IconButton(tooltip: 'Academy Manager', onPressed: () => Navigator.push(context,
+        MaterialPageRoute(builder: (_) => const TeacherAcademyPage())),
+        icon: const Icon(Icons.school_outlined)),
       IconButton(tooltip: 'Student Reports', onPressed: () => Navigator.push(context,
         MaterialPageRoute(builder: (_) => const TeacherReportsPage())),
         icon: const Icon(Icons.assessment_outlined)),
@@ -522,38 +668,6 @@ class _QuestionManagerPageState extends State<QuestionManagerPage> {
   );
 }
 
-class ReasoningTest {
-  const ReasoningTest({
-    required this.title,
-    required this.subtitle,
-    required this.questions,
-    required this.duration,
-    required this.asset,
-  });
-  final String title;
-  final String subtitle;
-  final String questions;
-  final String duration;
-  final String asset;
-}
-
-const tests = <ReasoningTest>[
-  ReasoningTest(
-    title: 'Sequence and Series',
-    subtitle: 'Number, alphabet and alphanumeric series',
-    questions: '35 Questions',
-    duration: '35 Minutes',
-    asset: 'assets/reasoning/sequence-and-series.html',
-  ),
-  ReasoningTest(
-    title: 'Air Force Number Series',
-    subtitle: 'Number-series practice with explanations',
-    questions: '30 Questions',
-    duration: '30 Minutes',
-    asset: 'assets/reasoning/number-series.html',
-  ),
-];
-
 class ChapterLibraryPage extends StatefulWidget {
   const ChapterLibraryPage({super.key});
   @override
@@ -563,6 +677,9 @@ class ChapterLibraryPage extends StatefulWidget {
 class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   bool loading = true;
   List<Map<String, dynamic>> onlineTests = [];
+  List<Map<String, dynamic>> availableSubjects = [];
+  String selectedSubjectId = 'all';
+  String selectedDifficulty = 'all';
   String studentName = 'Student';
   int completedCount = 0;
   double averageScore = 0;
@@ -592,33 +709,56 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
 
   Future<void> loadSavedBookmarks() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final saved = prefs.getStringList('trishakti_bookmarked_tests') ?? const [];
+      final userId = supabase.auth.currentUser!.id;
+      final rows = await supabase.from('student_bookmarks')
+        .select('entity_id')
+        .eq('student_id', userId)
+        .eq('entity_type', 'test');
       if (!mounted) return;
-      setState(() => bookmarkedTestIds.addAll(saved));
+      setState(() {
+        bookmarkedTestIds
+          ..clear()
+          ..addAll(rows.map((row) => row['entity_id'].toString()));
+      });
     } catch (e) {
-      debugPrint('Could not load saved test bookmarks: $e');
+      debugPrint('Could not load cloud bookmarks: $e');
     }
   }
 
   Future<void> toggleTestBookmark(String testId) async {
+    final wasBookmarked = bookmarkedTestIds.contains(testId);
     setState(() {
-      if (bookmarkedTestIds.contains(testId)) {
+      if (wasBookmarked) {
         bookmarkedTestIds.remove(testId);
       } else {
         bookmarkedTestIds.add(testId);
       }
     });
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setStringList(
-        'trishakti_bookmarked_tests',
-        bookmarkedTestIds.toList(),
-      );
+      final userId = supabase.auth.currentUser!.id;
+      if (wasBookmarked) {
+        await supabase.from('student_bookmarks').delete()
+          .eq('student_id', userId)
+          .eq('entity_type', 'test')
+          .eq('entity_id', testId);
+      } else {
+        await supabase.from('student_bookmarks').insert({
+          'student_id': userId,
+          'entity_type': 'test',
+          'entity_id': testId,
+        });
+      }
     } catch (e) {
       if (!mounted) return;
+      setState(() {
+        if (wasBookmarked) {
+          bookmarkedTestIds.add(testId);
+        } else {
+          bookmarkedTestIds.remove(testId);
+        }
+      });
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Bookmark could not be saved: $e')),
+        SnackBar(content: Text('Cloud bookmark could not be saved: $e')),
       );
     }
   }
@@ -628,6 +768,10 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
     return onlineTests.where((test) {
       final id = (test['id'] ?? '').toString();
       if (showBookmarkedOnly && !bookmarkedTestIds.contains(id)) return false;
+      if (selectedSubjectId != 'all' &&
+          test['subject_id']?.toString() != selectedSubjectId) return false;
+      if (selectedDifficulty != 'all' &&
+          (test['difficulty'] ?? 'medium').toString().toLowerCase() != selectedDifficulty) return false;
       if (query.isEmpty) return true;
       final title = (test['title'] ?? '').toString().toLowerCase();
       final description = (test['description'] ?? '').toString().toLowerCase();
@@ -685,9 +829,21 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
           'mobile': (metadata['mobile'] ?? '').toString(),
         }, onConflict: 'user_id');
       }
-      final rows = await supabase.from('academy_tests').select()
-        .eq('status', 'published').order('created_at', ascending: false);
-      onlineTests = List<Map<String, dynamic>>.from(rows);
+      final catalogue = await Future.wait<dynamic>([
+        supabase.from('academy_tests').select()
+          .eq('status', 'published')
+          .isFilter('archived_at', null)
+          .order('created_at', ascending: false),
+        supabase.from('academy_subjects').select('id,name,sort_order')
+          .eq('is_published', true).order('sort_order'),
+      ]);
+      final nowUtc = DateTime.now().toUtc();
+      onlineTests = List<Map<String, dynamic>>.from(catalogue[0] as List)
+        .where((test) {
+          final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString());
+          return scheduled == null || !scheduled.isAfter(nowUtc);
+        }).toList();
+      availableSubjects = List<Map<String, dynamic>>.from(catalogue[1] as List);
       final completed = await supabase.from('test_attempts')
         .select('score,correct_count,wrong_count')
         .eq('student_id', user.id)
@@ -762,6 +918,9 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
       title: const Text('TRISHAKTI', style: TextStyle(
         fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
       actions: [
+        IconButton(tooltip: 'Academy Hub', onPressed: () => Navigator.push(context,
+          MaterialPageRoute(builder: (_) => const AcademyHubPage())).then((_) => load()),
+          icon: const Icon(Icons.menu_book_outlined)),
         IconButton(tooltip: 'Notifications', onPressed: () => Navigator.push(context,
           MaterialPageRoute(builder: (_) => const NotificationHistoryPage())).then((_) => load()),
           icon: const Icon(Icons.notifications_active_outlined)),
@@ -847,6 +1006,45 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
               borderSide: const BorderSide(color: Color(0xFFE5E7EF))),
           ),
         ),
+        const SizedBox(height: 10),
+        Row(children: [
+          Expanded(child: DropdownButtonFormField<String>(
+            value: selectedSubjectId,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              labelText: 'Subject',
+              contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              border: OutlineInputBorder(),
+            ),
+            items: [
+              const DropdownMenuItem(value: 'all', child: Text('All subjects')),
+              for (final subject in availableSubjects)
+                DropdownMenuItem(
+                  value: subject['id'].toString(),
+                  child: Text((subject['name'] ?? 'Subject').toString(),
+                    overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: (value) => setState(() => selectedSubjectId = value ?? 'all'),
+          )),
+          const SizedBox(width: 10),
+          Expanded(child: DropdownButtonFormField<String>(
+            value: selectedDifficulty,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              labelText: 'Difficulty',
+              contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              border: OutlineInputBorder(),
+            ),
+            items: const [
+              DropdownMenuItem(value: 'all', child: Text('All levels')),
+              DropdownMenuItem(value: 'easy', child: Text('Easy')),
+              DropdownMenuItem(value: 'medium', child: Text('Medium')),
+              DropdownMenuItem(value: 'hard', child: Text('Hard')),
+            ],
+            onChanged: (value) => setState(() => selectedDifficulty = value ?? 'all'),
+          )),
+        ]),
         const SizedBox(height: 8),
         Align(
           alignment: Alignment.centerLeft,
@@ -904,16 +1102,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
                 ? 'No bookmarked tests match this view.'
                 : 'No tests match your search.')),
           ),
-        const SizedBox(height: 22),
-        const Text('Offline practice', style: TextStyle(
-          fontSize: 19, fontWeight: FontWeight.w900)),
-        const SizedBox(height: 6),
-        const Text('These chapter tests are available without an internet connection.',
-          style: TextStyle(color: Colors.black54)),
-        const SizedBox(height: 12),
-        for (var i = 0; i < tests.length; i++) ...[
-          _TestTile(test: tests[i], index: i + 1), const SizedBox(height: 12),
-        ],
+        const SizedBox(height: 10),
       ],
     )),
   );
@@ -1709,108 +1898,3 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
   }
 }
 
-class _TestTile extends StatelessWidget {
-  const _TestTile({required this.test, required this.index});
-  final ReasoningTest test;
-  final int index;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => TestWebPage(test: test),
-      )),
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: const EdgeInsets.all(17),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: const Color(0xFFDADADA)),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 34,
-              child: Text(index.toString().padLeft(2, '0'),
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-            ),
-            const SizedBox(width: 10),
-            Expanded(child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(test.title, style: const TextStyle(
-                  fontSize: 16, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 4),
-                Text(test.subtitle, style: const TextStyle(
-                  fontSize: 12, color: Colors.black54)),
-                const SizedBox(height: 8),
-                Text('${test.questions}  ·  ${test.duration}',
-                  style: const TextStyle(fontSize: 11, color: Colors.black87)),
-              ],
-            )),
-            const Icon(Icons.chevron_right, color: Colors.black),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class TestWebPage extends StatefulWidget {
-  const TestWebPage({super.key, required this.test});
-  final ReasoningTest test;
-
-  @override
-  State<TestWebPage> createState() => _TestWebPageState();
-}
-
-class _TestWebPageState extends State<TestWebPage> {
-  late final WebViewController controller;
-  bool loading = true;
-  String? loadError;
-
-  @override
-  void initState() {
-    super.initState();
-    controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(NavigationDelegate(
-        onPageFinished: (_) {
-          if (mounted) setState(() => loading = false);
-        },
-        onWebResourceError: (error) {
-          if (error.isForMainFrame == true && mounted) {
-            setState(() {
-              loading = false;
-              loadError = error.description;
-            });
-          }
-        },
-      ))
-      ..loadFlutterAsset(widget.test.asset);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.test.title, style: const TextStyle(
-          fontSize: 16, fontWeight: FontWeight.w700)),
-      ),
-      body: Stack(
-        children: [
-          WebViewWidget(controller: controller),
-          if (loading) const Center(child: CircularProgressIndicator(
-            color: Colors.black, strokeWidth: 2)),
-          if (loadError != null)
-            Center(child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text('Test could not be loaded: $loadError',
-                textAlign: TextAlign.center),
-            )),
-        ],
-      ),
-    );
-  }
-}

@@ -1,124 +1,112 @@
-# Trishakti Defence Academy — App Audit & Roadmap
+# Trishakti Defence Academy — Completion Checklist
 
-Audit date: 13 December 2026  
+Audit/build scope: 13 December 2026  
 Repository: [ajayhereonly/Testss](https://github.com/ajayhereonly/Testss)  
 Supabase project: `fvocbaawmqmypctdvbla`
 
+**Status:** `[x]` implemented in source/backend; `[~]` implemented but an external setup or live-device test remains; `[ ]` not implemented.
+
 ## Completion metrics
 
-- **29 / 62 features confirmed implemented** (47%).
-- **2 / 62 partially implemented** (Android push delivery and learning-progress analytics).
-- **31 / 62 features remain**.
-- Completion percentage counts only fully implemented items; partial features are not counted as complete.
-- Core CBT improvements implemented in this audit: dashboard resume, persistent review flags, and submitted-answer review with explanations.
-- These counts are feature-level checklist metrics, not a claim that the app is production/Play Store ready.
+- **53 implemented**, **3 partially implemented**, **15 remaining**.
+- Fully implemented items: **75%** of this 71-item checklist.
+- Partial items are not counted as complete. This is a code/backend checklist, not certification that the app is production-ready.
 
-Status: `[x]` implemented, `[~]` partial/unverified, `[ ]` not yet implemented.
+## Accounts and access
 
-## Priority legend
+- [x] Student registration and email/password login.
+- [x] Teacher login using trusted Supabase app metadata.
+- [x] Student/teacher route separation.
+- [x] Student profile display and editing.
+- [x] Row-level security and account-owned student data.
+- [~] Password recovery UI and Android deep-link code; the redirect URI must still be allow-listed in Supabase Auth settings.
+- [ ] Teacher invitation, role assignment and account administration.
 
-- **P0 — Launch safety/core reliability:** password recovery, teacher account controls, question editing, signed release, automated test coverage, crash reporting, backup/restore, privacy controls and operational monitoring.
-- **P1 — Core academy capability:** test discovery, practice modes, teacher question-bank tools, courses/batches, study material, doubt support, live timetable, student/teacher performance analytics, exports and notification targeting.
-- **P2 — Expansion features:** favourites, video progress, assignments, attendance, fee records, leaderboard and parent summaries.
+## Student test experience
 
-Suggested sequence: finish P0 first, then P1, then P2. Do not treat the feature percentage as production-readiness certification.
+- [x] Online test catalogue loaded from Supabase.
+- [x] Search by title and description.
+- [x] Filter by published subject and difficulty.
+- [x] Cloud-synced test bookmarks across devices.
+- [x] Hide archived and not-yet-scheduled tests from students.
+- [x] Timed CBT with server-side start-time enforcement in the app.
+- [x] Automatic answer saving.
+- [x] Resume unfinished tests from History and Dashboard.
+- [x] Question palette and answer navigation.
+- [x] Persisted mark-for-review.
+- [x] Server-side marks and negative marking.
+- [x] PNG/JPG/SVG question images.
+- [x] Submission summary with correct/wrong/unanswered counts.
+- [x] Per-question selected/correct answer and explanation review.
+- [x] Student attempt history.
+- [x] In-app notification history and FCM token registration.
+- [~] Android test-publish push pipeline; actual delivery still needs a registered Android device and live notification test.
+- [x] Removed the two old bundled offline tests (Sequence and Series and Air Force Number Series), their screens and WebView dependency.
+- [ ] Separate topic-practice, timed-practice and full-mock modes.
 
-## 1. Accounts and access
+## Teacher test operations
 
-- [x] Student sign-up and email/password sign-in.
-- [x] Teacher sign-in using trusted app metadata role.
-- [x] Student/teacher screen separation.
-- [x] Student profile view and editing (name and mobile).
-- [x] Supabase row-level security on public app tables and owner-scoped student data.
-- [ ] Password reset and recovery flow.
-- [ ] Teacher invitation, role assignment and account lifecycle tools.
-
-## 2. Student test experience
-
-- [x] Online tests loaded dynamically from Supabase.
-- [x] Offline reasoning practice modules bundled in the app.
-- [x] Timed CBT with the timer based on the original attempt start time.
-- [x] Selected answers auto-saved to Supabase.
-- [x] Resume an unfinished test from Test History.
-- [x] Resume an unfinished test directly from the dashboard.
-- [x] Question palette with answered/unanswered states.
-- [x] Mark questions for review and persist those flags when leaving/reopening a test.
-- [x] Server-side scoring and negative marking.
-- [x] Image-based questions (PNG/JPG/SVG).
-- [x] Submission summary with score and answer counts.
-- [x] Per-question review showing the student's selection, correct answer and explanation.
-- [x] Student test history, including unfinished attempts.
-- [x] Notification history screen.
-- [ ] Search and filter tests by subject, chapter, difficulty and status.
-- [ ] Multiple practice modes (topic practice, timed practice, full mock and previous-year paper).
-- [ ] Bookmarks/favourites for tests and study content.
-
-## 3. Teacher operations
-
-- [x] Create a test with duration and marking scheme.
-- [x] Add four-option questions with answer key and explanation.
-- [x] Add question image URLs.
-- [x] Publish/unpublish tests.
+- [x] Create tests with duration and marking scheme.
+- [x] Tag new tests with optional subject, chapter and difficulty.
+- [x] Add four-option questions, answer keys and explanations.
+- [x] Attach image URLs to questions.
+- [x] Publish and unpublish tests.
 - [x] Schedule tests.
-- [x] Import selectable-text PDFs into a draft and review extracted questions.
-- [x] View submitted student reports with score and correct/wrong/unanswered counts.
-- [ ] Edit existing questions and answer keys.
-- [ ] Archive tests with student-attempt preservation.
-- [ ] Bulk edit, duplicate and organize tests.
-- [ ] Import structured question banks (CSV/Excel/JSON) with validation.
-- [ ] Question tagging by subject, chapter, topic and difficulty.
+- [x] Import selectable-text PDFs into reviewed drafts.
+- [x] Edit questions and answer keys in the teacher web panel.
+- [x] Delete eligible draft questions safely.
+- [x] Archive and restore tests.
+- [x] Duplicate tests.
+- [x] View student attempts and result breakdown.
+- [x] Export student result rows to CSV.
+- [ ] Bulk CSV/Excel/JSON question-bank import with validation and question tagging.
 
-## 4. Learning management
+## Academy management and learning
 
-- [ ] Subject, course, batch and chapter hierarchy.
-- [ ] Study notes and downloadable PDF library.
-- [ ] Video lecture library with progress tracking.
-- [ ] Assignments and homework submission.
-- [ ] Doubt submission and teacher replies.
-- [ ] Live class timetable and meeting links.
-- [ ] Attendance register.
-- [ ] Fee/payment records and receipts.
+- [x] Subject, course and chapter hierarchy.
+- [x] Study-material catalogue for notes, PDFs, videos and links.
+- [x] Create and publish study material from Teacher Academy Manager.
+- [x] Assignments, student submissions and teacher grading/feedback.
+- [x] Student doubt submission and teacher replies.
+- [x] Live-class timetable and meeting links.
+- [x] Academy announcements with batch/student targeting fields.
+- [x] Batch creation and student enrolment.
+- [x] Attendance entry and student attendance view.
+- [x] Fee ledger entries and student fee summary.
+- [ ] Integrated online fee collection, payment gateway and receipts.
+- [ ] Video watch-progress tracking and in-app playback.
+- [ ] Parent/guardian account and progress view.
 
-## 5. Analytics and communication
+## Analytics and communication
 
-- [~] Basic student completion count and teacher result listings exist; trend/weak-area analysis is not implemented.
-- [ ] Student performance dashboard with accuracy, speed and chapter-wise strengths/weaknesses.
-- [ ] Batch-wise leaderboard and rank.
-- [ ] Teacher analytics: test participation, average score, question difficulty and student improvement.
-- [ ] Export reports to CSV/PDF.
-- [~] Android push infrastructure and publishing trigger are deployed; actual delivery needs a live signed-in device token and end-to-end test.
-- [ ] Teacher announcement composer and targeted notifications.
-- [ ] Parent/guardian progress summaries.
+- [x] Student average-score and accuracy metrics.
+- [x] Student leaderboard from server-side aggregated results.
+- [x] Teacher result reports and CSV export.
+- [~] Push infrastructure is deployed; real-device delivery/permission verification remains.
+- [ ] Chapter-wise weak-area, time-per-question and score-trend analytics.
+- [ ] Teacher participation and question-difficulty analytics dashboard.
+- [ ] Targeted push-notification composer for all academy announcements.
 
-## 6. Production readiness
+## Production readiness
 
 - [x] GitHub Actions release-APK build workflow.
-- [x] Server-side answer checking through a database function.
-- [x] Answer keys protected from direct student reads by RLS.
-- [ ] Production APK signing and Play Store release setup.
-- [ ] Automated Flutter widget/integration tests and backend test suite.
-- [ ] Crash reporting, structured logs and alerting.
-- [ ] Backup/restore procedure and recovery drill.
-- [ ] Privacy workflow for data export, account deletion and consent.
-- [ ] Operational monitoring for database size, egress, Edge Function failures and push delivery.
-- [ ] Offline-first online-test queueing and safe reconnect/sync.
+- [x] Supabase Vault for Firebase service-account credentials.
+- [x] RLS protection and server-side answer calculation.
+- [x] Owner-checked submitted-answer review RPC.
+- [x] Batch-membership policy fix and foreign-key/RLS performance tuning.
+- [ ] Signed production APK and Play Store release configuration.
+- [ ] Automated Flutter widget/integration tests and backend tests.
+- [ ] Crash reporting and production error alerts.
+- [ ] Backup schedule and restore drill.
+- [ ] User data export/deletion, consent and retention workflow.
+- [ ] Continuous monitoring for database, egress, Edge Function and push failures.
 
-## Implementation completed in this audit
+## Remaining external setup
 
-1. Dashboard now finds and resumes the student's latest unfinished attempt for the selected test rather than creating a duplicate attempt.
-2. `marked_for_review` is persisted in `test_attempts` and restored when an attempt is resumed.
-3. The new owner-checked `get_attempt_review` RPC returns answers and explanations only after submission and only to the attempt owner.
-4. Student Test History and the submission screen open the detailed answer review.
-5. Flutter app version incremented to `1.2.0+3`.
+1. Add `com.trishakti.defenceacademy://login-callback` to Supabase Dashboard → Authentication → URL Configuration → Redirect URLs. The APK workflow adds the Android intent filter.
+2. To distribute a Play Store/production build, configure the private Android signing key as GitHub Actions secrets.
+3. Install the resulting APK on a real Android device, sign in, register its FCM token and verify a published-test notification end-to-end.
 
-## Verification still required
+## Build rule
 
-- Install the newly built APK on an Android device and sign in as a student.
-- Start a test, mark a question, close/reopen the app, and verify the mark and answers are restored.
-- Submit a test and open Review Answers from both the result screen and Test History.
-- Verify a different student cannot call `get_attempt_review` for another student's attempt.
-- Verify push delivery on a real Android device after FCM token registration.
-
-## Build/update rule
-
-Publishing a new online test in Supabase does **not** require an APK build. APK builds are reserved for Flutter app code, dependencies, or bundled offline asset changes.
+New online tests/questions are published in Supabase and appear after refresh. They do not require rebuilding the APK. Rebuild only when Flutter code, dependencies or bundled assets change.
