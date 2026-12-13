@@ -21,14 +21,23 @@ Deno.serve(async (req: Request) => {
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const serviceAccountJson = Deno.env.get("FIREBASE_SERVICE_ACCOUNT_JSON");
-
     if (!supabaseUrl || !serviceRoleKey) {
       return json({ error: "Supabase server configuration is missing." }, 500);
     }
+
+    const admin = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+
+    let serviceAccountJson = Deno.env.get("FIREBASE_SERVICE_ACCOUNT_JSON");
+    if (!serviceAccountJson) {
+      const { data: vaultSecret, error: vaultError } = await admin.rpc("get_firebase_service_account");
+      if (vaultError) throw vaultError;
+      serviceAccountJson = typeof vaultSecret === "string" ? vaultSecret : null;
+    }
     if (!serviceAccountJson) {
       return json({
-        error: "Firebase sender credentials are not configured. Add FIREBASE_SERVICE_ACCOUNT_JSON in Supabase Edge Function secrets.",
+        error: "Firebase service account is not saved yet. Store it in Supabase Vault as trishakti_fcm_service_account.",
         sent_count: 0,
       }, 503);
     }
@@ -36,10 +45,6 @@ Deno.serve(async (req: Request) => {
     const authHeader = req.headers.get("Authorization") ?? "";
     const jwt = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
     if (!jwt) return json({ error: "Authentication required." }, 401);
-
-    const admin = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
     const { data: userResult, error: userError } = await admin.auth.getUser(jwt);
     const user = userResult?.user;
     if (userError || !user) return json({ error: "Invalid session." }, 401);
