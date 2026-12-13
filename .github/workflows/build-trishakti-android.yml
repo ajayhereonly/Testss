@@ -18,6 +18,38 @@ jobs:
       - name: Generate Android platform files
         working-directory: trishakti-app
         run: flutter create --platforms=android .
+      - name: Ensure Android network permissions
+        working-directory: trishakti-app
+        shell: python
+        run: |
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          android = "{http://schemas.android.com/apk/res/android}"
+          required = [
+              "android.permission.INTERNET",
+              "android.permission.ACCESS_NETWORK_STATE",
+          ]
+          existing = {
+              node.get(android + "name")
+              for node in root.findall("uses-permission")
+          }
+          for permission in required:
+              if permission not in existing:
+                  node = ET.Element("uses-permission")
+                  node.set(android + "name", permission)
+                  root.insert(0, node)
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          print(manifest.read_text())
+      - name: Verify Android network permissions
+        working-directory: trishakti-app
+        run: |
+          grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.ACCESS_NETWORK_STATE' android/app/src/main/AndroidManifest.xml
       - name: Install dependencies
         working-directory: trishakti-app
         run: flutter pub get
