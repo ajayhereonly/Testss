@@ -86,7 +86,7 @@ class _LoginPageState extends State<LoginPage> {
       .eq('user_id', userId).maybeSingle();
     if (row == null) {
       await supabase.from('Students').insert({
-        'user_id': userId, 'Full_name': fullName, 'Email': mail, 'Mobile': phone,
+        'user_id': userId, 'full_name': fullName, 'email': mail, 'mobile': phone,
       });
     }
   }
