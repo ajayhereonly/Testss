@@ -284,6 +284,9 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('TEACHER PANEL'), actions: [
       IconButton(onPressed: load, icon: const Icon(Icons.refresh)),
+      IconButton(tooltip: 'Student Reports', onPressed: () => Navigator.push(context,
+        MaterialPageRoute(builder: (_) => const TeacherReportsPage())),
+        icon: const Icon(Icons.assessment_outlined)),
       IconButton(tooltip: 'Sign out', onPressed: () async => supabase.auth.signOut(), icon: const Icon(Icons.logout)),
     ]),
     floatingActionButton: FloatingActionButton.extended(
@@ -326,6 +329,49 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
       ),
       const SizedBox(height: 80),
     ])),
+  );
+}
+
+class TeacherReportsPage extends StatefulWidget {
+  const TeacherReportsPage({super.key});
+  @override
+  State<TeacherReportsPage> createState() => _TeacherReportsPageState();
+}
+class _TeacherReportsPageState extends State<TeacherReportsPage> {
+  bool loading = true;
+  List<Map<String,dynamic>> attempts = [];
+  @override
+  void initState() { super.initState(); load(); }
+  Future<void> load() async {
+    setState(() => loading = true);
+    try {
+      final rows = await supabase.from('test_attempts')
+        .select('id,test_id,student_id,score,correct_count,wrong_count,unanswered_count,submitted_at,academy_tests(title)')
+        .not('submitted_at','is',null).order('submitted_at',ascending:false);
+      attempts = List<Map<String,dynamic>>.from(rows);
+    } catch(e) {
+      if(mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Could not load reports: '+e.toString())));
+    }
+    if(mounted) setState(()=>loading=false);
+  }
+  @override
+  Widget build(BuildContext context)=>Scaffold(
+    appBar:AppBar(title:const Text('STUDENT REPORTS'),actions:[IconButton(onPressed:load,icon:const Icon(Icons.refresh))]),
+    body:loading?const Center(child:CircularProgressIndicator()):attempts.isEmpty
+      ?const Center(child:Text('No submitted tests yet.'))
+      :ListView(padding:const EdgeInsets.all(14),children:[
+        Text(attempts.length.toString()+' submitted attempts',style:const TextStyle(fontWeight:FontWeight.w700)),
+        for(final a in attempts) Card(child:ListTile(
+          title:Text((a['academy_tests'] is Map ? a['academy_tests']['title'] : 'Test') ?? 'Test',
+            style:const TextStyle(fontWeight:FontWeight.w700)),
+          subtitle:Text('Student ID: '+a['student_id'].toString()+
+            '\nCorrect: '+a['correct_count'].toString()+' · Wrong: '+a['wrong_count'].toString()+
+            ' · Unanswered: '+a['unanswered_count'].toString()+
+            '\nSubmitted: '+DateTime.parse(a['submitted_at']).toLocal().toString()),
+          trailing:Text(a['score'].toString(),style:const TextStyle(fontSize:18,fontWeight:FontWeight.w800)),
+          isThreeLine:true,
+        )),
+      ]),
   );
 }
 
