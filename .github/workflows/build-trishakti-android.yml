@@ -18,6 +18,109 @@ jobs:
       - name: Generate Android platform files
         working-directory: trishakti-app
         run: flutter create --platforms=android .
+      - name: Configure Firebase Android app and Gradle plugins
+        working-directory: trishakti-app
+        shell: python
+        run: |
+          from pathlib import Path
+          import json
+          import re
+          import shutil
+
+          package_name = "com.trishakti.defenceacademy"
+          config = json.loads(Path("google-services.json").read_text())
+          registered = config["client"][0]["client_info"]["android_client_info"]["package_name"]
+          if registered != package_name:
+              raise SystemExit(f"Firebase package mismatch: {registered} != {package_name}")
+          shutil.copy2("google-services.json", "android/app/google-services.json")
+
+          settings_kts = Path("android/settings.gradle.kts")
+          if settings_kts.exists():
+              text = settings_kts.read_text()
+              if "com.google.gms.google-services" not in text:
+                  text = re.sub(
+                      r"(plugins\s*\{)",
+                      r'\1\n    id("com.google.gms.google-services") version "4.4.4" apply false',
+                      text,
+                      count=1,
+                  )
+              settings_kts.write_text(text)
+          else:
+              settings = Path("android/settings.gradle")
+              text = settings.read_text()
+              if "com.google.gms:google-services" not in text:
+                  text = text.replace(
+                      "dependencies {",
+                      "dependencies {\n        classpath 'com.google.gms:google-services:4.4.4'",
+                      1,
+                  )
+              settings.write_text(text)
+
+          app_kts = Path("android/app/build.gradle.kts")
+          if app_kts.exists():
+              text = app_kts.read_text()
+              text = re.sub(r'namespace\s*=\s*"[^"]+"', f'namespace = "{package_name}"', text, count=1)
+              text = re.sub(r'applicationId\s*=\s*"[^"]+"', f'applicationId = "{package_name}"', text, count=1)
+              if "com.google.gms.google-services" not in text:
+                  text = text.replace(
+                      'id("dev.flutter.flutter-gradle-plugin")',
+                      'id("dev.flutter.flutter-gradle-plugin")\n    id("com.google.gms.google-services")',
+                      1,
+                  )
+              text = re.sub(r'minSdk\s*=\s*flutter.minSdkVersion', 'minSdk = 24', text, count=1)
+              app_kts.write_text(text)
+          else:
+              app_gradle = Path("android/app/build.gradle")
+              text = app_gradle.read_text()
+              text = re.sub(r'namespace\s+["\'][^"\']+["\']', f'namespace "{package_name}"', text, count=1)
+              text = re.sub(r'applicationId\s+["\'][^"\']+["\']', f'applicationId "{package_name}"', text, count=1)
+              if "com.google.gms.google-services" not in text:
+                  text = text.replace(
+                      "apply plugin: 'com.android.application'",
+                      "apply plugin: 'com.android.application'\napply plugin: 'com.google.gms.google-services'",
+                      1,
+                  )
+              text = re.sub(r'minSdkVersion\s+flutter.minSdkVersion', 'minSdkVersion 24', text, count=1)
+              app_gradle.write_text(text)
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text()
+          permission = '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
+          if "android.permission.POST_NOTIFICATIONS" not in text:
+              text = text.replace("    <application", permission + "\n    <application", 1)
+          meta = '<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="trishakti_updates" />'
+          if "com.google.firebase.messaging.default_notification_channel_id" not in text:
+              text = text.replace("</application>", f"        {meta}\n    </application>", 1)
+          manifest.write_text(text)
+
+          new_path = Path("android/app/src/main/kotlin/com/trishakti/defenceacademy/MainActivity.kt")
+          new_path.parent.mkdir(parents=True, exist_ok=True)
+          new_path.write_text("""package com.trishakti.defenceacademy
+
+          import android.app.NotificationChannel
+          import android.app.NotificationManager
+          import android.os.Build
+          import android.os.Bundle
+          import io.flutter.embedding.android.FlutterActivity
+
+          class MainActivity : FlutterActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                      val channel = NotificationChannel(
+                          "trishakti_updates",
+                          "Trishakti Updates",
+                          NotificationManager.IMPORTANCE_DEFAULT
+                      ).apply { description = "Tests, schedules and academy announcements" }
+                      getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+                  }
+              }
+          }
+          """)
+          for source in Path("android/app/src/main").rglob("MainActivity.kt"):
+              if source != new_path:
+                  source.unlink()
+
       - name: Ensure Android network permissions
         working-directory: trishakti-app
         shell: python
