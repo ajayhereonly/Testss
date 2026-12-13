@@ -8,8 +8,8 @@ Supabase project: `fvocbaawmqmypctdvbla`
 
 ## Completion metrics
 
-- **53 implemented**, **3 partially implemented**, **15 remaining**.
-- Fully implemented items: **75%** of this 71-item checklist.
+- **54 implemented**, **3 partially implemented**, **14 remaining**.
+- Fully implemented items: **76%** of this 71-item checklist.
 - Partial items are not counted as complete. This is a code/backend checklist, not certification that the app is production-ready.
 
 ## Accounts and access
@@ -85,7 +85,7 @@ Supabase project: `fvocbaawmqmypctdvbla`
 - [~] Push infrastructure is deployed; real-device delivery/permission verification remains.
 - [ ] Chapter-wise weak-area, time-per-question and score-trend analytics.
 - [ ] Teacher participation and question-difficulty analytics dashboard.
-- [ ] Targeted push-notification composer for all academy announcements.
+- [x] Targeted Android push delivery for published academy announcements (all students, a batch or one student); real-device verification remains pending.
 
 ## Production readiness
 
