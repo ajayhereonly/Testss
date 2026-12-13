@@ -1,5 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'push_notifications.dart';
+import 'notification_history_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -10,6 +13,8 @@ final supabase = Supabase.instance.client;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(url: supabaseUrl, publishableKey: supabasePublishableKey);
+  await Firebase.initializeApp();
+  await PushNotifications.initialize(client: Supabase.instance.client);
   runApp(const ReasoningApp());
 }
 
@@ -19,6 +24,8 @@ class ReasoningApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: PushNotifications.navigatorKey,
+      scaffoldMessengerKey: PushNotifications.scaffoldMessengerKey,
       title: 'Trishakti Defence Academy',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -266,7 +273,18 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
       if (questions.isEmpty) { message('Add at least one question before publishing.', error: true); return; }
       final next = test['status'] == 'published' ? 'draft' : 'published';
       await supabase.from('academy_tests').update({'status': next}).eq('id', test['id']);
-      message(next == 'published' ? 'Test published for students.' : 'Test moved to draft.');
+      if (next == 'published') {
+        try {
+          final push = await supabase.functions.invoke('send-android-push',
+            body: {'test_id': test['id']});
+          final sent = push.data is Map ? (push.data['sent_count'] ?? 0) : 0;
+          message('Test published. Android notifications sent to $sent devices.');
+        } catch (pushError) {
+          message('Test published. Android push service needs setup: $pushError', error: true);
+        }
+      } else {
+        message('Test moved to draft.');
+      }
       await load();
     } catch (e) { message('Status update failed: ' + e.toString(), error: true); }
   }
@@ -549,8 +567,55 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   String studentName = 'Student';
   int completedCount = 0;
 
+  bool _openingPendingNotification = false;
+
   @override
-  void initState() { super.initState(); load(); }
+  void initState() {
+    super.initState();
+    PushNotifications.pendingTestId.addListener(_onPendingTestAvailable);
+    load();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openPendingTestIfAny());
+  }
+
+  @override
+  void dispose() {
+    PushNotifications.pendingTestId.removeListener(_onPendingTestAvailable);
+    super.dispose();
+  }
+
+  void _onPendingTestAvailable() => _openPendingTestIfAny();
+
+  Future<void> _openPendingTestIfAny() async {
+    if (_openingPendingNotification || !mounted) return;
+    final id = PushNotifications.pendingTestId.value ??
+        await PushNotifications.getPendingTestId();
+    if (id == null || id.isEmpty || !mounted) return;
+
+    _openingPendingNotification = true;
+    try {
+      final row = await supabase.from('academy_tests')
+          .select()
+          .eq('id', id)
+          .eq('status', 'published')
+          .maybeSingle();
+      await PushNotifications.clearPendingTestId();
+      if (row != null && mounted) {
+        await openTest(Map<String, dynamic>.from(row));
+      } else if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('This test is no longer available.')),
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not open the notified test: $error')),
+        );
+      }
+    } finally {
+      _openingPendingNotification = false;
+    }
+  }
 
   Future<void> load() async {
     if (mounted) setState(() => loading = true);
@@ -610,6 +675,9 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
       title: const Text('TRISHAKTI', style: TextStyle(
         fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
       actions: [
+        IconButton(tooltip: 'Notifications', onPressed: () => Navigator.push(context,
+          MaterialPageRoute(builder: (_) => const NotificationHistoryPage())).then((_) => load()),
+          icon: const Icon(Icons.notifications_active_outlined)),
         IconButton(tooltip: 'My test history', onPressed: () => Navigator.push(context,
           MaterialPageRoute(builder: (_) => const StudentHistoryPage())),
           icon: const Icon(Icons.history_rounded)),
