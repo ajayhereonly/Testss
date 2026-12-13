@@ -19,7 +19,7 @@ class ReasoningApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Reasoning',
+      title: 'Trishakti Defence Academy',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -88,13 +88,18 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> saveProfile(String userId, String fullName, String mail, String phone) async {
-    final row = await supabase.from('Students').select('id')
-      .eq('user_id', userId).maybeSingle();
-    if (row == null) {
-      await supabase.from('Students').insert({
-        'user_id': userId, 'full_name': fullName, 'email': mail, 'mobile': phone,
-      });
-    }
+    final existing = await supabase.from('Students')
+      .select('full_name,mobile').eq('user_id', userId).maybeSingle();
+    final savedName = fullName.trim().isNotEmpty
+        ? fullName.trim() : (existing?['full_name'] ?? '').toString();
+    final savedMobile = phone.trim().isNotEmpty
+        ? phone.trim() : (existing?['mobile'] ?? '').toString();
+    await supabase.from('Students').upsert({
+      'user_id': userId,
+      'full_name': savedName,
+      'email': mail.trim(),
+      'mobile': savedMobile,
+    }, onConflict: 'user_id');
   }
 
   Future<void> submit() async {
@@ -337,40 +342,66 @@ class TeacherReportsPage extends StatefulWidget {
   @override
   State<TeacherReportsPage> createState() => _TeacherReportsPageState();
 }
+
 class _TeacherReportsPageState extends State<TeacherReportsPage> {
   bool loading = true;
-  List<Map<String,dynamic>> attempts = [];
+  List<Map<String, dynamic>> attempts = [];
+
   @override
   void initState() { super.initState(); load(); }
+
   Future<void> load() async {
     setState(() => loading = true);
     try {
       final rows = await supabase.from('test_attempts')
         .select('id,test_id,student_id,score,correct_count,wrong_count,unanswered_count,submitted_at,academy_tests(title)')
         .not('submitted_at','is',null).order('submitted_at',ascending:false);
-      attempts = List<Map<String,dynamic>>.from(rows);
+      final profiles = await supabase.from('Students')
+        .select('user_id,full_name,email,mobile');
+      final byId = <String, Map<String, dynamic>>{
+        for (final p in profiles) p['user_id'].toString(): Map<String, dynamic>.from(p),
+      };
+      attempts = List<Map<String, dynamic>>.from(rows).map((a) {
+        final item = Map<String, dynamic>.from(a);
+        item['student_profile'] = byId[item['student_id'].toString()] ?? {};
+        return item;
+      }).toList();
     } catch(e) {
-      if(mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Could not load reports: '+e.toString())));
+      if(mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content:Text('Could not load reports: '+e.toString())));
     }
     if(mounted) setState(()=>loading=false);
   }
+
   @override
   Widget build(BuildContext context)=>Scaffold(
-    appBar:AppBar(title:const Text('STUDENT REPORTS'),actions:[IconButton(onPressed:load,icon:const Icon(Icons.refresh))]),
+    appBar:AppBar(title:const Text('STUDENT REPORTS'),
+      actions:[IconButton(onPressed:load,icon:const Icon(Icons.refresh))]),
     body:loading?const Center(child:CircularProgressIndicator()):attempts.isEmpty
       ?const Center(child:Text('No submitted tests yet.'))
       :ListView(padding:const EdgeInsets.all(14),children:[
-        Text(attempts.length.toString()+' submitted attempts',style:const TextStyle(fontWeight:FontWeight.w700)),
-        for(final a in attempts) Card(child:ListTile(
-          title:Text((a['academy_tests'] is Map ? a['academy_tests']['title'] : 'Test') ?? 'Test',
-            style:const TextStyle(fontWeight:FontWeight.w700)),
-          subtitle:Text('Student ID: '+a['student_id'].toString()+
-            '\nCorrect: '+a['correct_count'].toString()+' · Wrong: '+a['wrong_count'].toString()+
-            ' · Unanswered: '+a['unanswered_count'].toString()+
-            '\nSubmitted: '+DateTime.parse(a['submitted_at']).toLocal().toString()),
-          trailing:Text(a['score'].toString(),style:const TextStyle(fontSize:18,fontWeight:FontWeight.w800)),
-          isThreeLine:true,
-        )),
+        Text(attempts.length.toString()+' submitted attempts',
+          style:const TextStyle(fontWeight:FontWeight.w700)),
+        for(final a in attempts) Builder(builder: (context) {
+          final profile = Map<String, dynamic>.from(a['student_profile'] ?? {});
+          final name = (profile['full_name'] ?? '').toString().trim();
+          final email = (profile['email'] ?? '').toString().trim();
+          final test = a['academy_tests'] is Map ? a['academy_tests']['title'] : 'Test';
+          return Card(child:ListTile(
+            leading:CircleAvatar(child:Text((name.isNotEmpty ? name[0] : 'S').toUpperCase())),
+            title:Text(name.isNotEmpty ? name : (email.isNotEmpty ? email : 'Student'),
+              style:const TextStyle(fontWeight:FontWeight.w700)),
+            subtitle:Text((test ?? 'Test').toString()+
+              '\\nCorrect: '+a['correct_count'].toString()+
+              ' · Wrong: '+a['wrong_count'].toString()+
+              ' · Unanswered: '+a['unanswered_count'].toString()+
+              '\\n'+(email.isNotEmpty ? email+' · ' : '')+
+              DateTime.parse(a['submitted_at']).toLocal().toString()),
+            trailing:Text(a['score'].toString(),
+              style:const TextStyle(fontSize:18,fontWeight:FontWeight.w800)),
+            isThreeLine:true,
+          ));
+        }),
       ]),
   );
 }
@@ -515,49 +546,311 @@ class ChapterLibraryPage extends StatefulWidget {
 class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   bool loading = true;
   List<Map<String, dynamic>> onlineTests = [];
+  String studentName = 'Student';
+  int completedCount = 0;
+
   @override
   void initState() { super.initState(); load(); }
+
   Future<void> load() async {
+    if (mounted) setState(() => loading = true);
     try {
+      final user = supabase.auth.currentUser!;
+      final metadata = user.userMetadata ?? {};
+      final profile = await supabase.from('Students')
+        .select('full_name,mobile').eq('user_id', user.id).maybeSingle();
+      studentName = (profile?['full_name'] ?? metadata['full_name'] ?? 'Student')
+        .toString().trim();
+      if (studentName.isEmpty) studentName = 'Student';
+      if (profile == null) {
+        await supabase.from('Students').upsert({
+          'user_id': user.id,
+          'full_name': (metadata['full_name'] ?? '').toString(),
+          'email': user.email,
+          'mobile': (metadata['mobile'] ?? '').toString(),
+        }, onConflict: 'user_id');
+      }
       final rows = await supabase.from('academy_tests').select()
         .eq('status', 'published').order('created_at', ascending: false);
       onlineTests = List<Map<String, dynamic>>.from(rows);
-    } catch (_) {}
+      final completed = await supabase.from('test_attempts').select('id')
+        .eq('student_id', user.id).not('submitted_at', 'is', null);
+      completedCount = completed.length;
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not refresh your dashboard: $e')));
+    }
     if (mounted) setState(() => loading = false);
   }
+
+  Future<void> openTest(Map<String, dynamic> test) async {
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      title: Text(test['title'] ?? 'Online Test'),
+      content: Text(
+        'Duration: ${test['duration_minutes'] ?? 30} minutes\\n'
+        'Correct answer: +${test['marks_per_question'] ?? 1} marks\\n'
+        'Negative marking: −${test['negative_marks'] ?? 0.333} marks\\n\\n'
+        'The timer starts as soon as you begin. Your selected answers are saved online.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Start Test')),
+      ],
+    ));
+    if (ok == true && mounted) {
+      await Navigator.push(context, MaterialPageRoute(
+        builder: (_) => OnlineTestPage(test: test)));
+      await load();
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('REASONING', style: TextStyle(
-      fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
+    backgroundColor: const Color(0xFFF5F6FB),
+    appBar: AppBar(
+      title: const Text('TRISHAKTI', style: TextStyle(
+        fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
       actions: [
-        IconButton(onPressed: load, icon: const Icon(Icons.refresh)),
+        IconButton(tooltip: 'My test history', onPressed: () => Navigator.push(context,
+          MaterialPageRoute(builder: (_) => const StudentHistoryPage())),
+          icon: const Icon(Icons.history_rounded)),
+        IconButton(tooltip: 'My profile', onPressed: () => Navigator.push(context,
+          MaterialPageRoute(builder: (_) => const StudentProfilePage())).then((_) => load()),
+          icon: const Icon(Icons.account_circle_outlined)),
         IconButton(tooltip: 'Sign out', onPressed: () async => supabase.auth.signOut(),
           icon: const Icon(Icons.logout)),
       ]),
     body: RefreshIndicator(onRefresh: load, child: ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28), children: [
-        const Text('Practice Tests', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800)),
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 30), children: [
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF202A5A), Color(0xFF6553B9)],
+              begin: Alignment.topLeft, end: Alignment.bottomRight),
+            borderRadius: BorderRadius.circular(22)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('STUDENT DASHBOARD', style: TextStyle(
+              color: Color(0xFFDCD8FF), fontSize: 11, letterSpacing: 1.5,
+              fontWeight: FontWeight.w800)),
+            const SizedBox(height: 9),
+            Text('Hello, $studentName',
+              style: const TextStyle(color: Colors.white, fontSize: 23,
+                fontWeight: FontWeight.w900)),
+            const SizedBox(height: 6),
+            const Text('Prepare. Practice. Improve.',
+              style: TextStyle(color: Colors.white70)),
+            const SizedBox(height: 17),
+            Row(children: [
+              Expanded(child: _DashboardMetric(
+                label: 'Published tests', value: onlineTests.length.toString())),
+              const SizedBox(width: 12),
+              Expanded(child: _DashboardMetric(
+                label: 'Tests completed', value: completedCount.toString())),
+            ]),
+          ]),
+        ),
+        const SizedBox(height: 22),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          const Text('Online tests', style: TextStyle(
+            fontSize: 21, fontWeight: FontWeight.w900)),
+          TextButton.icon(onPressed: () => Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const StudentHistoryPage())),
+            icon: const Icon(Icons.history), label: const Text('History')),
+        ]),
+        const Text('Tests published by your teacher. Results are saved to your account.',
+          style: TextStyle(color: Colors.black54)),
+        const SizedBox(height: 12),
+        if (loading) const Center(child: Padding(
+          padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
+        for (final test in onlineTests) Card(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: Color(0xFFE5E7EF))),
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+            leading: Container(width: 44, height: 44,
+              decoration: BoxDecoration(color: const Color(0xFFEDE9FE),
+                borderRadius: BorderRadius.circular(13)),
+              child: const Icon(Icons.assignment_rounded, color: Color(0xFF5146A8))),
+            title: Text(test['title'] ?? 'Test',
+              style: const TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: Padding(padding: const EdgeInsets.only(top: 5),
+              child: Text('${test['duration_minutes'] ?? 30} min · +${test['marks_per_question'] ?? 1} / −${test['negative_marks'] ?? 0.333} marks\\n${test['description'] ?? ''}')),
+            isThreeLine: true,
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => openTest(test),
+          )),
+        if (!loading && onlineTests.isEmpty)
+          const Padding(padding: EdgeInsets.all(18),
+            child: Text('No online tests are published yet.')),
+        const SizedBox(height: 22),
+        const Text('Offline practice', style: TextStyle(
+          fontSize: 19, fontWeight: FontWeight.w900)),
         const SizedBox(height: 6),
-        const Text('Published tests from your teacher.', style: TextStyle(color: Colors.black54)),
-        const SizedBox(height: 18),
-        if (loading) const Center(child: CircularProgressIndicator()),
-        for (final test in onlineTests) Card(child: ListTile(
-          title: Text(test['title'] ?? 'Test', style: const TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: Text(test['duration_minutes'].toString() + ' Minutes · ' + (test['description'] ?? '')),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => Navigator.push(context, MaterialPageRoute(
-            builder: (_) => OnlineTestPage(test: test))),
-        )),
-        if (!loading && onlineTests.isEmpty) const Text('No online tests are published yet.'),
-        const SizedBox(height: 20),
-        const Divider(),
-        const Text('Offline practice tests', style: TextStyle(fontWeight: FontWeight.w700)),
-        const SizedBox(height: 10),
+        const Text('These chapter tests are available without an internet connection.',
+          style: TextStyle(color: Colors.black54)),
+        const SizedBox(height: 12),
         for (var i = 0; i < tests.length; i++) ...[
           _TestTile(test: tests[i], index: i + 1), const SizedBox(height: 12),
         ],
       ],
     )),
+  );
+}
+
+class _DashboardMetric extends StatelessWidget {
+  const _DashboardMetric({required this.label, required this.value});
+  final String label;
+  final String value;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    decoration: BoxDecoration(color: Colors.white.withOpacity(0.13),
+      borderRadius: BorderRadius.circular(13)),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(value, style: const TextStyle(color: Colors.white,
+        fontSize: 22, fontWeight: FontWeight.w900)),
+      Text(label, style: const TextStyle(color: Colors.white70, fontSize: 11)),
+    ]),
+  );
+}
+
+class StudentProfilePage extends StatefulWidget {
+  const StudentProfilePage({super.key});
+  @override
+  State<StudentProfilePage> createState() => _StudentProfilePageState();
+}
+
+class _StudentProfilePageState extends State<StudentProfilePage> {
+  final name = TextEditingController();
+  final mobile = TextEditingController();
+  String email = '';
+  bool loading = true, saving = false;
+
+  @override
+  void initState() { super.initState(); load(); }
+  @override
+  void dispose() { name.dispose(); mobile.dispose(); super.dispose(); }
+
+  Future<void> load() async {
+    final user = supabase.auth.currentUser!;
+    email = user.email ?? '';
+    try {
+      final row = await supabase.from('Students').select('full_name,mobile')
+        .eq('user_id', user.id).maybeSingle();
+      name.text = (row?['full_name'] ?? user.userMetadata?['full_name'] ?? '').toString();
+      mobile.text = (row?['mobile'] ?? user.userMetadata?['mobile'] ?? '').toString();
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Profile could not be loaded: $e')));
+    }
+    if (mounted) setState(() => loading = false);
+  }
+
+  Future<void> save() async {
+    final user = supabase.auth.currentUser!;
+    if (name.text.trim().isEmpty || mobile.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter your full name and mobile number.')));
+      return;
+    }
+    setState(() => saving = true);
+    try {
+      await supabase.from('Students').upsert({
+        'user_id': user.id, 'full_name': name.text.trim(),
+        'email': email, 'mobile': mobile.text.trim(),
+      }, onConflict: 'user_id');
+      await supabase.auth.updateUser(UserAttributes(data: {
+        'full_name': name.text.trim(), 'mobile': mobile.text.trim(),
+      }));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Profile saved.')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not save profile: $e')));
+    }
+    if (mounted) setState(() => saving = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('My Profile')),
+    body: loading ? const Center(child: CircularProgressIndicator()) :
+      ListView(padding: const EdgeInsets.all(20), children: [
+        const CircleAvatar(radius: 38, child: Icon(Icons.person, size: 42)),
+        const SizedBox(height: 18),
+        TextField(controller: name, textCapitalization: TextCapitalization.words,
+          decoration: const InputDecoration(labelText: 'Full name',
+            border: OutlineInputBorder(), prefixIcon: Icon(Icons.person_outline))),
+        const SizedBox(height: 14),
+        TextField(controller: mobile, keyboardType: TextInputType.phone,
+          decoration: const InputDecoration(labelText: 'Mobile number',
+            border: OutlineInputBorder(), prefixIcon: Icon(Icons.phone_outlined))),
+        const SizedBox(height: 14),
+        InputDecorator(decoration: const InputDecoration(labelText: 'Login email',
+          border: OutlineInputBorder(), prefixIcon: Icon(Icons.email_outlined)),
+          child: Text(email)),
+        const SizedBox(height: 24),
+        FilledButton.icon(onPressed: saving ? null : save,
+          icon: saving ? const SizedBox(width: 18, height: 18,
+            child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.save),
+          label: const Text('Save profile')),
+      ]),
+  );
+}
+
+class StudentHistoryPage extends StatefulWidget {
+  const StudentHistoryPage({super.key});
+  @override
+  State<StudentHistoryPage> createState() => _StudentHistoryPageState();
+}
+
+class _StudentHistoryPageState extends State<StudentHistoryPage> {
+  bool loading = true;
+  List<Map<String, dynamic>> attempts = [];
+  @override
+  void initState() { super.initState(); load(); }
+
+  Future<void> load() async {
+    setState(() => loading = true);
+    try {
+      final rows = await supabase.from('test_attempts')
+        .select('id,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(title)')
+        .eq('student_id', supabase.auth.currentUser!.id)
+        .order('started_at', ascending: false);
+      attempts = List<Map<String, dynamic>>.from(rows);
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not load history: $e')));
+    }
+    if (mounted) setState(() => loading = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('My Test History'),
+      actions: [IconButton(onPressed: load, icon: const Icon(Icons.refresh))]),
+    body: loading ? const Center(child: CircularProgressIndicator()) :
+      attempts.isEmpty ? const Center(child: Text('Your submitted tests will appear here.')) :
+      ListView(padding: const EdgeInsets.all(16), children: [
+        Text('${attempts.where((a) => a['submitted_at'] != null).length} completed · ${attempts.where((a) => a['submitted_at'] == null).length} unfinished',
+          style: const TextStyle(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 10),
+        for (final a in attempts) Card(child: ListTile(
+          leading: Icon(a['submitted_at'] == null ? Icons.pending_actions : Icons.task_alt,
+            color: a['submitted_at'] == null ? Colors.orange : Colors.green),
+          title: Text((a['academy_tests'] is Map
+            ? a['academy_tests']['title'] : 'Test') ?? 'Test',
+            style: const TextStyle(fontWeight: FontWeight.w800)),
+          subtitle: Text(a['submitted_at'] == null
+            ? 'Not submitted · Started: ${DateTime.parse(a['started_at']).toLocal()}'
+            : 'Score: ${a['score']} · Correct: ${a['correct_count']} · Wrong: ${a['wrong_count']}\\nSubmitted: ${DateTime.parse(a['submitted_at']).toLocal()}'),
+          isThreeLine: true,
+          trailing: a['submitted_at'] == null ? const Text('IN PROGRESS') :
+            const Icon(Icons.chevron_right),
+        )),
+      ]),
   );
 }
 
@@ -572,6 +865,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
   bool loading = true, submitting = false;
   List<Map<String, dynamic>> questions = [];
   final Map<String, String> answers = {};
+  final Set<String> markedForReview = {};
   String? attemptId, error;
   Map<String, dynamic>? result;
   Timer? timer;
@@ -605,16 +899,105 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
     if (mounted) setState(() => loading = false);
   }
 
+  Future<void> saveProgress() async {
+    if (attemptId == null || result != null) return;
+    try {
+      await supabase.from('test_attempts').update({'answers': answers})
+        .eq('id', attemptId!);
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Answer could not be synced: $e')));
+    }
+  }
+
+  Future<void> chooseAnswer(String questionId, int optionIndex) async {
+    setState(() => answers[questionId] = optionIndex.toString());
+    await saveProgress();
+  }
+
+  Future<void> clearAnswer(String questionId) async {
+    if (!answers.containsKey(questionId)) return;
+    setState(() => answers.remove(questionId));
+    await saveProgress();
+  }
+
+  Future<void> showQuestionPalette() async {
+    if (questions.isEmpty) return;
+    await showModalBottomSheet<void>(context: context, isScrollControlled: true,
+      builder: (ctx) => SafeArea(child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Question palette', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            const Text('Purple: answered · Orange: marked for review · Grey: not answered'),
+            const SizedBox(height: 14),
+            GridView.builder(
+              shrinkWrap: true, itemCount: questions.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 5, mainAxisSpacing: 10, crossAxisSpacing: 10,
+                childAspectRatio: 1.35),
+              itemBuilder: (ctx, index) {
+                final id = questions[index]['id'].toString();
+                final color = markedForReview.contains(id) ? const Color(0xFFFFE4C2)
+                  : answers.containsKey(id) ? const Color(0xFFE4DFFF)
+                  : const Color(0xFFF0F1F5);
+                return InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    setState(() => currentIndex = index);
+                  },
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: color,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: index == currentIndex
+                        ? const Color(0xFF5146A8) : Colors.transparent, width: 2)),
+                    child: Text((index + 1).toString(),
+                      style: const TextStyle(fontWeight: FontWeight.w800)),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      )),
+    );
+  }
+
+  Future<void> confirmSubmitTest() async {
+    final unanswered = questions.length - answers.length;
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      title: const Text('Submit test?'),
+      content: Text('Answered: ${answers.length}\\nUnanswered: $unanswered\\nMarked for review: ${markedForReview.length}\\n\\nAfter submission, answers cannot be changed.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Continue test')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Submit now')),
+      ],
+    ));
+    if (ok == true) await submitTest();
+  }
+
   Future<void> submitTest() async {
     if (submitting || result != null || attemptId == null) return;
     setState(() => submitting = true);
     timer?.cancel();
     try {
+      await supabase.from('test_attempts').update({'answers': answers})
+        .eq('id', attemptId!);
       final response = await supabase.rpc('submit_test_attempt', params: {
         'p_attempt_id': attemptId, 'p_answers': answers,
       });
       result = Map<String, dynamic>.from(response as Map);
-    } catch (e) { error = 'Submission failed: ' + e.toString(); }
+    } catch (e) {
+      error = 'Submission failed: $e';
+      timer = Timer.periodic(const Duration(seconds: 1), (t) {
+        if (!mounted || result != null) { t.cancel(); return; }
+        if (secondsLeft <= 1) { t.cancel(); }
+        else { setState(() => secondsLeft--); }
+      });
+    }
     if (mounted) setState(() => submitting = false);
   }
 
@@ -632,7 +1015,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
         borderRadius: BorderRadius.circular(15),
         child: InkWell(
           borderRadius: BorderRadius.circular(15),
-          onTap: submitting ? null : () => setState(() => answers[id] = index.toString()),
+          onTap: submitting ? null : () => chooseAnswer(id, index),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
             decoration: BoxDecoration(
@@ -785,6 +1168,32 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
               ]),
             ]),
           )),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Row(children: [
+              Expanded(child: TextButton.icon(
+                onPressed: showQuestionPalette,
+                icon: const Icon(Icons.grid_view_rounded),
+                label: const Text('Question palette'))),
+              Expanded(child: TextButton.icon(
+                onPressed: () {
+                  final id = questions[currentIndex]['id'].toString();
+                  setState(() {
+                    if (markedForReview.contains(id)) { markedForReview.remove(id); }
+                    else { markedForReview.add(id); }
+                  });
+                },
+                icon: Icon(markedForReview.contains(q?['id']?.toString())
+                  ? Icons.bookmark_added : Icons.bookmark_add_outlined),
+                label: Text(markedForReview.contains(q?['id']?.toString())
+                  ? 'Marked' : 'Mark review'))),
+              Expanded(child: TextButton.icon(
+                onPressed: answers.containsKey(q?['id']?.toString())
+                  ? () => clearAnswer(q!['id'].toString()) : null,
+                icon: const Icon(Icons.backspace_outlined),
+                label: const Text('Clear')),
+            ]),
+          ),
           SafeArea(top: false, child: Container(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
             decoration: const BoxDecoration(color: Colors.white,
@@ -798,7 +1207,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
               const SizedBox(width: 10),
               Expanded(child: FilledButton(
                 onPressed: submitting ? null : (currentIndex == total - 1
-                  ? submitTest : () => setState(() => currentIndex++)),
+                  ? confirmSubmitTest : () => setState(() => currentIndex++)),
                 style: FilledButton.styleFrom(backgroundColor: const Color(0xFF5146A8),
                   minimumSize: const Size(0, 49),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
