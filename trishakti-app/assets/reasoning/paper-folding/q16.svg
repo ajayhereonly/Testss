@@ -8,14 +8,14 @@
   <rect x="65" y="195" width="190" height="190" fill="#fff" stroke="#344054" stroke-width="4"/>
   <line x1="160" y1="195" x2="160" y2="385" stroke="#2563eb" stroke-width="3" stroke-dasharray="9 7"/>
   <path d="M220 285 L176 285 M188 273 L176 285 L188 297" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="160" y="420" font-family="Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#172033">Fold bottom half upward</text>
+  <text x="160" y="420" font-family="Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#172033">Fold right half to left</text>
   <path d="M280 290 L330 290" stroke="#98a2b3" stroke-width="4" stroke-linecap="round"/>
   <path d="M318 278 L330 290 L318 302" fill="none" stroke="#98a2b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="350" y="174" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#172033">2. FOLD AGAIN</text>
   <rect x="350" y="195" width="95" height="190" fill="#fff" stroke="#344054" stroke-width="4"/>
   <line x1="350" y1="290" x2="445" y2="290" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 6"/>
   <path d="M397 350 L397 306 M385 318 L397 306 L409 318" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="397" y="420" font-family="Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#172033">Fold right half to left</text>
+  <text x="397" y="420" font-family="Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#172033">Fold bottom half upward</text>
   <path d="M470 290 L525 290" stroke="#98a2b3" stroke-width="4" stroke-linecap="round"/>
   <path d="M513 278 L525 290 L513 302" fill="none" stroke="#98a2b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="550" y="174" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#172033">3. PUNCH</text>
