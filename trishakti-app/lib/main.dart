@@ -647,21 +647,45 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   }
 
   Future<void> openTest(Map<String, dynamic> test) async {
+    Map<String, dynamic>? existingAttempt;
+    try {
+      final pendingRows = await supabase.from('test_attempts')
+        .select('id,answers,marked_for_review,started_at,submitted_at')
+        .eq('test_id', test['id'])
+        .eq('student_id', supabase.auth.currentUser!.id)
+        .order('started_at', ascending: false)
+        .limit(10);
+      for (final row in pendingRows) {
+        final attempt = Map<String, dynamic>.from(row);
+        if (attempt['submitted_at'] == null) {
+          existingAttempt = attempt;
+          break;
+        }
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not check your saved attempt: $e')));
+      return;
+    }
+
     final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
       title: Text(test['title'] ?? 'Online Test'),
-      content: Text(
-        'Duration: ${test['duration_minutes'] ?? 30} minutes\\n'
-        'Correct answer: +${test['marks_per_question'] ?? 1} marks\\n'
-        'Negative marking: −${test['negative_marks'] ?? 0.333} marks\\n\\n'
-        'The timer starts as soon as you begin. Your selected answers are saved online.'),
+      content: Text(existingAttempt == null
+        ? 'Duration: ${test['duration_minutes'] ?? 30} minutes\\n'
+          'Correct answer: +${test['marks_per_question'] ?? 1} marks\\n'
+          'Negative marking: −${test['negative_marks'] ?? 0.333} marks\\n\\n'
+          'The timer starts when you begin. Your answers are saved online.'
+        : 'You have an unfinished attempt for this test. Resume it to continue with your saved answers. The original timer will continue from when you first started.'),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Start Test')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true),
+          child: Text(existingAttempt == null ? 'Start Test' : 'Resume Test')),
       ],
     ));
     if (ok == true && mounted) {
       await Navigator.push(context, MaterialPageRoute(
-        builder: (_) => OnlineTestPage(test: test)));
+        builder: (_) => OnlineTestPage(test: test, existingAttempt: existingAttempt)));
       await load();
     }
   }
@@ -882,7 +906,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
     setState(() => loading = true);
     try {
       final rows = await supabase.from('test_attempts')
-        .select('id,test_id,answers,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description)')
+        .select('id,test_id,answers,marked_for_review,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description)')
         .eq('student_id', supabase.auth.currentUser!.id)
         .order('started_at', ascending: false);
       attempts = List<Map<String, dynamic>>.from(rows);
@@ -916,16 +940,215 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
           trailing: a['submitted_at'] == null
             ? const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF5146A8))
             : const Icon(Icons.verified_rounded, color: Colors.green),
-          onTap: a['submitted_at'] == null && a['academy_tests'] is Map
+          onTap: a['academy_tests'] is Map
             ? () async {
                 final test = Map<String, dynamic>.from(a['academy_tests']);
-                await Navigator.push(context, MaterialPageRoute(
-                  builder: (_) => OnlineTestPage(test: test, existingAttempt: a)));
+                if (a['submitted_at'] == null) {
+                  await Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => OnlineTestPage(test: test, existingAttempt: a)));
+                } else {
+                  await Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => AttemptReviewPage(
+                      attemptId: a['id'].toString(),
+                      title: (test['title'] ?? 'Test review').toString(),
+                    )));
+                }
                 await load();
               }
             : null,
         )),
       ]),
+  );
+}
+
+
+class AttemptReviewPage extends StatefulWidget {
+  const AttemptReviewPage({super.key, required this.attemptId, required this.title});
+  final String attemptId;
+  final String title;
+
+  @override
+  State<AttemptReviewPage> createState() => _AttemptReviewPageState();
+}
+
+class _AttemptReviewPageState extends State<AttemptReviewPage> {
+  bool loading = true;
+  String? error;
+  List<Map<String, dynamic>> questions = [];
+
+  @override
+  void initState() {
+    super.initState();
+    load();
+  }
+
+  Future<void> load() async {
+    try {
+      final response = await supabase.rpc('get_attempt_review', params: {
+        'p_attempt_id': widget.attemptId,
+      });
+      if (response is! List) {
+        throw Exception('Unexpected review response from server.');
+      }
+      questions = response
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .toList();
+    } catch (e) {
+      error = 'Could not load answer review: $e';
+    }
+    if (mounted) setState(() => loading = false);
+  }
+
+  Widget _optionTile(int index, String text, int? selected, int correct) {
+    final isCorrect = index == correct;
+    final isSelected = index == selected;
+    final background = isCorrect
+        ? const Color(0xFFE7F5EC)
+        : isSelected
+            ? const Color(0xFFFFE9E9)
+            : Colors.white;
+    final border = isCorrect
+        ? const Color(0xFF2E8B57)
+        : isSelected
+            ? const Color(0xFFD9534F)
+            : const Color(0xFFE4E7EF);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: border),
+      ),
+      child: Row(children: [
+        CircleAvatar(
+          radius: 14,
+          backgroundColor: (isCorrect || isSelected)
+              ? (isCorrect ? const Color(0xFF2E8B57) : const Color(0xFFD9534F))
+              : const Color(0xFFF0F1F5),
+          child: Text(
+            String.fromCharCode(65 + index),
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: (isCorrect || isSelected) ? Colors.white : Colors.black87,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text)),
+        if (isCorrect)
+          const Icon(Icons.check_circle, color: Color(0xFF2E8B57))
+        else if (isSelected)
+          const Icon(Icons.cancel, color: Color(0xFFD9534F)),
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFFF5F6FB),
+    appBar: AppBar(title: Text(widget.title, maxLines: 1,
+      overflow: TextOverflow.ellipsis)),
+    body: loading
+        ? const Center(child: CircularProgressIndicator())
+        : error != null
+            ? Center(child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(error!, textAlign: TextAlign.center)))
+            : questions.isEmpty
+                ? const Center(child: Text('No answer review is available.'))
+                : ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      Text(
+                        '${questions.length} questions · Correct answers and explanations',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 12),
+                      for (final question in questions) Builder(builder: (context) {
+                        final rawOptions = question['options'];
+                        final options = rawOptions is List
+                            ? rawOptions
+                            : <dynamic>[];
+                        final selected = int.tryParse(
+                          (question['selected_option'] ?? '').toString());
+                        final correct = int.tryParse(
+                          (question['correct_option'] ?? '').toString()) ?? -1;
+                        final number = question['question_number'] ?? '';
+                        final imageUrl = (question['image_url'] ?? '').toString().trim();
+                        return Card(
+                          elevation: 0,
+                          margin: const EdgeInsets.only(bottom: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: const BorderSide(color: Color(0xFFE5E7EF))),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Q$number',
+                                  style: const TextStyle(
+                                    color: Color(0xFF5146A8),
+                                    fontWeight: FontWeight.w800)),
+                                const SizedBox(height: 8),
+                                Text((question['prompt'] ?? '').toString(),
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.4)),
+                                if (imageUrl.isNotEmpty) ...[
+                                  const SizedBox(height: 12),
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: imageUrl.toLowerCase().contains('.svg')
+                                        ? SvgPicture.network(
+                                            imageUrl,
+                                            placeholderBuilder: (_) => const SizedBox(
+                                              height: 140,
+                                              child: Center(child: CircularProgressIndicator())),
+                                          )
+                                        : Image.network(
+                                            imageUrl,
+                                            fit: BoxFit.contain,
+                                            errorBuilder: (_, __, ___) => const Text(
+                                              'Question image could not be loaded.'),
+                                          ),
+                                  ),
+                                ],
+                                const SizedBox(height: 12),
+                                for (var i = 0; i < options.length; i++)
+                                  _optionTile(i, options[i].toString(), selected, correct),
+                                const SizedBox(height: 6),
+                                Text(
+                                  selected == null
+                                      ? 'Your answer: Not answered'
+                                      : 'Your answer: Option ${String.fromCharCode(65 + selected)}',
+                                  style: const TextStyle(fontWeight: FontWeight.w600)),
+                                Text(
+                                  correct >= 0
+                                      ? 'Correct answer: Option ${String.fromCharCode(65 + correct)}'
+                                      : 'Correct answer unavailable',
+                                  style: const TextStyle(
+                                    color: Color(0xFF2E8B57),
+                                    fontWeight: FontWeight.w700)),
+                                if ((question['explanation'] ?? '').toString().trim().isNotEmpty) ...[
+                                  const SizedBox(height: 10),
+                                  const Text('Explanation',
+                                    style: TextStyle(fontWeight: FontWeight.w800)),
+                                  const SizedBox(height: 4),
+                                  Text(question['explanation'].toString(),
+                                    style: const TextStyle(height: 1.4)),
+                                ],
+                              ],
+                            ),
+                          ),
+                        );
+                      }),
+                    ],
+                  ),
   );
 }
 
@@ -963,6 +1186,10 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
         if (rawAnswers is Map) {
           rawAnswers.forEach((key, value) => answers[key.toString()] = value.toString());
         }
+        final rawMarked = saved['marked_for_review'];
+        if (rawMarked is List) {
+          markedForReview.addAll(rawMarked.map((value) => value.toString()));
+        }
         final startedAt = DateTime.parse(saved['started_at'].toString()).toLocal();
         final elapsed = DateTime.now().difference(startedAt).inSeconds;
         secondsLeft = elapsed >= durationSeconds ? 0 : durationSeconds - elapsed;
@@ -996,8 +1223,10 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
   Future<void> saveProgress() async {
     if (attemptId == null || result != null) return;
     try {
-      await supabase.from('test_attempts').update({'answers': answers})
-        .eq('id', attemptId!);
+      await supabase.from('test_attempts').update({
+        'answers': answers,
+        'marked_for_review': markedForReview.toList(),
+      }).eq('id', attemptId!);
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Answer could not be synced: $e')));
@@ -1190,6 +1419,18 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                 result!['wrong'].toString() + '  ·  Unanswered: ' + result!['unanswered'].toString(),
                 textAlign: TextAlign.center),
               const SizedBox(height: 20),
+              OutlinedButton.icon(
+                onPressed: attemptId == null ? null : () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => AttemptReviewPage(
+                    attemptId: attemptId!,
+                    title: (widget.test['title'] ?? 'Test review').toString(),
+                  )),
+                ),
+                icon: const Icon(Icons.fact_check_outlined),
+                label: const Text('Review Answers'),
+              ),
+              const SizedBox(height: 8),
               FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
             ],
           )),
@@ -1283,12 +1524,16 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                 icon: const Icon(Icons.grid_view_rounded),
                 label: const Text('Question palette'))),
               Expanded(child: TextButton.icon(
-                onPressed: () {
+                onPressed: submitting ? null : () async {
                   final id = questions[currentIndex]['id'].toString();
                   setState(() {
-                    if (markedForReview.contains(id)) { markedForReview.remove(id); }
-                    else { markedForReview.add(id); }
+                    if (markedForReview.contains(id)) {
+                      markedForReview.remove(id);
+                    } else {
+                      markedForReview.add(id);
+                    }
                   });
+                  await saveProgress();
                 },
                 icon: Icon(markedForReview.contains(q?['id']?.toString())
                   ? Icons.bookmark_added : Icons.bookmark_add_outlined),
