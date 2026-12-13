@@ -50,7 +50,12 @@ class AuthGate extends StatelessWidget {
     stream: supabase.auth.onAuthStateChange,
     builder: (context, snapshot) {
       final session = snapshot.data?.session ?? supabase.auth.currentSession;
-      return session == null ? const LoginPage() : const ChapterLibraryPage();
+      if (session == null) return const LoginPage();
+      final role = supabase.auth.currentUser?.appMetadata['role'] ??
+          supabase.auth.currentUser?.appMetadata['app_role'];
+      return role == 'teacher'
+          ? const TeacherDashboardPage()
+          : const ChapterLibraryPage();
     },
   );
 }
@@ -66,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
   final mobile = TextEditingController();
   final email = TextEditingController();
   final password = TextEditingController();
-  bool register = false, busy = false, obscure = true;
+  bool register = false, busy = false, obscure = true, teacherMode = false;
 
   @override
   void dispose() {
@@ -94,13 +99,23 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> submit() async {
     final mail = email.text.trim();
     if (mail.isEmpty || password.text.length < 6 ||
-        (register && (name.text.trim().isEmpty || mobile.text.trim().isEmpty))) {
+        (register && !teacherMode && (name.text.trim().isEmpty || mobile.text.trim().isEmpty))) {
       message('Fill all required fields. Password must contain at least 6 characters.', error: true);
       return;
     }
     setState(() => busy = true);
     try {
-      if (register) {
+      if (teacherMode) {
+        final response = await supabase.auth.signInWithPassword(
+          email: mail, password: password.text,
+        );
+        final role = response.user?.appMetadata['role'] ??
+            response.user?.appMetadata['app_role'];
+        if (role != 'teacher') {
+          await supabase.auth.signOut();
+          message('This account is not enabled for Teacher access. Ask the academy admin to assign the teacher role.', error: true);
+        }
+      } else if (register) {
         final response = await supabase.auth.signUp(
           email: mail, password: password.text,
           data: {'full_name': name.text.trim(), 'mobile': mobile.text.trim()},
@@ -138,12 +153,14 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.all(24),
       child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Text('Student Account', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+          Text(teacherMode ? 'Teacher Login' : 'Student Account',
+            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
-          Text(register ? 'Create your student account' : 'Sign in to access Reasoning tests',
+          Text(teacherMode ? 'Sign in with your academy teacher account'
+              : (register ? 'Create your student account' : 'Sign in to access Reasoning tests'),
             style: const TextStyle(color: Colors.black54)),
           const SizedBox(height: 24),
-          if (register) ...[
+          if (register && !teacherMode) ...[
             TextField(controller: name, decoration: const InputDecoration(labelText: 'Full name', border: OutlineInputBorder())),
             const SizedBox(height: 14),
             TextField(controller: mobile, keyboardType: TextInputType.phone,
@@ -161,12 +178,64 @@ class _LoginPageState extends State<LoginPage> {
           SizedBox(height: 50, child: FilledButton(onPressed: busy ? null : submit,
             child: busy ? const CircularProgressIndicator(color: Colors.white)
               : Text(register ? 'CREATE ACCOUNT' : 'SIGN IN'))),
-          TextButton(onPressed: busy ? null : () => setState(() => register = !register),
-            child: Text(register ? 'Already registered? Sign in' : 'New student? Create account')),
+          if (!teacherMode)
+            TextButton(onPressed: busy ? null : () => setState(() => register = !register),
+              child: Text(register ? 'Already registered? Sign in' : 'New student? Create account')),
+          const Divider(height: 28),
+          TextButton(
+            onPressed: busy ? null : () => setState(() {
+              teacherMode = !teacherMode;
+              register = false;
+            }),
+            child: Text(teacherMode ? 'Back to Student Login' : 'Teacher Login'),
+          ),
         ]),
       ),
     )),
   );
+}
+
+
+class TeacherDashboardPage extends StatelessWidget {
+  const TeacherDashboardPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final email = supabase.auth.currentUser?.email ?? '';
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('TEACHER PANEL'),
+        actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: () async => supabase.auth.signOut(),
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(22),
+        children: [
+          const Text('Trishakti Defence Academy',
+            style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 6),
+          Text('Signed in as $email', style: const TextStyle(color: Colors.black54)),
+          const SizedBox(height: 24),
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(18),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Teacher access enabled',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                SizedBox(height: 8),
+                Text('Teacher authentication is active. Test creation, publishing, student reports and scheduling still need their database tables and teacher APIs to be connected.'),
+              ]),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class ReasoningTest {
