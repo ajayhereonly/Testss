@@ -303,16 +303,27 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
               child: Stack(
                 children: [
                   for (var i = 0; i < _events.length && i < 5; i++)
-                    Positioned(
-                      left: 8 + (i % 2) * 95.0,
-                      bottom: 0,
-                      child: _FloatingLiveBubble(
-                        key: ValueKey(_events[_events.length - 1 - i]['id']),
-                        name: (_events[_events.length - 1 - i]['sender_first_name'] ?? 'Student').toString(),
-                        text: _eventLabel(_events[_events.length - 1 - i]),
-                        isChat: _events[_events.length - 1 - i]['event_type'] == 'chat',
-                      ),
-                    ),
+                    Builder(builder: (context) {
+                      final event = _events[_events.length - 1 - i];
+                      final type = event['event_type'];
+                      final key = (event['event_key'] ?? '').toString();
+                      final gift = type == 'gift' ? _giftById(key) : null;
+                      final reaction = type == 'reaction' ? _reactionByKey(key) : null;
+                      final gifUrl = gift == null ? null : client.storage.from('live-gifts')
+                          .getPublicUrl(gift['gif_path'].toString());
+                      return Positioned(
+                        left: 8 + (i % 2) * 95.0,
+                        bottom: 0,
+                        child: _FloatingLiveBubble(
+                          key: ValueKey(event['id']),
+                          name: (event['sender_first_name'] ?? 'Student').toString(),
+                          text: _eventLabel(event),
+                          isChat: type == 'chat',
+                          imageUrl: gifUrl,
+                          emoji: reaction?['emoji'] ?? (gift == null ? null : (gift['emoji'] ?? '🎁').toString()),
+                        ),
+                      );
+                    }),
                 ],
               ),
             ),
@@ -362,10 +373,14 @@ class _FloatingLiveBubble extends StatefulWidget {
     required this.name,
     required this.text,
     required this.isChat,
+    this.imageUrl,
+    this.emoji,
   });
   final String name;
   final String text;
   final bool isChat;
+  final String? imageUrl;
+  final String? emoji;
 
   @override
   State<_FloatingLiveBubble> createState() => _FloatingLiveBubbleState();
@@ -404,16 +419,30 @@ class _FloatingLiveBubbleState extends State<_FloatingLiveBubble>
         borderRadius: BorderRadius.circular(18),
         boxShadow: const [BoxShadow(color: Color(0x18000000), blurRadius: 8, offset: Offset(0, 3))],
       ),
-      child: Text(
-        widget.isChat ? '${widget.name}: ${widget.text}' : '${widget.name} · ${widget.text}',
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: widget.isChat ? Colors.white : const Color(0xFF272F66),
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (widget.imageUrl != null)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.network(widget.imageUrl!, width: 42, height: 42,
+              fit: BoxFit.cover, errorBuilder: (_, __, ___) =>
+                Text(widget.emoji ?? '🎁', style: const TextStyle(fontSize: 23))),
+          )
+        else if (widget.emoji != null)
+          Padding(
+            padding: const EdgeInsets.only(right: 5),
+            child: Text(widget.emoji!, style: const TextStyle(fontSize: 20)),
+          ),
+        Flexible(child: Text(
+          widget.isChat ? '${widget.name}: ${widget.text}' : '${widget.name} · ${widget.text}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: widget.isChat ? Colors.white : const Color(0xFF272F66),
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+          ),
+        )),
+      ]),
     ),
   );
 }
