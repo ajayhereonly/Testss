@@ -184,7 +184,6 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
     final selected = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['gif', 'mp3'],
-      allowMultiple: true,
     );
     if (selected.isEmpty) return;
 
