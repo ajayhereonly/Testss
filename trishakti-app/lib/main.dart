@@ -1396,11 +1396,12 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
             : Row(mainAxisSize: MainAxisSize.min, children: [
                 if (canReviewAttempt(a))
                   IconButton(
-                    tooltip: 'View both leaderboards',
+                    tooltip: 'View leaderboard and answer sheets',
                     onPressed: a['academy_tests'] is Map ? () => Navigator.push(
                       context, MaterialPageRoute(builder: (_) => TestLeaderboardsPage(
                         testId: a['test_id'].toString(),
                         testTitle: ((a['academy_tests'] as Map)['title'] ?? 'Test').toString(),
+                        isLive: (a['academy_tests'] as Map)['is_live'] == true,
                       ))) : null,
                     icon: const Icon(Icons.leaderboard_outlined, color: Color(0xFF5146A8)),
                   )
@@ -1960,6 +1961,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                     builder: (_) => TestLeaderboardsPage(
                       testId: widget.test['id'].toString(),
                       testTitle: (widget.test['title'] ?? 'Test leaderboard').toString(),
+                      isLive: widget.test['is_live'] == true,
                     ),
                   )),
                   icon: const Icon(Icons.leaderboard_outlined),
