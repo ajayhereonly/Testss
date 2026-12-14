@@ -188,132 +188,19 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
     );
     if (selected.isEmpty) return;
 
+    String baseName(PlatformFile file) {
+      final dot = file.name.lastIndexOf('.');
+      return dot > 0 ? file.name.substring(0, dot) : file.name;
+    }
+
     final gifFiles = selected.where((file) =>
       (file.extension ?? '').toLowerCase() == 'gif').toList();
-    final soundFiles = <String, PlatformFile>{
-      for (final file in selected.where((file) =>
-        (file.extension ?? '').toLowerCase() == 'mp3'))
-        file.name.replaceFirst(RegExp(r'\\.[^.]+
-    final file = await _pickFile(extensions: ['mp3']);
-    if (file == null) return;
-    if (mounted) setState(() => saving = true);
-    try {
-      final path = 'reaction-sounds/$key-${DateTime.now().microsecondsSinceEpoch}.mp3';
-      await _uploadBytes(
-        bytes: await file.readAsBytes(),
-        path: path,
-        contentType: 'audio/mpeg',
-      );
-      await client.from('live_reaction_sounds').upsert({
-        'reaction_key': key,
-        'sound_path': path,
-        'updated_by': client.auth.currentUser!.id,
-        'updated_at': DateTime.now().toUtc().toIso8601String(),
-      });
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$label sound saved.')),
-      );
-      await load();
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Sound upload failed: $e')),
-      );
-    } finally {
-      if (mounted) setState(() => saving = false);
+    final soundFiles = <String, PlatformFile>{};
+    for (final file in selected) {
+      if ((file.extension ?? '').toLowerCase() == 'mp3') {
+        soundFiles[baseName(file).toLowerCase()] = file;
+      }
     }
-  }
-
-  Future<void> deactivateGift(Map<String, dynamic> gift) async {
-    try {
-      await client.from('live_gift_assets')
-        .update({'is_active': false}).eq('id', gift['id']);
-      await load();
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not remove gift: $e')),
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF5F6FB),
-    appBar: AppBar(
-      title: const Text('LIVE GIF & SOUND LIBRARY'),
-      actions: [IconButton(onPressed: load, icon: const Icon(Icons.refresh))],
-    ),
-    floatingActionButton: FloatingActionButton.extended(
-      onPressed: saving ? null : addGift,
-      icon: saving
-        ? const SizedBox(width: 18, height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-        : const Icon(Icons.add),
-      label: const Text('Add GIF Gift'),
-    ),
-    body: loading
-      ? const Center(child: CircularProgressIndicator())
-      : ListView(padding: const EdgeInsets.fromLTRB(14, 14, 14, 90), children: [
-          OutlinedButton.icon(
-            onPressed: saving ? null : importGiftPack,
-            icon: const Icon(Icons.library_add_outlined),
-            label: const Text('Import GIF + MP3 Gift Pack'),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(bottom: 12),
-            child: Text(
-              'Extract the gift ZIP on your device, then select all matching .gif and .mp3 files together. Each pair becomes one live gift.',
-              style: TextStyle(color: Colors.black54, fontSize: 12),
-            ),
-          ),
-          const Text('GIF GIFTS', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
-          const SizedBox(height: 8),
-          if (gifts.isEmpty)
-            const Card(child: Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('No gifts uploaded yet. Add a GIF and its matching MP3 sound.'),
-            )),
-          for (final gift in gifts) Card(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              leading: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.network(
-                  client.storage.from('live-gifts').getPublicUrl(gift['gif_path'].toString()),
-                  width: 56, height: 56, fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => CircleAvatar(
-                    child: Text((gift['emoji'] ?? '🎁').toString())),
-                ),
-              ),
-              title: Text((gift['title'] ?? 'Gift').toString(),
-                style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text(gift['sound_path'] == null ? 'GIF · no sound' : 'GIF + MP3 sound'),
-              trailing: IconButton(
-                tooltip: 'Remove gift',
-                onPressed: () => deactivateGift(gift),
-                icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-              ),
-            ),
-          ),
-          const Divider(height: 30),
-          const Text('REACTION SOUNDS', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
-          const SizedBox(height: 8),
-          const Text('Upload the exact meme/effect sound you want for each reaction. Until uploaded, that reaction remains silent.',
-            style: TextStyle(color: Colors.black54, fontSize: 12)),
-          const SizedBox(height: 8),
-          for (final item in reactionRows) ListTile(
-            leading: Text(item['emoji']!, style: const TextStyle(fontSize: 26)),
-            title: Text(item['label']!, style: const TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text(reactionSounds.containsKey(item['key']) ? 'Sound uploaded' : 'No sound uploaded yet'),
-            trailing: OutlinedButton(
-              onPressed: saving ? null : () => uploadReactionSound(item['key']!, item['label']!),
-              child: Text(reactionSounds.containsKey(item['key']) ? 'Replace' : 'Upload MP3'),
-            ),
-          ),
-        ]),
-  );
-}
-), '').toLowerCase(): file,
-    };
     if (gifFiles.isEmpty) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Select the GIF files and their matching MP3 files.')),
@@ -332,116 +219,10 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
       };
 
       for (final gif in gifFiles) {
-        final baseName = gif.name.replaceFirst(RegExp(r'\\.[^.]+
-    final file = await _pickFile(extensions: ['mp3']);
-    if (file == null) return;
-    if (mounted) setState(() => saving = true);
-    try {
-      final path = 'reaction-sounds/$key-${DateTime.now().microsecondsSinceEpoch}.mp3';
-      await _uploadBytes(
-        bytes: await file.readAsBytes(),
-        path: path,
-        contentType: 'audio/mpeg',
-      );
-      await client.from('live_reaction_sounds').upsert({
-        'reaction_key': key,
-        'sound_path': path,
-        'updated_by': client.auth.currentUser!.id,
-        'updated_at': DateTime.now().toUtc().toIso8601String(),
-      });
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$label sound saved.')),
-      );
-      await load();
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Sound upload failed: $e')),
-      );
-    } finally {
-      if (mounted) setState(() => saving = false);
-    }
-  }
-
-  Future<void> deactivateGift(Map<String, dynamic> gift) async {
-    try {
-      await client.from('live_gift_assets')
-        .update({'is_active': false}).eq('id', gift['id']);
-      await load();
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not remove gift: $e')),
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF5F6FB),
-    appBar: AppBar(
-      title: const Text('LIVE GIF & SOUND LIBRARY'),
-      actions: [IconButton(onPressed: load, icon: const Icon(Icons.refresh))],
-    ),
-    floatingActionButton: FloatingActionButton.extended(
-      onPressed: saving ? null : addGift,
-      icon: saving
-        ? const SizedBox(width: 18, height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-        : const Icon(Icons.add),
-      label: const Text('Add GIF Gift'),
-    ),
-    body: loading
-      ? const Center(child: CircularProgressIndicator())
-      : ListView(padding: const EdgeInsets.fromLTRB(14, 14, 14, 90), children: [
-          const Text('GIF GIFTS', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
-          const SizedBox(height: 8),
-          if (gifts.isEmpty)
-            const Card(child: Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('No gifts uploaded yet. Add a GIF and its matching MP3 sound.'),
-            )),
-          for (final gift in gifts) Card(
-            margin: const EdgeInsets.only(bottom: 8),
-            child: ListTile(
-              leading: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.network(
-                  client.storage.from('live-gifts').getPublicUrl(gift['gif_path'].toString()),
-                  width: 56, height: 56, fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => CircleAvatar(
-                    child: Text((gift['emoji'] ?? '🎁').toString())),
-                ),
-              ),
-              title: Text((gift['title'] ?? 'Gift').toString(),
-                style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text(gift['sound_path'] == null ? 'GIF · no sound' : 'GIF + MP3 sound'),
-              trailing: IconButton(
-                tooltip: 'Remove gift',
-                onPressed: () => deactivateGift(gift),
-                icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-              ),
-            ),
-          ),
-          const Divider(height: 30),
-          const Text('REACTION SOUNDS', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
-          const SizedBox(height: 8),
-          const Text('Upload the exact meme/effect sound you want for each reaction. Until uploaded, that reaction remains silent.',
-            style: TextStyle(color: Colors.black54, fontSize: 12)),
-          const SizedBox(height: 8),
-          for (final item in reactionRows) ListTile(
-            leading: Text(item['emoji']!, style: const TextStyle(fontSize: 26)),
-            title: Text(item['label']!, style: const TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text(reactionSounds.containsKey(item['key']) ? 'Sound uploaded' : 'No sound uploaded yet'),
-            trailing: OutlinedButton(
-              onPressed: saving ? null : () => uploadReactionSound(item['key']!, item['label']!),
-              child: Text(reactionSounds.containsKey(item['key']) ? 'Replace' : 'Upload MP3'),
-            ),
-          ),
-        ]),
-  );
-}
-), '');
-        final title = baseName
-          .replaceAll(RegExp(r'[-_]+'), ' ')
+        final rawName = baseName(gif);
+        final title = rawName
+          .replaceAll('-', ' ')
+          .replaceAll('_', ' ')
           .split(' ')
           .where((word) => word.isNotEmpty)
           .map((word) => word[0].toUpperCase() + word.substring(1))
@@ -452,7 +233,7 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
         }
 
         final stamp = DateTime.now().microsecondsSinceEpoch.toString();
-        final base = 'gifts/imported_${stamp}_${_safeFileName(baseName)}';
+        final base = 'gifts/imported_${stamp}_${_safeFileName(rawName)}';
         final gifPath = await _uploadBytes(
           bytes: await gif.readAsBytes(),
           path: '$base.gif',
@@ -460,7 +241,7 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
         );
 
         String? soundPath;
-        final sound = soundFiles[baseName.toLowerCase()];
+        final sound = soundFiles[rawName.toLowerCase()];
         if (sound != null) {
           soundPath = await _uploadBytes(
             bytes: await sound.readAsBytes(),
