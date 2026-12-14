@@ -9,6 +9,7 @@ import 'academy_hub_page.dart';
 import 'teacher_academy_page.dart';
 import 'leaderboards_page.dart';
 import 'live_classroom_page.dart';
+import 'gift_library_page.dart';
 
 const supabaseUrl = 'https://fvocbaawmqmypctdvbla.supabase.co';
 const supabasePublishableKey = 'sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2';
@@ -479,6 +480,9 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
       IconButton(tooltip: 'Student Reports', onPressed: () => Navigator.push(context,
         MaterialPageRoute(builder: (_) => const TeacherReportsPage())),
         icon: const Icon(Icons.assessment_outlined)),
+      IconButton(tooltip: 'GIF & Sound Library', onPressed: () => Navigator.push(context,
+        MaterialPageRoute(builder: (_) => const GiftLibraryPage())),
+        icon: const Icon(Icons.card_giftcard_outlined)),
       IconButton(tooltip: 'Sign out', onPressed: () async => supabase.auth.signOut(), icon: const Icon(Icons.logout)),
     ]),
     floatingActionButton: FloatingActionButton.extended(
