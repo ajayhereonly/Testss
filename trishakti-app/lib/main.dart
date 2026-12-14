@@ -1969,8 +1969,8 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(20)),
-                    child: const Text('REASONING PRACTICE',
-                      style: TextStyle(color: Colors.white, fontSize: 10,
+                    child: Text(widget.test['is_live'] == true ? 'LIVE REASONING TEST' : 'REASONING PRACTICE',
+                      style: const TextStyle(color: Colors.white, fontSize: 10,
                         letterSpacing: 1.2, fontWeight: FontWeight.w800))),
                   const SizedBox(height: 17),
                   Text('Q' + (q?['question_number'] ?? currentIndex + 1).toString(),
