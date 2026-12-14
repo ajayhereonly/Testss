@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class TestLeaderboardsPage extends StatefulWidget {
-  const TestLeaderboardsPage({super.key, required this.testId, required this.testTitle});
+  const TestLeaderboardsPage({super.key, required this.testId, required this.testTitle, this.isLive = false});
   final String testId;
   final String testTitle;
+  final bool isLive;
 
   @override
   State<TestLeaderboardsPage> createState() => _TestLeaderboardsPageState();
@@ -31,7 +32,7 @@ class _TestLeaderboardsPageState extends State<TestLeaderboardsPage>
   @override
   void initState() {
     super.initState();
-    tabs = TabController(length: 2, vsync: this);
+    tabs = TabController(length: widget.isLive ? 1 : 2, vsync: this);
     load();
   }
 
@@ -326,10 +327,12 @@ class _TestLeaderboardsPageState extends State<TestLeaderboardsPage>
         labelColor: const Color(0xFF5146A8),
         unselectedLabelColor: Colors.black54,
         indicatorColor: const Color(0xFF5146A8),
-        tabs: const [
-          Tab(text: 'First Attempt'),
-          Tab(text: 'Best Score'),
-        ],
+        tabs: widget.isLive
+          ? const [Tab(text: 'Official First Attempt')]
+          : const [
+              Tab(text: 'First Attempt'),
+              Tab(text: 'Best Score'),
+            ],
       ),
       actions: [IconButton(onPressed: load, icon: const Icon(Icons.refresh))],
     ),
@@ -342,10 +345,12 @@ class _TestLeaderboardsPageState extends State<TestLeaderboardsPage>
               textAlign: TextAlign.center)))
         : TabBarView(
             controller: tabs,
-            children: [
-              leaderboard(firstAttempt, best: false),
-              leaderboard(bestAttempt, best: true),
-            ],
+            children: widget.isLive
+              ? [leaderboard(firstAttempt, best: false)]
+              : [
+                  leaderboard(firstAttempt, best: false),
+                  leaderboard(bestAttempt, best: true),
+                ],
           ),
   );
 }
