@@ -1814,9 +1814,12 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
       backgroundColor: const Color(0xFFF5F6FB),
       appBar: AppBar(
         backgroundColor: const Color(0xFFF5F6FB),
-        title: Text(widget.test['title'] ?? 'Test', maxLines: 1,
+        title: Text(
+          '${widget.test['title'] ?? 'Test'} · Attempt $attemptNumber/${widget.test['is_live'] == true ? 1 : 2}',
+          maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+        ),
         actions: [
           Container(
             margin: const EdgeInsets.only(right: 14, top: 10, bottom: 10),
