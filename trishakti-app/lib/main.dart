@@ -1579,12 +1579,35 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
   String? attemptId, error;
   Map<String, dynamic>? result;
   Timer? timer;
+  Stopwatch? attemptClock;
+  int initialRemaining = 0;
   int secondsLeft = 1800, currentIndex = 0, attemptNumber = 1;
 
   @override
   void initState() { super.initState(); startTest(); }
   @override
-  void dispose() { timer?.cancel(); super.dispose(); }
+  void dispose() {
+    timer?.cancel();
+    attemptClock?.stop();
+    super.dispose();
+  }
+
+  void _startCountdown() {
+    timer?.cancel();
+    attemptClock ??= Stopwatch()..start();
+    if (attemptClock != null && !attemptClock!.isRunning) attemptClock!.start();
+    timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted || result != null) { t.cancel(); return; }
+      final left = initialRemaining - (attemptClock?.elapsed.inSeconds ?? 0);
+      if (left <= 0) {
+        setState(() => secondsLeft = 0);
+        t.cancel();
+        submitTest();
+      } else if (left != secondsLeft) {
+        setState(() => secondsLeft = left);
+      }
+    });
+  }
 
   Future<void> startTest() async {
     try {
@@ -1611,8 +1634,6 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
         markedForReview.addAll(rawMarked.map((value) => value.toString()));
       }
       final startedAt = DateTime.parse(saved['started_at'].toString()).toUtc();
-      final elapsed = DateTime.now().toUtc().difference(startedAt).inSeconds;
-      secondsLeft = elapsed >= durationSeconds ? 0 : durationSeconds - elapsed;
       final rows = await supabase.from('test_questions').select()
         .eq('test_id', widget.test['id']).order('question_number', ascending: true);
       questions = List<Map<String, dynamic>>.from(rows);
@@ -1620,14 +1641,16 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
         (int.tryParse(a['question_number'].toString()) ?? 0)
           .compareTo(int.tryParse(b['question_number'].toString()) ?? 0));
       if (questions.isEmpty) throw Exception('No questions are available in this test.');
+      final serverTimeResponse = await supabase.rpc('get_server_time');
+      final serverNow = DateTime.parse(serverTimeResponse.toString()).toUtc();
+      final elapsed = serverNow.difference(startedAt).inSeconds;
+      secondsLeft = elapsed >= durationSeconds ? 0 : durationSeconds - elapsed;
+      initialRemaining = secondsLeft;
+      attemptClock = Stopwatch()..start();
       if (secondsLeft <= 0) {
         Future.microtask(submitTest);
       } else {
-        timer = Timer.periodic(const Duration(seconds: 1), (t) {
-          if (!mounted || result != null) { t.cancel(); return; }
-          if (secondsLeft <= 1) { t.cancel(); submitTest(); }
-          else { setState(() => secondsLeft--); }
-        });
+        _startCountdown();
       }
     } catch (e) { error = 'Could not start test: ' + e.toString(); }
     if (mounted) setState(() => loading = false);
@@ -1728,11 +1751,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
       result = Map<String, dynamic>.from(response as Map);
     } catch (e) {
       error = 'Submission failed: $e';
-      timer = Timer.periodic(const Duration(seconds: 1), (t) {
-        if (!mounted || result != null) { t.cancel(); return; }
-        if (secondsLeft <= 1) { t.cancel(); }
-        else { setState(() => secondsLeft--); }
-      });
+      _startCountdown();
     }
     if (mounted) setState(() => submitting = false);
   }
