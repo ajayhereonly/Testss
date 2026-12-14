@@ -1335,15 +1335,32 @@ class StudentHistoryPage extends StatefulWidget {
 
 class _StudentHistoryPageState extends State<StudentHistoryPage> {
   bool loading = true;
+  DateTime? serverNow;
   List<Map<String, dynamic>> attempts = [];
   @override
   void initState() { super.initState(); load(); }
 
+  bool canReviewAttempt(Map<String, dynamic> attempt) {
+    final test = attempt['academy_tests'];
+    if (test is! Map) return false;
+    if (test['is_live'] != true) return true;
+    final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
+    if (scheduled == null || serverNow == null) return false;
+    final duration = int.tryParse((test['duration_minutes'] ?? 30).toString()) ?? 30;
+    return !serverNow!.isBefore(scheduled.add(Duration(minutes: duration)));
+  }
+
   Future<void> load() async {
     setState(() => loading = true);
     try {
+      try {
+        final time = await supabase.rpc('get_server_time');
+        serverNow = DateTime.parse(time.toString()).toUtc();
+      } catch (_) {
+        serverNow = null;
+      }
       final rows = await supabase.from('test_attempts')
-        .select('id,test_id,attempt_number,answers,marked_for_review,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description,is_live,max_attempts)')
+        .select('id,test_id,attempt_number,answers,marked_for_review,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description,is_live,max_attempts,scheduled_at)')
         .eq('student_id', supabase.auth.currentUser!.id)
         .order('started_at', ascending: false);
       attempts = List<Map<String, dynamic>>.from(rows);
@@ -1377,15 +1394,21 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
           trailing: a['submitted_at'] == null
             ? const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF5146A8))
             : Row(mainAxisSize: MainAxisSize.min, children: [
-                IconButton(
-                  tooltip: 'View both leaderboards',
-                  onPressed: a['academy_tests'] is Map ? () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => TestLeaderboardsPage(
-                      testId: a['test_id'].toString(),
-                      testTitle: ((a['academy_tests'] as Map)['title'] ?? 'Test').toString(),
-                    ))) : null,
-                  icon: const Icon(Icons.leaderboard_outlined, color: Color(0xFF5146A8)),
-                ),
+                if (canReviewAttempt(a))
+                  IconButton(
+                    tooltip: 'View both leaderboards',
+                    onPressed: a['academy_tests'] is Map ? () => Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => TestLeaderboardsPage(
+                        testId: a['test_id'].toString(),
+                        testTitle: ((a['academy_tests'] as Map)['title'] ?? 'Test').toString(),
+                      ))) : null,
+                    icon: const Icon(Icons.leaderboard_outlined, color: Color(0xFF5146A8)),
+                  )
+                else
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Icon(Icons.lock_clock_outlined, color: Colors.black38),
+                  ),
                 if (a['academy_tests'] is Map &&
                     a['academy_tests']['is_live'] != true &&
                     (int.tryParse((a['attempt_number'] ?? 1).toString()) ?? 1) == 1 &&
@@ -1407,6 +1430,12 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                 if (a['submitted_at'] == null) {
                   await Navigator.push(context, MaterialPageRoute(
                     builder: (_) => OnlineTestPage(test: test, existingAttempt: a)));
+                } else if (!canReviewAttempt(a)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Live answer review and leaderboards unlock after the scheduled test window ends.'),
+                    ),
+                  );
                 } else {
                   await Navigator.push(context, MaterialPageRoute(
                     builder: (_) => AttemptReviewPage(
@@ -1904,29 +1933,40 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                 result!['wrong'].toString() + '  ·  Unanswered: ' + result!['unanswered'].toString(),
                 textAlign: TextAlign.center),
               const SizedBox(height: 20),
-              OutlinedButton.icon(
-                onPressed: attemptId == null ? null : () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => AttemptReviewPage(
-                    attemptId: attemptId!,
-                    title: (widget.test['title'] ?? 'Test review').toString(),
-                  )),
-                ),
-                icon: const Icon(Icons.fact_check_outlined),
-                label: const Text('Review Answers'),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: () => Navigator.push(context, MaterialPageRoute(
-                  builder: (_) => TestLeaderboardsPage(
-                    testId: widget.test['id'].toString(),
-                    testTitle: (widget.test['title'] ?? 'Test leaderboard').toString(),
+              if (widget.test['is_live'] == true)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    'Your live result is saved. Answer review and leaderboards unlock after the scheduled test window closes. Open My Results & Test History after the test ends.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.black54, height: 1.4),
                   ),
-                )),
-                icon: const Icon(Icons.leaderboard_outlined),
-                label: const Text('View Leaderboards'),
-              ),
-              const SizedBox(height: 8),
+                )
+              else ...[
+                OutlinedButton.icon(
+                  onPressed: attemptId == null ? null : () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => AttemptReviewPage(
+                      attemptId: attemptId!,
+                      title: (widget.test['title'] ?? 'Test review').toString(),
+                    )),
+                  ),
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: const Text('Review Answers'),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => TestLeaderboardsPage(
+                      testId: widget.test['id'].toString(),
+                      testTitle: (widget.test['title'] ?? 'Test leaderboard').toString(),
+                    ),
+                  )),
+                  icon: const Icon(Icons.leaderboard_outlined),
+                  label: const Text('View Leaderboards'),
+                ),
+                const SizedBox(height: 8),
+              ],
               FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
             ],
           )),
