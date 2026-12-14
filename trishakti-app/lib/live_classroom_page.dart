@@ -196,15 +196,22 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
     controller.dispose();
   }
 
+  Map<String, String>? _findItem(List<Map<String, String>> items, String key) {
+    for (final item in items) {
+      if (item['key'] == key) return item;
+    }
+    return null;
+  }
+
   String _eventLabel(Map<String, dynamic> event) {
     final type = event['event_type'];
     final key = (event['event_key'] ?? '').toString();
     if (type == 'chat') return event['message']?.toString() ?? '';
     if (type == 'gift') {
-      final gift = gifts.where((g) => g['key'] == key).firstOrNull;
+      final gift = _findItem(gifts, key);
       return '${gift?['emoji'] ?? '🎁'} ${gift?['label'] ?? 'Gift'}';
     }
-    final reaction = reactions.where((r) => r['key'] == key).firstOrNull;
+    final reaction = _findItem(reactions, key);
     return '${reaction?['emoji'] ?? '✨'} ${reaction?['label'] ?? 'Reaction'}';
   }
 
