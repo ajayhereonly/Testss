@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'academy_hub_page.dart';
 import 'teacher_academy_page.dart';
+import 'leaderboards_page.dart';
 
 const supabaseUrl = 'https://fvocbaawmqmypctdvbla.supabase.co';
 const supabasePublishableKey = 'sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2';
@@ -371,25 +372,42 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
     final subjectId = TextEditingController();
     final chapterId = TextEditingController();
     final difficulty = TextEditingController(text: 'medium');
-    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
-      title: const Text('Create Test'),
-      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-        TextField(controller: title, decoration: const InputDecoration(labelText: 'Test title')),
-        TextField(controller: description, decoration: const InputDecoration(labelText: 'Description')),
-        TextField(controller: duration, keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Duration in minutes')),
-        TextField(controller: subjectId,
-          decoration: const InputDecoration(labelText: 'Optional subject UUID (from Academy Manager)')),
-        TextField(controller: chapterId,
-          decoration: const InputDecoration(labelText: 'Optional chapter UUID (from Academy Manager)')),
-        TextField(controller: difficulty,
-          decoration: const InputDecoration(labelText: 'Difficulty: easy / medium / hard')),
-      ])),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Create')),
-      ],
-    ));
+    bool isLive = false;
+    final ok = await showDialog<bool>(context: context, builder: (ctx) =>
+      StatefulBuilder(builder: (ctx, setDialog) => AlertDialog(
+        title: const Text('Create Test'),
+        content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
+          TextField(controller: title, decoration: const InputDecoration(labelText: 'Test title')),
+          TextField(controller: description, decoration: const InputDecoration(labelText: 'Description')),
+          TextField(controller: duration, keyboardType: TextInputType.number,
+            decoration: const InputDecoration(labelText: 'Duration in minutes')),
+          TextField(controller: subjectId,
+            decoration: const InputDecoration(labelText: 'Optional subject UUID (from Academy Manager)')),
+          TextField(controller: chapterId,
+            decoration: const InputDecoration(labelText: 'Optional chapter UUID (from Academy Manager)')),
+          TextField(controller: difficulty,
+            decoration: const InputDecoration(labelText: 'Difficulty: easy / medium / hard')),
+          const Divider(height: 24),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: isLive,
+            onChanged: (value) => setDialog(() => isLive = value),
+            title: const Text('Live synchronized test'),
+            subtitle: const Text('All students start at the scheduled time. Live tests allow one attempt only.'),
+          ),
+          if (isLive)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 6),
+              child: Text('Schedule this test before publishing it.',
+                style: TextStyle(color: Color(0xFF8A4B10), fontSize: 12)),
+            ),
+        ])),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Create')),
+        ],
+      )),
+    );
     if (ok != true || title.text.trim().isEmpty) return;
     final level = difficulty.text.trim().toLowerCase();
     if (!['easy', 'medium', 'hard'].contains(level)) {
@@ -405,6 +423,11 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
         'chapter_id': chapterId.text.trim().isEmpty ? null : chapterId.text.trim(),
         'difficulty': level,
         'test_type': 'practice',
+        'is_live': isLive,
+        'max_attempts': isLive ? 1 : 2,
+        'reactions_enabled': true,
+        'gifts_enabled': true,
+        'chat_enabled': true,
         'marks_per_question': 1, 'negative_marks': 0.333, 'status': 'draft',
       });
       message('Test created.');
@@ -417,6 +440,10 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
       final questions = await supabase.from('test_questions').select('id').eq('test_id', test['id']);
       if (questions.isEmpty) { message('Add at least one question before publishing.', error: true); return; }
       final next = test['status'] == 'published' ? 'draft' : 'published';
+      if (next == 'published' && test['is_live'] == true && test['scheduled_at'] == null) {
+        message('Schedule the live test before publishing it.', error: true);
+        return;
+      }
       await supabase.from('academy_tests').update({'status': next}).eq('id', test['id']);
       if (next == 'published') {
         message('Test published. Android push delivery requires the Firebase server key to be configured.');
@@ -840,8 +867,13 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
       final nowUtc = DateTime.now().toUtc();
       onlineTests = List<Map<String, dynamic>>.from(catalogue[0] as List)
         .where((test) {
-          final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString());
-          return scheduled == null || !scheduled.isAfter(nowUtc);
+          final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
+          if (test['is_live'] == true && scheduled != null) {
+            final end = scheduled.add(Duration(
+              minutes: int.tryParse((test['duration_minutes'] ?? 30).toString()) ?? 30));
+            return nowUtc.isBefore(end);
+          }
+          return true;
         }).toList();
       availableSubjects = List<Map<String, dynamic>>.from(catalogue[1] as List);
       final completed = await supabase.from('test_attempts')
