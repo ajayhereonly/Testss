@@ -900,10 +900,28 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   }
 
   Future<void> openTest(Map<String, dynamic> test) async {
+    final scheduledAt = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
+    final nowUtc = DateTime.now().toUtc();
+    if (scheduledAt != null && nowUtc.isBefore(scheduledAt)) {
+      final localStart = scheduledAt.toLocal();
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('This test starts at ${localStart.toString().substring(0, 16)}.'),
+      ));
+      return;
+    }
+    if (test['is_live'] == true && scheduledAt != null) {
+      final duration = int.tryParse((test['duration_minutes'] ?? 30).toString()) ?? 30;
+      if (!nowUtc.isBefore(scheduledAt.add(Duration(minutes: duration)))) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('The live test window has ended.')),
+        );
+        return;
+      }
+    }
     Map<String, dynamic>? existingAttempt;
     try {
       final pendingRows = await supabase.from('test_attempts')
-        .select('id,answers,marked_for_review,started_at,submitted_at')
+        .select('id,attempt_number,answers,marked_for_review,started_at,submitted_at')
         .eq('test_id', test['id'])
         .eq('student_id', supabase.auth.currentUser!.id)
         .order('started_at', ascending: false)
@@ -1519,7 +1537,7 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
   String? attemptId, error;
   Map<String, dynamic>? result;
   Timer? timer;
-  int secondsLeft = 1800, currentIndex = 0;
+  int secondsLeft = 1800, currentIndex = 0, attemptNumber = 1;
 
   @override
   void initState() { super.initState(); startTest(); }
@@ -1530,27 +1548,29 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
     try {
       final durationSeconds =
         (int.tryParse(widget.test['duration_minutes'].toString()) ?? 30) * 60;
+      Map<String, dynamic> saved;
       if (widget.existingAttempt != null) {
-        final saved = widget.existingAttempt!;
-        attemptId = saved['id'].toString();
-        final rawAnswers = saved['answers'];
-        if (rawAnswers is Map) {
-          rawAnswers.forEach((key, value) => answers[key.toString()] = value.toString());
-        }
-        final rawMarked = saved['marked_for_review'];
-        if (rawMarked is List) {
-          markedForReview.addAll(rawMarked.map((value) => value.toString()));
-        }
-        final startedAt = DateTime.parse(saved['started_at'].toString()).toLocal();
-        final elapsed = DateTime.now().difference(startedAt).inSeconds;
-        secondsLeft = elapsed >= durationSeconds ? 0 : durationSeconds - elapsed;
+        saved = Map<String, dynamic>.from(widget.existingAttempt!);
       } else {
-        secondsLeft = durationSeconds;
-        final attempt = await supabase.from('test_attempts').insert({
-          'test_id': widget.test['id'], 'student_id': supabase.auth.currentUser!.id,
-        }).select('id').single();
-        attemptId = attempt['id'].toString();
+        final response = await supabase.rpc('start_test_attempt', params: {
+          'p_test_id': widget.test['id'],
+        });
+        if (response is! Map) throw Exception('Unexpected response while starting the test.');
+        saved = Map<String, dynamic>.from(response);
       }
+      attemptId = saved['id'].toString();
+      attemptNumber = int.tryParse((saved['attempt_number'] ?? 1).toString()) ?? 1;
+      final rawAnswers = saved['answers'];
+      if (rawAnswers is Map) {
+        rawAnswers.forEach((key, value) => answers[key.toString()] = value.toString());
+      }
+      final rawMarked = saved['marked_for_review'];
+      if (rawMarked is List) {
+        markedForReview.addAll(rawMarked.map((value) => value.toString()));
+      }
+      final startedAt = DateTime.parse(saved['started_at'].toString()).toUtc();
+      final elapsed = DateTime.now().toUtc().difference(startedAt).inSeconds;
+      secondsLeft = elapsed >= durationSeconds ? 0 : durationSeconds - elapsed;
       final rows = await supabase.from('test_questions').select()
         .eq('test_id', widget.test['id']).order('question_number', ascending: true);
       questions = List<Map<String, dynamic>>.from(rows);
@@ -1780,6 +1800,17 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                 ),
                 icon: const Icon(Icons.fact_check_outlined),
                 label: const Text('Review Answers'),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(
+                  builder: (_) => TestLeaderboardsPage(
+                    testId: widget.test['id'].toString(),
+                    testTitle: (widget.test['title'] ?? 'Test leaderboard').toString(),
+                  ),
+                )),
+                icon: const Icon(Icons.leaderboard_outlined),
+                label: const Text('View Leaderboards'),
               ),
               const SizedBox(height: 8),
               FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
