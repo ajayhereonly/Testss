@@ -759,14 +759,14 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
       final end = scheduled.add(Duration(
         minutes: int.tryParse((test['duration_minutes'] ?? 30).toString()) ?? 30));
       if (_serverNow.isBefore(scheduled)) {
-        return '\\nStarts in ${_formatCountdown(scheduled.difference(_serverNow))} · $local';
+        return '\nStarts in ${_formatCountdown(scheduled.difference(_serverNow))} · $local';
       }
       if (_serverNow.isBefore(end)) {
-        return '\\nLIVE NOW · Ends in ${_formatCountdown(end.difference(_serverNow))}';
+        return '\nLIVE NOW · Ends in ${_formatCountdown(end.difference(_serverNow))}';
       }
-      return '\\nLive test ended';
+      return '\nLive test ended';
     }
-    return '\\nScheduled: $local';
+    return '\nScheduled: $local';
   }
 
   bool _openingPendingNotification = false;
