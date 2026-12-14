@@ -726,6 +726,48 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   String testSearchQuery = '';
   bool showBookmarkedOnly = false;
   final Set<String> bookmarkedTestIds = {};
+  Timer? _clockTimer;
+  Duration _serverClockOffset = Duration.zero;
+
+  DateTime get _serverNow => DateTime.now().toUtc().add(_serverClockOffset);
+
+  Future<void> _syncServerClock() async {
+    try {
+      final response = await supabase.rpc('get_server_time');
+      final serverTime = DateTime.parse(response.toString()).toUtc();
+      _serverClockOffset = serverTime.difference(DateTime.now().toUtc());
+    } catch (e) {
+      debugPrint('Could not synchronize the dashboard clock: $e');
+    }
+  }
+
+  String _formatCountdown(Duration value) {
+    final total = value.inSeconds.clamp(0, 864000000);
+    final hours = total ~/ 3600;
+    final minutes = (total % 3600) ~/ 60;
+    final seconds = total % 60;
+    return '${hours.toString().padLeft(2, '0')}:'
+        '${minutes.toString().padLeft(2, '0')}:'
+        '${seconds.toString().padLeft(2, '0')}';
+  }
+
+  String _scheduleLabel(Map<String, dynamic> test) {
+    final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
+    if (scheduled == null) return '';
+    final local = scheduled.toLocal().toString().substring(0, 16);
+    if (test['is_live'] == true) {
+      final end = scheduled.add(Duration(
+        minutes: int.tryParse((test['duration_minutes'] ?? 30).toString()) ?? 30));
+      if (_serverNow.isBefore(scheduled)) {
+        return '\\nStarts in ${_formatCountdown(scheduled.difference(_serverNow))} · $local';
+      }
+      if (_serverNow.isBefore(end)) {
+        return '\\nLIVE NOW · Ends in ${_formatCountdown(end.difference(_serverNow))}';
+      }
+      return '\\nLive test ended';
+    }
+    return '\\nScheduled: $local';
+  }
 
   bool _openingPendingNotification = false;
 
@@ -734,12 +776,16 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
     super.initState();
     PushNotifications.pendingTestId.addListener(_onPendingTestAvailable);
     loadSavedBookmarks();
+    _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
     load();
     WidgetsBinding.instance.addPostFrameCallback((_) => _openPendingTestIfAny());
   }
 
   @override
   void dispose() {
+    _clockTimer?.cancel();
     PushNotifications.pendingTestId.removeListener(_onPendingTestAvailable);
     super.dispose();
   }
@@ -852,6 +898,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
 
   Future<void> load() async {
     if (mounted) setState(() => loading = true);
+    await _syncServerClock();
     try {
       final user = supabase.auth.currentUser!;
       final metadata = user.userMetadata ?? {};
@@ -876,7 +923,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
         supabase.from('academy_subjects').select('id,name,sort_order')
           .eq('is_published', true).order('sort_order'),
       ]);
-      final nowUtc = DateTime.now().toUtc();
+      final nowUtc = _serverNow;
       onlineTests = List<Map<String, dynamic>>.from(catalogue[0] as List)
         .where((test) {
           final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
@@ -913,11 +960,14 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
 
   Future<void> openTest(Map<String, dynamic> test) async {
     final scheduledAt = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
-    final nowUtc = DateTime.now().toUtc();
+    final nowUtc = _serverNow;
     if (scheduledAt != null && nowUtc.isBefore(scheduledAt)) {
       final localStart = scheduledAt.toLocal();
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('This test starts at ${localStart.toString().substring(0, 16)}.'),
+        content: Text(
+          'This live test starts in ${_formatCountdown(scheduledAt.difference(nowUtc))} '
+          '( ${localStart.toString().substring(0, 16)} ).',
+        ),
       ));
       return;
     }
@@ -1141,7 +1191,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
                 '${test['is_live'] == true ? 'LIVE TEST' : 'PRACTICE TEST'} · '
                 '${test['duration_minutes'] ?? 30} min · '
                 '+${test['marks_per_question'] ?? 1} / −${test['negative_marks'] ?? 0.333} marks'
-                '${test['scheduled_at'] != null ? '\\nStarts: ${DateTime.parse(test['scheduled_at']).toLocal()}' : ''}'
+                '${_scheduleLabel(test)}'
                 '${(test['description'] ?? '').toString().isNotEmpty ? '\\n${test['description']}' : ''}'
               )),
             isThreeLine: true,
