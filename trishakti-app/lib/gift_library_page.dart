@@ -91,8 +91,11 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
       builder: (ctx) => StatefulBuilder(builder: (ctx, setDialog) => AlertDialog(
         title: const Text('Add GIF Gift'),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
-          TextField(controller: titleController,
-            decoration: const InputDecoration(labelText: 'Gift name')),
+          TextField(
+            controller: titleController,
+            onChanged: (_) => setDialog(() {}),
+            decoration: const InputDecoration(labelText: 'Gift name'),
+          ),
           const SizedBox(height: 10),
           TextField(controller: emojiController,
             decoration: const InputDecoration(labelText: 'Emoji fallback')),
