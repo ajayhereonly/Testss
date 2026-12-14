@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -25,9 +26,13 @@ class LiveInteractionsPanel extends StatefulWidget {
 class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
   final client = Supabase.instance.client;
   final Set<String> _seen = {};
+  final List<AudioPlayer> _players = [];
   List<Map<String, dynamic>> _events = [];
+  List<Map<String, dynamic>> _giftAssets = [];
+  Map<String, String> _reactionSoundPaths = {};
   StreamSubscription<List<Map<String, dynamic>>>? _subscription;
   bool _sending = false;
+  bool _initialSnapshotReceived = false;
 
   static const reactions = <Map<String, String>>[
     {'key': 'clap', 'emoji': '👏', 'label': 'Clap'},
@@ -39,17 +44,71 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
     {'key': 'thumbs_up', 'emoji': '👍', 'label': 'Like'},
   ];
 
-  static const gifts = <Map<String, String>>[
-    {'key': 'laughing-cat', 'emoji': '😹', 'label': 'Laughing Cat'},
-    {'key': 'yapapa-cat', 'emoji': '🐱', 'label': 'Yapapa Cat'},
-    {'key': 'beaver-screaming', 'emoji': '🦫', 'label': 'Screaming Beaver'},
-    {'key': 'german-cat', 'emoji': '🐈', 'label': 'German Cat'},
-  ];
-
   @override
   void initState() {
     super.initState();
+    _loadAssets();
     _subscribe();
+  }
+
+  Future<void> _loadAssets() async {
+    try {
+      final data = await Future.wait<dynamic>([
+        client.from('live_gift_assets').select()
+            .eq('is_active', true).order('sort_order'),
+        client.from('live_reaction_sounds').select('reaction_key,sound_path'),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _giftAssets = List<Map<String, dynamic>>.from(data[0]);
+        _reactionSoundPaths = {
+          for (final row in data[1])
+            row['reaction_key'].toString(): row['sound_path'].toString(),
+        };
+      });
+    } catch (e) {
+      debugPrint('Gift assets could not be loaded: $e');
+    }
+  }
+
+  Map<String, dynamic>? _giftById(String id) {
+    for (final gift in _giftAssets) {
+      if (gift['id'].toString() == id) return gift;
+    }
+    return null;
+  }
+
+  Map<String, String>? _reactionByKey(String key) {
+    for (final reaction in reactions) {
+      if (reaction['key'] == key) return reaction;
+    }
+    return null;
+  }
+
+  Future<void> _playSound(String? path) async {
+    if (path == null || path.trim().isEmpty) return;
+    try {
+      final url = client.storage.from('live-gifts').getPublicUrl(path);
+      final player = AudioPlayer();
+      _players.add(player);
+      player.onPlayerComplete.listen((_) {
+        _players.remove(player);
+        player.dispose();
+      });
+      await player.play(UrlSource(url));
+    } catch (e) {
+      debugPrint('Live sound could not play: $e');
+    }
+  }
+
+  void _handleIncomingEvent(Map<String, dynamic> event) {
+    final type = event['event_type'];
+    final key = (event['event_key'] ?? '').toString();
+    if (type == 'gift') {
+      _playSound(_giftById(key)?['sound_path']?.toString());
+    } else if (type == 'reaction') {
+      _playSound(_reactionSoundPaths[key]);
+    }
   }
 
   @override
@@ -59,6 +118,8 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
       _subscription?.cancel();
       _seen.clear();
       _events = [];
+      _initialSnapshotReceived = false;
+      _loadAssets();
       _subscribe();
     }
   }
@@ -75,8 +136,11 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
       final recent = rows.length > 8 ? rows.sublist(rows.length - 8) : rows;
       for (final row in recent) {
         final id = (row['id'] ?? '').toString();
-        if (id.isNotEmpty) _seen.add(id);
+        if (id.isNotEmpty && _seen.add(id) && _initialSnapshotReceived) {
+          _handleIncomingEvent(Map<String, dynamic>.from(row));
+        }
       }
+      _initialSnapshotReceived = true;
       setState(() => _events = recent.map((e) => Map<String, dynamic>.from(e)).toList());
     }, onError: (error) {
       debugPrint('Live event subscription failed: $error');
@@ -86,6 +150,9 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
   @override
   void dispose() {
     _subscription?.cancel();
+    for (final player in _players) {
+      player.dispose();
+    }
     super.dispose();
   }
 
@@ -127,24 +194,30 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
               child: Text('Send a Gift', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             ),
             const SizedBox(height: 12),
-            for (final gift in gifts)
+            if (_giftAssets.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('No GIF gifts have been uploaded by the teacher yet.'),
+              ),
+            for (final gift in _giftAssets)
               ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: const Color(0xFFEDE9FE),
-                  child: Text(gift['emoji']!, style: const TextStyle(fontSize: 23)),
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(9),
+                  child: Image.network(
+                    client.storage.from('live-gifts').getPublicUrl(gift['gif_path'].toString()),
+                    width: 48, height: 48, fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => CircleAvatar(
+                      child: Text((gift['emoji'] ?? '🎁').toString())),
+                  ),
                 ),
-                title: Text(gift['label']!, style: const TextStyle(fontWeight: FontWeight.w700)),
+                title: Text(gift['title']!.toString(), style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(gift['sound_path'] == null ? 'GIF' : 'GIF + sound'),
                 trailing: const Icon(Icons.card_giftcard_outlined),
                 onTap: () {
                   Navigator.pop(ctx);
-                  _send(type: 'gift', key: gift['key']);
+                  _send(type: 'gift', key: gift['id'].toString());
                 },
               ),
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text('GIF animation and its original sound are attached to each gift in the final gift pack.',
-                style: TextStyle(color: Colors.black54, fontSize: 11)),
-            ),
           ]),
         ),
       ),
@@ -208,8 +281,8 @@ class _LiveInteractionsPanelState extends State<LiveInteractionsPanel> {
     final key = (event['event_key'] ?? '').toString();
     if (type == 'chat') return event['message']?.toString() ?? '';
     if (type == 'gift') {
-      final gift = _findItem(gifts, key);
-      return '${gift?['emoji'] ?? '🎁'} ${gift?['label'] ?? 'Gift'}';
+      final gift = _giftById(key);
+      return '${gift?['emoji'] ?? '🎁'} ${gift?['title'] ?? 'Gift'}';
     }
     final reaction = _findItem(reactions, key);
     return '${reaction?['emoji'] ?? '✨'} ${reaction?['label'] ?? 'Reaction'}';
