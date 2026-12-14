@@ -52,9 +52,6 @@ BEGIN
       RAISE EXCEPTION 'Submit your test before viewing answer sheets';
     END IF;
 
-    IF p_student_id IS DISTINCT FROM v_user THEN
-      RAISE EXCEPTION 'Students may only view their own answer sheets';
-    END IF;
   END IF;
 
   IF v_test.is_live
