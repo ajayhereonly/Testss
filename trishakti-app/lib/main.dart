@@ -1275,7 +1275,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
     setState(() => loading = true);
     try {
       final rows = await supabase.from('test_attempts')
-        .select('id,test_id,answers,marked_for_review,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description)')
+        .select('id,test_id,attempt_number,answers,marked_for_review,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description,is_live,max_attempts)')
         .eq('student_id', supabase.auth.currentUser!.id)
         .order('started_at', ascending: false);
       attempts = List<Map<String, dynamic>>.from(rows);
@@ -1303,12 +1303,36 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
             ? a['academy_tests']['title'] : 'Test') ?? 'Test',
             style: const TextStyle(fontWeight: FontWeight.w800)),
           subtitle: Text(a['submitted_at'] == null
-            ? 'Not submitted · Started: ${DateTime.parse(a['started_at']).toLocal()}'
-            : 'Score: ${a['score']} · Correct: ${a['correct_count']} · Wrong: ${a['wrong_count']}\\nSubmitted: ${DateTime.parse(a['submitted_at']).toLocal()}'),
+            ? 'Attempt ${a['attempt_number'] ?? 1} · Not submitted · Started: ${DateTime.parse(a['started_at']).toLocal()}'
+            : 'Attempt ${a['attempt_number'] ?? 1} · Score: ${a['score']} · Correct: ${a['correct_count']} · Wrong: ${a['wrong_count']}\\nSubmitted: ${DateTime.parse(a['submitted_at']).toLocal()}'),
           isThreeLine: true,
           trailing: a['submitted_at'] == null
             ? const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF5146A8))
-            : const Icon(Icons.verified_rounded, color: Colors.green),
+            : Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(
+                  tooltip: 'View both leaderboards',
+                  onPressed: a['academy_tests'] is Map ? () => Navigator.push(
+                    context, MaterialPageRoute(builder: (_) => TestLeaderboardsPage(
+                      testId: a['test_id'].toString(),
+                      testTitle: ((a['academy_tests'] as Map)['title'] ?? 'Test').toString(),
+                    ))) : null,
+                  icon: const Icon(Icons.leaderboard_outlined, color: Color(0xFF5146A8)),
+                ),
+                if (a['academy_tests'] is Map &&
+                    a['academy_tests']['is_live'] != true &&
+                    (int.tryParse((a['attempt_number'] ?? 1).toString()) ?? 1) == 1 &&
+                    !attempts.any((other) => other['test_id'] == a['test_id'] &&
+                      (int.tryParse((other['attempt_number'] ?? 0).toString()) ?? 0) == 2))
+                  TextButton(
+                    onPressed: () async {
+                      final test = Map<String, dynamic>.from(a['academy_tests']);
+                      await Navigator.push(context, MaterialPageRoute(
+                        builder: (_) => OnlineTestPage(test: test)));
+                      await load();
+                    },
+                    child: const Text('Retest'),
+                  ),
+              ]),
           onTap: a['academy_tests'] is Map
             ? () async {
                 final test = Map<String, dynamic>.from(a['academy_tests']);
