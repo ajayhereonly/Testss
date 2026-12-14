@@ -726,6 +726,48 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
   String testSearchQuery = '';
   bool showBookmarkedOnly = false;
   final Set<String> bookmarkedTestIds = {};
+  Timer? _clockTimer;
+  Duration _serverClockOffset = Duration.zero;
+
+  DateTime get _serverNow => DateTime.now().toUtc().add(_serverClockOffset);
+
+  Future<void> _syncServerClock() async {
+    try {
+      final response = await supabase.rpc('get_server_time');
+      final serverTime = DateTime.parse(response.toString()).toUtc();
+      _serverClockOffset = serverTime.difference(DateTime.now().toUtc());
+    } catch (e) {
+      debugPrint('Could not synchronize the dashboard clock: $e');
+    }
+  }
+
+  String _formatCountdown(Duration value) {
+    final total = value.inSeconds.clamp(0, 864000000);
+    final hours = total ~/ 3600;
+    final minutes = (total % 3600) ~/ 60;
+    final seconds = total % 60;
+    return '${hours.toString().padLeft(2, '0')}:'
+        '${minutes.toString().padLeft(2, '0')}:'
+        '${seconds.toString().padLeft(2, '0')}';
+  }
+
+  String _scheduleLabel(Map<String, dynamic> test) {
+    final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
+    if (scheduled == null) return '';
+    final local = scheduled.toLocal().toString().substring(0, 16);
+    if (test['is_live'] == true) {
+      final end = scheduled.add(Duration(
+        minutes: int.tryParse((test['duration_minutes'] ?? 30).toString()) ?? 30));
+      if (_serverNow.isBefore(scheduled)) {
+        return '\nStarts in ${_formatCountdown(scheduled.difference(_serverNow))} · $local';
+      }
+      if (_serverNow.isBefore(end)) {
+        return '\nLIVE NOW · Ends in ${_formatCountdown(end.difference(_serverNow))}';
+      }
+      return '\nLive test ended';
+    }
+    return '\nScheduled: $local';
+  }
 
   bool _openingPendingNotification = false;
 
@@ -734,12 +776,16 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
     super.initState();
     PushNotifications.pendingTestId.addListener(_onPendingTestAvailable);
     loadSavedBookmarks();
+    _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
     load();
     WidgetsBinding.instance.addPostFrameCallback((_) => _openPendingTestIfAny());
   }
 
   @override
   void dispose() {
+    _clockTimer?.cancel();
     PushNotifications.pendingTestId.removeListener(_onPendingTestAvailable);
     super.dispose();
   }
@@ -852,6 +898,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
 
   Future<void> load() async {
     if (mounted) setState(() => loading = true);
+    await _syncServerClock();
     try {
       final user = supabase.auth.currentUser!;
       final metadata = user.userMetadata ?? {};
@@ -876,7 +923,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
         supabase.from('academy_subjects').select('id,name,sort_order')
           .eq('is_published', true).order('sort_order'),
       ]);
-      final nowUtc = DateTime.now().toUtc();
+      final nowUtc = _serverNow;
       onlineTests = List<Map<String, dynamic>>.from(catalogue[0] as List)
         .where((test) {
           final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
@@ -913,11 +960,14 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
 
   Future<void> openTest(Map<String, dynamic> test) async {
     final scheduledAt = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
-    final nowUtc = DateTime.now().toUtc();
+    final nowUtc = _serverNow;
     if (scheduledAt != null && nowUtc.isBefore(scheduledAt)) {
       final localStart = scheduledAt.toLocal();
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('This test starts at ${localStart.toString().substring(0, 16)}.'),
+        content: Text(
+          'This live test starts in ${_formatCountdown(scheduledAt.difference(nowUtc))} '
+          '( ${localStart.toString().substring(0, 16)} ).',
+        ),
       ));
       return;
     }
@@ -1141,7 +1191,7 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
                 '${test['is_live'] == true ? 'LIVE TEST' : 'PRACTICE TEST'} · '
                 '${test['duration_minutes'] ?? 30} min · '
                 '+${test['marks_per_question'] ?? 1} / −${test['negative_marks'] ?? 0.333} marks'
-                '${test['scheduled_at'] != null ? '\\nStarts: ${DateTime.parse(test['scheduled_at']).toLocal()}' : ''}'
+                '${_scheduleLabel(test)}'
                 '${(test['description'] ?? '').toString().isNotEmpty ? '\\n${test['description']}' : ''}'
               )),
             isThreeLine: true,
@@ -1285,15 +1335,32 @@ class StudentHistoryPage extends StatefulWidget {
 
 class _StudentHistoryPageState extends State<StudentHistoryPage> {
   bool loading = true;
+  DateTime? serverNow;
   List<Map<String, dynamic>> attempts = [];
   @override
   void initState() { super.initState(); load(); }
 
+  bool canReviewAttempt(Map<String, dynamic> attempt) {
+    final test = attempt['academy_tests'];
+    if (test is! Map) return false;
+    if (test['is_live'] != true) return true;
+    final scheduled = DateTime.tryParse((test['scheduled_at'] ?? '').toString())?.toUtc();
+    if (scheduled == null || serverNow == null) return false;
+    final duration = int.tryParse((test['duration_minutes'] ?? 30).toString()) ?? 30;
+    return !serverNow!.isBefore(scheduled.add(Duration(minutes: duration)));
+  }
+
   Future<void> load() async {
     setState(() => loading = true);
     try {
+      try {
+        final time = await supabase.rpc('get_server_time');
+        serverNow = DateTime.parse(time.toString()).toUtc();
+      } catch (_) {
+        serverNow = null;
+      }
       final rows = await supabase.from('test_attempts')
-        .select('id,test_id,attempt_number,answers,marked_for_review,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description,is_live,max_attempts)')
+        .select('id,test_id,attempt_number,answers,marked_for_review,score,correct_count,wrong_count,unanswered_count,started_at,submitted_at,academy_tests(id,title,duration_minutes,marks_per_question,negative_marks,description,is_live,max_attempts,scheduled_at)')
         .eq('student_id', supabase.auth.currentUser!.id)
         .order('started_at', ascending: false);
       attempts = List<Map<String, dynamic>>.from(rows);
@@ -1327,15 +1394,22 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
           trailing: a['submitted_at'] == null
             ? const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF5146A8))
             : Row(mainAxisSize: MainAxisSize.min, children: [
-                IconButton(
-                  tooltip: 'View both leaderboards',
-                  onPressed: a['academy_tests'] is Map ? () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => TestLeaderboardsPage(
-                      testId: a['test_id'].toString(),
-                      testTitle: ((a['academy_tests'] as Map)['title'] ?? 'Test').toString(),
-                    ))) : null,
-                  icon: const Icon(Icons.leaderboard_outlined, color: Color(0xFF5146A8)),
-                ),
+                if (canReviewAttempt(a))
+                  IconButton(
+                    tooltip: 'View leaderboard and answer sheets',
+                    onPressed: a['academy_tests'] is Map ? () => Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => TestLeaderboardsPage(
+                        testId: a['test_id'].toString(),
+                        testTitle: ((a['academy_tests'] as Map)['title'] ?? 'Test').toString(),
+                        isLive: (a['academy_tests'] as Map)['is_live'] == true,
+                      ))) : null,
+                    icon: const Icon(Icons.leaderboard_outlined, color: Color(0xFF5146A8)),
+                  )
+                else
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Icon(Icons.lock_clock_outlined, color: Colors.black38),
+                  ),
                 if (a['academy_tests'] is Map &&
                     a['academy_tests']['is_live'] != true &&
                     (int.tryParse((a['attempt_number'] ?? 1).toString()) ?? 1) == 1 &&
@@ -1357,6 +1431,12 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                 if (a['submitted_at'] == null) {
                   await Navigator.push(context, MaterialPageRoute(
                     builder: (_) => OnlineTestPage(test: test, existingAttempt: a)));
+                } else if (!canReviewAttempt(a)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Live answer review and leaderboards unlock after the scheduled test window ends.'),
+                    ),
+                  );
                 } else {
                   await Navigator.push(context, MaterialPageRoute(
                     builder: (_) => AttemptReviewPage(
@@ -1854,29 +1934,41 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                 result!['wrong'].toString() + '  ·  Unanswered: ' + result!['unanswered'].toString(),
                 textAlign: TextAlign.center),
               const SizedBox(height: 20),
-              OutlinedButton.icon(
-                onPressed: attemptId == null ? null : () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => AttemptReviewPage(
-                    attemptId: attemptId!,
-                    title: (widget.test['title'] ?? 'Test review').toString(),
-                  )),
-                ),
-                icon: const Icon(Icons.fact_check_outlined),
-                label: const Text('Review Answers'),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: () => Navigator.push(context, MaterialPageRoute(
-                  builder: (_) => TestLeaderboardsPage(
-                    testId: widget.test['id'].toString(),
-                    testTitle: (widget.test['title'] ?? 'Test leaderboard').toString(),
+              if (widget.test['is_live'] == true)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    'Your live result is saved. Answer review and leaderboards unlock after the scheduled test window closes. Open My Results & Test History after the test ends.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.black54, height: 1.4),
                   ),
-                )),
-                icon: const Icon(Icons.leaderboard_outlined),
-                label: const Text('View Leaderboards'),
-              ),
-              const SizedBox(height: 8),
+                )
+              else ...[
+                OutlinedButton.icon(
+                  onPressed: attemptId == null ? null : () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => AttemptReviewPage(
+                      attemptId: attemptId!,
+                      title: (widget.test['title'] ?? 'Test review').toString(),
+                    )),
+                  ),
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: const Text('Review Answers'),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => TestLeaderboardsPage(
+                      testId: widget.test['id'].toString(),
+                      testTitle: (widget.test['title'] ?? 'Test leaderboard').toString(),
+                      isLive: widget.test['is_live'] == true,
+                    ),
+                  )),
+                  icon: const Icon(Icons.leaderboard_outlined),
+                  label: const Text('View Leaderboards'),
+                ),
+                const SizedBox(height: 8),
+              ],
               FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
             ],
           )),
@@ -1919,8 +2011,8 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(20)),
-                    child: const Text('REASONING PRACTICE',
-                      style: TextStyle(color: Colors.white, fontSize: 10,
+                    child: Text(widget.test['is_live'] == true ? 'LIVE REASONING TEST' : 'REASONING PRACTICE',
+                      style: const TextStyle(color: Colors.white, fontSize: 10,
                         letterSpacing: 1.2, fontWeight: FontWeight.w800))),
                   const SizedBox(height: 17),
                   Text('Q' + (q?['question_number'] ?? currentIndex + 1).toString(),

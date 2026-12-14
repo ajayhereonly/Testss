@@ -179,6 +179,104 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
     }
   }
 
+
+  Future<void> importGiftPack() async {
+    final selected = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['gif', 'mp3'],
+    );
+    if (selected.isEmpty) return;
+
+    String baseName(PlatformFile file) {
+      final dot = file.name.lastIndexOf('.');
+      return dot > 0 ? file.name.substring(0, dot) : file.name;
+    }
+
+    final gifFiles = selected.where((file) =>
+      (file.extension ?? '').toLowerCase() == 'gif').toList();
+    final soundFiles = <String, PlatformFile>{};
+    for (final file in selected) {
+      if ((file.extension ?? '').toLowerCase() == 'mp3') {
+        soundFiles[baseName(file).toLowerCase()] = file;
+      }
+    }
+    if (gifFiles.isEmpty) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Select the GIF files and their matching MP3 files.')),
+      );
+      return;
+    }
+
+    if (mounted) setState(() => saving = true);
+    var imported = 0;
+    var skipped = 0;
+    try {
+      final existingRows = await client.from('live_gift_assets').select('title');
+      final existingTitles = <String>{
+        for (final row in existingRows)
+          (row['title'] ?? '').toString().trim().toLowerCase(),
+      };
+
+      for (final gif in gifFiles) {
+        final rawName = baseName(gif);
+        final title = rawName
+          .replaceAll('-', ' ')
+          .replaceAll('_', ' ')
+          .split(' ')
+          .where((word) => word.isNotEmpty)
+          .map((word) => word[0].toUpperCase() + word.substring(1))
+          .join(' ');
+        if (existingTitles.contains(title.toLowerCase())) {
+          skipped++;
+          continue;
+        }
+
+        final stamp = DateTime.now().microsecondsSinceEpoch.toString();
+        final base = 'gifts/imported_${stamp}_${_safeFileName(rawName)}';
+        final gifPath = await _uploadBytes(
+          bytes: await gif.readAsBytes(),
+          path: '$base.gif',
+          contentType: 'image/gif',
+        );
+
+        String? soundPath;
+        final sound = soundFiles[rawName.toLowerCase()];
+        if (sound != null) {
+          soundPath = await _uploadBytes(
+            bytes: await sound.readAsBytes(),
+            path: '$base.mp3',
+            contentType: 'audio/mpeg',
+          );
+        }
+
+        await client.from('live_gift_assets').insert({
+          'title': title.isEmpty ? 'Live Gift' : title,
+          'emoji': '🎁',
+          'gif_path': gifPath,
+          'sound_path': soundPath,
+          'created_by': client.auth.currentUser!.id,
+          'sort_order': gifts.length + imported,
+        });
+        imported++;
+      }
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(
+            'Imported $imported gift(s). ${skipped > 0 ? 'Skipped $skipped duplicate(s).' : ''}'
+          )),
+        );
+      }
+      await load();
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gift pack import failed: $e')),
+      );
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
   Future<void> uploadReactionSound(String key, String label) async {
     final file = await _pickFile(extensions: ['mp3']);
     if (file == null) return;

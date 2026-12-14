@@ -85,13 +85,10 @@ Deno.serve(async (req: Request) => {
       .select("user_id,fcm_token")
       .in("user_id", studentIds);
     if (tokenError) throw tokenError;
-    if (!tokens || tokens.length === 0) {
-      return json({ recipient_count: studentIds.length, sent_count: 0, failed_count: 0, message: "No Android devices have registered for notifications yet." });
-    }
-
     const title = "New test available";
     const notificationBody = String(test.title) + " is now published. Tap to start the test.";
-    const uniqueRecipients = [...new Set(tokens.map((row: { user_id: string }) => row.user_id))];
+    // Save in-app history for every student, including those without an FCM token.
+    const uniqueRecipients = studentIds;
     const historyRows = uniqueRecipients.map((userId) => ({
       user_id: userId,
       title,
@@ -104,6 +101,16 @@ Deno.serve(async (req: Request) => {
       .select("id,user_id");
     if (historyError) throw historyError;
     const historyByUser = new Map((history ?? []).map((row: { id: string; user_id: string }) => [row.user_id, row.id]));
+
+    if (!tokens || tokens.length === 0) {
+      return json({
+        recipient_count: uniqueRecipients.length,
+        device_count: 0,
+        sent_count: 0,
+        failed_count: 0,
+        message: "In-app notifications were saved; no Android devices have registered for push yet.",
+      });
+    }
 
     const googleAuth = new GoogleAuth({
       credentials,
