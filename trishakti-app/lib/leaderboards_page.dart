@@ -213,7 +213,7 @@ class _TestLeaderboardsPageState extends State<TestLeaderboardsPage>
     final score = num.tryParse((row['score'] ?? 0).toString()) ?? 0;
     final name = (row['first_name'] ?? 'Student').toString();
     final studentId = row['student_id']?.toString();
-    final canView = isTeacher || studentId == currentUserId;
+    final canView = isTeacher || currentUserId != null;
     final color = rank == 1 ? const Color(0xFFFFD166)
         : rank == 2 ? const Color(0xFFC7D2E2)
         : rank == 3 ? const Color(0xFFE7B18B)
@@ -235,7 +235,7 @@ class _TestLeaderboardsPageState extends State<TestLeaderboardsPage>
           leading: CircleAvatar(backgroundColor: color,
             child: Text(rank.toString(), style: const TextStyle(fontWeight: FontWeight.w900))),
           title: Text(name, style: const TextStyle(fontWeight: FontWeight.w800)),
-          subtitle: Text('$summary\nAnswer sheet visible to the student and teacher only.'),
+          subtitle: Text('$summary\nSubmit the test to unlock answer-sheet details.'),
           isThreeLine: true,
           trailing: Text(score.toStringAsFixed(2),
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
