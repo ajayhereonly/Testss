@@ -253,7 +253,7 @@ class _TestLeaderboardsPageState extends State<TestLeaderboardsPage>
           ? const Color(0xFFE1D8FF) : const Color(0xFFE8EAF1)),
       ),
       child: ExpansionTile(
-        key: PageStorageKey('${best ? 'best' : 'first'}-$key'),
+        key: PageStorageKey("${best ? 'best' : 'first'}-$key"),
         leading: CircleAvatar(backgroundColor: color,
           child: Text(rank.toString(), style: const TextStyle(fontWeight: FontWeight.w900))),
         title: Row(children: [
