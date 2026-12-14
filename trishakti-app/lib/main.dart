@@ -540,7 +540,7 @@ class _TeacherReportsPageState extends State<TeacherReportsPage> {
     setState(() => loading = true);
     try {
       final rows = await supabase.from('test_attempts')
-        .select('id,test_id,student_id,score,correct_count,wrong_count,unanswered_count,submitted_at,academy_tests(title)')
+        .select('id,test_id,student_id,attempt_number,score,correct_count,wrong_count,unanswered_count,submitted_at,academy_tests(title)')
         .not('submitted_at','is',null).order('submitted_at',ascending:false);
       final profiles = await supabase.from('Students')
         .select('user_id,full_name,email,mobile');
@@ -578,6 +578,7 @@ class _TeacherReportsPageState extends State<TeacherReportsPage> {
             title:Text(name.isNotEmpty ? name : (email.isNotEmpty ? email : 'Student'),
               style:const TextStyle(fontWeight:FontWeight.w700)),
             subtitle:Text((test ?? 'Test').toString()+
+              '\\nAttempt: '+(a['attempt_number'] ?? 1).toString()+
               '\\nCorrect: '+a['correct_count'].toString()+
               ' · Wrong: '+a['wrong_count'].toString()+
               ' · Unanswered: '+a['unanswered_count'].toString()+
@@ -1125,7 +1126,13 @@ class _ChapterLibraryPageState extends State<ChapterLibraryPage> {
             title: Text(test['title'] ?? 'Test',
               style: const TextStyle(fontWeight: FontWeight.w800)),
             subtitle: Padding(padding: const EdgeInsets.only(top: 5),
-              child: Text('${test['duration_minutes'] ?? 30} min · +${test['marks_per_question'] ?? 1} / −${test['negative_marks'] ?? 0.333} marks\\n${test['description'] ?? ''}')),
+              child: Text(
+                '${test['is_live'] == true ? 'LIVE TEST' : 'PRACTICE TEST'} · '
+                '${test['duration_minutes'] ?? 30} min · '
+                '+${test['marks_per_question'] ?? 1} / −${test['negative_marks'] ?? 0.333} marks'
+                '${test['scheduled_at'] != null ? '\\nStarts: ${DateTime.parse(test['scheduled_at']).toLocal()}' : ''}'
+                '${(test['description'] ?? '').toString().isNotEmpty ? '\\n${test['description']}' : ''}'
+              )),
             isThreeLine: true,
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
               IconButton(
@@ -1288,7 +1295,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('My Test History'),
+    appBar: AppBar(title: const Text('My Results & Test History'),
       actions: [IconButton(onPressed: load, icon: const Icon(Icons.refresh))]),
     body: loading ? const Center(child: CircularProgressIndicator()) :
       attempts.isEmpty ? const Center(child: Text('Your submitted tests will appear here.')) :
