@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'academy_hub_page.dart';
 import 'teacher_academy_page.dart';
 import 'leaderboards_page.dart';
+import 'live_classroom_page.dart';
 
 const supabaseUrl = 'https://fvocbaawmqmypctdvbla.supabase.co';
 const supabasePublishableKey = 'sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2';
@@ -512,6 +513,12 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
                 icon: const Icon(Icons.quiz_outlined), label: const Text('Questions')),
               OutlinedButton.icon(onPressed: () => scheduleTest(test),
                 icon: const Icon(Icons.schedule), label: const Text('Schedule')),
+              if (test['is_live'] == true)
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => LiveTestMonitorPage(test: test))),
+                  icon: const Icon(Icons.monitor_heart_outlined),
+                  label: const Text('Live Monitor')),
               FilledButton(onPressed: () => changePublishState(test),
                 child: Text(test['status'] == 'published' ? 'Unpublish' : 'Publish')),
             ]),
@@ -1987,6 +1994,15 @@ class _OnlineTestPageState extends State<OnlineTestPage> {
                     ]))),
             ]),
           )),
+          if (widget.test['is_live'] == true && q != null)
+            LiveInteractionsPanel(
+              key: ValueKey('live-${widget.test['id']}-${q['id']}'),
+              testId: widget.test['id'].toString(),
+              questionId: q['id'].toString(),
+              reactionsEnabled: widget.test['reactions_enabled'] != false,
+              giftsEnabled: widget.test['gifts_enabled'] != false,
+              chatEnabled: widget.test['chat_enabled'] != false,
+            ),
         ]),
     );
   }
