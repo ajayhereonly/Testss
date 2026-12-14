@@ -55,10 +55,11 @@ class _GiftLibraryPageState extends State<GiftLibraryPage> {
   Future<PlatformFile?> _pickFile({
     required List<String> extensions,
   }) async {
-    return FilePicker.pickFile(
+    final selected = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: extensions,
     );
+    return selected.isEmpty ? null : selected.first;
   }
 
   String _safeFileName(String value) => value
